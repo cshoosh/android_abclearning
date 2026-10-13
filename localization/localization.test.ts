@@ -84,6 +84,15 @@ describe('language support', () => {
     expect(translateLearningWord('Grapes', 'ur')).toBe('انگور');
   });
 
+  it('includes Bear, Jaguar, Monkey, and Yak as clearly paired ABC animal words', () => {
+    const animalWords = Object.fromEntries(
+      alphabet
+        .filter(letter => ['B', 'J', 'M', 'Y'].includes(letter.upper))
+        .map(letter => [letter.upper, letter.animal]),
+    );
+    expect(animalWords).toEqual({ B: 'Bear', J: 'Jaguar', M: 'Monkey', Y: 'Yak' });
+  });
+
   it('provides direction and speech metadata for each supported language', () => {
     expect(isRTL('ur')).toBe(true);
     expect(isRTL('en')).toBe(false);

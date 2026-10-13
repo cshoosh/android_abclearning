@@ -50,8 +50,10 @@ export default function Learn() {
             : <Text style={{ fontSize: landscape ? 54 : width > 650 ? 94 : 76 }}>{item.emoji}</Text>}
           <Text translate={false} style={{ fontSize: landscape ? 19 : 25, fontWeight: '900', color: colors.ink, marginTop: 5 }}>{item.word}{language === 'ur' ? '' : '!'}</Text>
         </Pressable>
-        {item.animal && <Pressable accessibilityLabel={translateText(`Meet ${item.animal}`, language)} onPress={() => speak(translateLearningWord(item.animal!, language), true, language)} style={{ marginTop: 9, paddingHorizontal: 16, paddingVertical: 7, borderRadius: 20, backgroundColor: '#FFFFFFB8', flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <Text style={{ fontSize: 15, fontWeight: '800', color: '#49687A' }}>🐾 Meet {item.animal}</Text><AnimalIllustration name={item.animal} emoji={item.animalEmoji ?? '🐾'} size={28} /><Text style={{ fontSize: 15, fontWeight: '800', color: '#49687A' }}>🔊</Text>
+        {item.animal && <Pressable accessibilityRole="button" accessibilityLabel={translateText(`Hear ${item.animal}`, language)} onPress={() => speak(translateLearningWord(item.animal!, language), true, language)} style={{ marginTop: 9, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, backgroundColor: '#FFFFFFD9', flexDirection: 'row', alignItems: 'center', gap: 9 }}>
+          <AnimalIllustration name={item.animal} emoji={item.animalEmoji ?? '🐾'} size={40} />
+          <Text style={{ fontSize: 19, fontWeight: '900', color: colors.ink }}>{translateLearningWord(item.animal, language)}</Text>
+          <Text style={{ fontSize: 17, fontWeight: '800', color: '#49687A' }}>🔊</Text>
         </Pressable>}
         <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted, marginTop: 8 }}>Tap a letter, picture or animal friend</Text>
       </View>
