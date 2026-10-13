@@ -29,13 +29,17 @@ Run lint and typecheck before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
-## Building with EAS
+## Android production builds (EAS is not required)
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+Build and sign Google Play Android App Bundles locally with Android Studio, the Android SDK and Gradle. For this Expo SDK version, use the versioned Expo docs before changing the native build setup: https://docs.expo.dev/versions/v57.0.0/ and https://docs.expo.dev/guides/local-app-production/.
+
+- Keep `android/` generated through Expo prebuild; do not hand-edit generated native files. Before a release, sync it from app config and config plugins with `npx expo prebuild --platform android --clean`.
+- Build the Play AAB from the generated Android project with `cd android && ./gradlew :app:bundleRelease`. The output is `android/app/build/outputs/bundle/release/app-release.aab`.
+- Production builds must use the existing Google Play upload keystore. Configure `ABC_PLAY_UPLOAD_KEYSTORE`, `ABC_PLAY_UPLOAD_STORE_PASSWORD`, `ABC_PLAY_UPLOAD_KEY_ALIAS`, and `ABC_PLAY_UPLOAD_KEY_PASSWORD` in the local build environment. Never upload an AAB signed with the debug keystore.
+- Upload the signed AAB manually in Google Play Console. EAS Build and EAS Submit are optional services and are not part of this project's required release process.
 
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
