@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "firebase-public",
+    "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -8,5 +8,11 @@
     ],
     "cleanUrls": true,
     "trailingSlash": false
+  },
+  "remoteconfig": {
+    "template": "remote_config.json"
+  },
+  "database": {
+    "rules": "database.rules.json"
   }
 }

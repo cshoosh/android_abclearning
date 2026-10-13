@@ -1,4 +1,5 @@
 import { createMiniGameRound, miniGames } from './miniGames';
+import { animals } from '../data/content';
 
 describe('dynamic mini-game rounds', () => {
   test.each(miniGames)('$title generates four unique options with one correct answer', game => {
@@ -22,13 +23,14 @@ describe('dynamic mini-game rounds', () => {
 
   test('animal matching asks for the animal name’s first letter', () => {
     const round = createMiniGameRound('animal-match', undefined, () => 0);
-    expect(round.answerId).toBe(round.targetId[0]);
+    expect(round.visual.text).toBe(round.targetId[0]);
+    expect(round.answerId).toBe(round.targetId);
     expect(round.options.some(option => option.id === round.answerId)).toBe(true);
   });
 
   test('letter, animal, and counting rounds can use content across their full pools', () => {
     expect(createMiniGameRound('balloon-pop', undefined, () => 0.99).targetId).toBe('Z');
-    expect(createMiniGameRound('animal-puzzle', undefined, () => 0.99).targetId).toBe('Turtle');
+    expect(createMiniGameRound('animal-puzzle', undefined, () => 0.99).targetId).toBe(animals.at(-1)?.name);
     expect(createMiniGameRound('count-stars', undefined, () => 0.99).targetId).toBe('10');
   });
 
@@ -47,7 +49,7 @@ describe('dynamic mini-game rounds', () => {
 
   test('Urdu animal matching asks for the first Urdu letter', () => {
     const round = createMiniGameRound('animal-match', undefined, () => 0, 'ur');
-    expect(round.answerId).toBe('ش');
-    expect(round.options.some(option => option.id === 'ش')).toBe(true);
+    expect(round.visual.text).toBe(round.answerId[0]);
+    expect(round.options.some(option => option.id === round.answerId)).toBe(true);
   });
 });

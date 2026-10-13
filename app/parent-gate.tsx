@@ -1,3 +1,59 @@
 import { Text } from '../components/AppText';
-import React,{useRef,useState} from 'react';import { Pressable, View } from 'react-native';import {router} from 'expo-router';import {Header,Screen} from '../components/ui';import {useAppStore} from '../store/useAppStore';import {translateText} from '../localization';
-export default function ParentGate(){const timer=useRef<ReturnType<typeof setTimeout>|null>(null);const [holding,setHolding]=useState(false),[ready,setReady]=useState(false);const unlock=useAppStore(s=>s.unlockParent);const language=useAppStore(s=>s.language);function start(){setHolding(true);timer.current=setTimeout(()=>{setReady(true);unlock();router.replace('/parent')},3000)}function stop(){setHolding(false);if(timer.current)clearTimeout(timer.current)}return <Screen scroll={false}><Header title="Grown-ups"/><View style={{flex:1,justifyContent:'center',alignItems:'center',gap:22,width:'100%'}}><Text style={{fontSize:68}}>👨‍👩‍👧</Text><Text style={{fontSize:25,fontWeight:'900',color:'#19334D',textAlign:'center'}}>Parent Gate</Text><Text style={{fontSize:16,fontWeight:'700',color:'#627C8B',textAlign:'center',maxWidth:360}}>For a grown-up: press and hold the button for 3 seconds.</Text><Pressable accessibilityRole="button" accessibilityLabel={translateText('Press and hold to enter parent area',language)} onPressIn={start} onPressOut={stop} style={{width:210,height:210,borderRadius:105,backgroundColor:holding?'#FFCA52':'#6CCB8A',alignItems:'center',justifyContent:'center',borderWidth:8,borderColor:'#fff',elevation:5}}><Text style={{fontSize:52}}>{holding?'⏳':'🔒'}</Text><Text style={{fontSize:17,fontWeight:'900',color:'#19334D',marginTop:8}}>{holding?'Hold…':'Hold here'}</Text></Pressable><Text style={{fontSize:13,color:'#708592'}}>{ready?'Opening parent area…':'Children can keep enjoying the activities.'}</Text></View></Screen>}
+import React, { useEffect, useRef, useState } from 'react';
+import { Pressable, View } from 'react-native';
+import { router } from 'expo-router';
+import { Header, Screen } from '../components/ui';
+import { useAppStore } from '../store/useAppStore';
+import { translateText } from '../localization';
+
+export default function ParentGate() {
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [holding, setHolding] = useState(false);
+  const [ready, setReady] = useState(false);
+  const unlock = useAppStore(state => state.unlockParent);
+  const language = useAppStore(state => state.language);
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  function start() {
+    if (timer.current) return;
+    setHolding(true);
+    setReady(false);
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      setReady(true);
+      unlock();
+      router.replace('/parent');
+    }, 3000);
+  }
+
+  function stop() {
+    setHolding(false);
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+  }
+
+  return <Screen scroll={false}>
+    <Header title="Grown-ups" />
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 22, width: '100%' }}>
+      <Text style={{ fontSize: 68 }}>👨‍👩‍👧</Text>
+      <Text style={{ fontSize: 25, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>Parent Gate</Text>
+      <Text style={{ fontSize: 16, fontWeight: '700', color: '#627C8B', textAlign: 'center', maxWidth: 360 }}>For a grown-up: press and hold the button for 3 seconds.</Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={translateText('Press and hold to enter parent area', language)}
+        onPressIn={start}
+        onPressOut={stop}
+        style={{ width: 210, height: 210, borderRadius: 105, backgroundColor: holding ? '#FFCA52' : '#6CCB8A', alignItems: 'center', justifyContent: 'center', borderWidth: 8, borderColor: '#fff', elevation: 5 }}
+      >
+        <Text style={{ fontSize: 52 }}>{holding ? '⏳' : '🔒'}</Text>
+        <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D', marginTop: 8 }}>{holding ? 'Hold…' : 'Hold here'}</Text>
+      </Pressable>
+      <Text style={{ fontSize: 13, color: '#708592' }}>{ready ? 'Opening parent area…' : 'Children can keep enjoying the activities.'}</Text>
+    </View>
+  </Screen>;
+}

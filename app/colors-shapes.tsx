@@ -9,6 +9,8 @@ import { gridColumns } from '../domain/access';
 import { speak } from '../services/audio';
 import { useAppStore } from '../store/useAppStore';
 import { translateText } from '../localization';
+import { getColorShapeFact } from '../data/colorShapeFacts';
+import Animated, { FadeInUp } from 'react-native-reanimated';
 
 export default function ColorsShapes() {
   const [mode, setMode] = useState<'Colors' | 'Shapes'>('Colors');
@@ -17,6 +19,14 @@ export default function ColorsShapes() {
   const { width } = useWindowDimensions();
   const columns = gridColumns(width);
   const values = mode === 'Colors' ? colorsAndShapes.slice(0, 7) : colorsAndShapes.slice(7);
+  const introPrompt = mode === 'Colors' ? 'Tap a color to find out something fun!' : 'Tap a shape to find out something fun!';
+  const selectedValue = colorsAndShapes.find(value => value.name === selected);
+  const selectedFact = selected ? getColorShapeFact(selected, state.language) : '';
+
+  React.useEffect(() => {
+    if (!state.hydrated) return;
+    speak(introPrompt, state.voice, state.language);
+  }, [introPrompt, state.hydrated, state.voice, state.language]);
 
   return (
     <Screen>
@@ -26,7 +36,7 @@ export default function ColorsShapes() {
         <Pill label="Shapes" active={mode === 'Shapes'} onPress={() => { setMode('Shapes'); setSelected(''); }} />
       </View>
       <Text style={{ fontSize: 17, fontWeight: '800', color: '#5A7483', textAlign: 'center' }}>
-        Tap each one and say it together!
+        {introPrompt}
       </Text>
       <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 11 }}>
         {values.map((value, index) => {
@@ -36,7 +46,18 @@ export default function ColorsShapes() {
               key={value.name}
               accessibilityRole="button"
               accessibilityLabel={translateText(locked ? 'More to explore, locked' : value.name, state.language)}
-              onPress={() => locked ? router.push('/parent-gate') : (setSelected(value.name), speak(translateText(value.name, state.language), state.voice, state.language))}
+              accessibilityState={{ selected: selected === value.name, disabled: locked }}
+              onPress={() => {
+                if (locked) {
+                  router.push('/parent-gate');
+                  return;
+                }
+                setSelected(value.name);
+                const fact = getColorShapeFact(value.name, state.language);
+                const spokenName = translateText(value.name, state.language);
+                const spokenFact = state.language === 'ur' ? `کیا آپ جانتے ہیں؟ ${fact}` : `Did you know? ${fact}`;
+                speak(`${spokenName}. ${spokenFact}`, state.voice, state.language);
+              }}
               style={{
                 width: `${100 / columns - 2}%`,
                 minHeight: width > 600 ? 182 : 153,
@@ -58,10 +79,20 @@ export default function ColorsShapes() {
           );
         })}
       </View>
-      {selected !== '' && (
-        <Text style={{ fontSize: 22, fontWeight: '900', color: '#284C65' }}>
-          That’s {selected}! {mode === 'Colors' ? '🌈' : '✨'}
-        </Text>
+      {selectedValue && selectedFact && (
+        <Animated.View key={selected} entering={FadeInUp.duration(240)} style={{ width: '100%', maxWidth: 680, padding: 16, borderRadius: 26, backgroundColor: '#FFF5D8', borderWidth: 2, borderColor: '#F1D98E', flexDirection: 'row', alignItems: 'center', gap: 15 }}>
+          <View style={{ width: width > 600 ? 94 : 76, height: width > 600 ? 94 : 76, borderRadius: width > 600 ? 30 : 25, backgroundColor: '#FFFFFF', borderWidth: 3, borderColor: selectedValue.color, alignItems: 'center', justifyContent: 'center' }}>
+            {mode === 'Shapes'
+              ? <ShapeIcon name={selectedValue.name} size={width > 600 ? 65 : 50} />
+              : <Text style={{ fontSize: width > 600 ? 45 : 36 }}>{selectedValue.emoji}</Text>}
+          </View>
+          <View style={{ flex: 1, gap: 5 }}>
+            <Text style={{ fontSize: 12, fontWeight: '900', color: '#9B7130', letterSpacing: 0.5 }}>💡 Did you know?</Text>
+            <Text style={{ fontSize: 19, fontWeight: '900', color: '#284C65' }}>{selectedValue.name}</Text>
+            <Text style={{ fontSize: 14, lineHeight: 20, fontWeight: '700', color: '#526C7B' }}>{selectedFact}</Text>
+          </View>
+          <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ fontSize: 22 }}>✨</Text>
+        </Animated.View>
       )}
     </Screen>
   );

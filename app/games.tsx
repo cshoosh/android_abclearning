@@ -9,15 +9,53 @@ import { speak } from '../services/audio';
 import { useAppStore } from '../store/useAppStore';
 import { canAccessMiniGame } from '../domain/access';
 import { createMiniGameRound, miniGames } from '../domain/miniGames';
-import type { MiniGameOption } from '../domain/miniGames';
+import type { MiniGameId, MiniGameOption } from '../domain/miniGames';
 import { translateText } from '../localization';
 import { playUiSound } from '../services/uiSoundEvents';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { getLearningLetters, getSpokenLetterName } from '../data/learningLetters';
+
+const letterChoiceGames = new Set(['balloon-pop', 'first-letter', 'letter-bubbles']);
 
 const optionColors = ['#FFE1BA', '#C6EAF7', '#D9F2CE', '#E6D9FA'];
 const balloonPopAnimation = require('../assets/lottie/balloon-pop.json');
 const bubblePopAnimation = require('../assets/lottie/bubble-pop.json');
+
+const miniGameIntros: Record<MiniGameId, { en: string; ur: string }> = {
+  'balloon-pop': {
+    en: 'Let’s pop a balloon! Listen for the letter and find it.',
+    ur: 'آؤ غبارہ پھوڑیں! حرف سنیں اور اسے تلاش کریں۔',
+  },
+  'animal-match': {
+    en: 'Let’s match animals to their starting letters! Listen and choose.',
+    ur: 'آؤ جانوروں کو ان کے پہلے حرف سے ملائیں! سنیں اور چنیں۔',
+  },
+  'first-letter': {
+    en: 'Let’s find the first letter in each animal’s name!',
+    ur: 'آؤ ہر جانور کے نام کا پہلا حرف تلاش کریں!',
+  },
+  'color-pop': {
+    en: 'Let’s play with colors! Listen and find the right color.',
+    ur: 'آؤ رنگوں سے کھیلیں! سنیں اور صحیح رنگ تلاش کریں۔',
+  },
+  'shape-hunt': {
+    en: 'Let’s hunt for shapes! Listen and find the right shape.',
+    ur: 'آؤ شکلیں ڈھونڈیں! سنیں اور صحیح شکل تلاش کریں۔',
+  },
+  'count-stars': {
+    en: 'Let’s count the stars together! Listen and choose the number.',
+    ur: 'آؤ مل کر ستارے گنیں! سنیں اور تعداد چنیں۔',
+  },
+  'animal-puzzle': {
+    en: 'Let’s solve an animal puzzle! Listen and find the animal.',
+    ur: 'آؤ جانوروں کی پہیلی حل کریں! سنیں اور جانور تلاش کریں۔',
+  },
+  'letter-bubbles': {
+    en: 'Let’s pop letter bubbles! Listen and find the matching letter.',
+    ur: 'آؤ حروف والے بلبلے پھوڑیں! سنیں اور ملتا ہوا حرف تلاش کریں۔',
+  },
+};
 
 export default function Games() {
   const { width, height } = useWindowDimensions();
@@ -31,12 +69,18 @@ export default function Games() {
   const game = miniGames[gameIndex];
   const { message, showWrongAnswer } = useWrongAnswerFeedback(state.voice, state.language);
 
+  useEffect(() => {
+    if (!state.hydrated) return;
+    speak(miniGameIntros[game.id][state.language], state.voice, state.language);
+  }, [game.id, state.hydrated, state.language, state.voice]);
+
   function chooseGame(index: number) {
     const next = miniGames[index];
     if (!canAccessMiniGame(index, state.premium)) {
       router.push('/parent-gate');
       return;
     }
+    if (index === gameIndex) speak(miniGameIntros[next.id][state.language], state.voice, state.language);
     setPopping(false);
     setPoppingOptionId(null);
     setGameIndex(index);
@@ -44,26 +88,38 @@ export default function Games() {
     setDone(false);
   }
 
-  function finishAnswer() {
+  function finishAnswer(announce = true) {
     state.reward(game.title, round.targetId);
     setDone(true);
-    speak('Hooray! You did it!', state.voice, state.language);
+    if (announce) speak('Hooray! You did it!', state.voice, state.language);
   }
 
   function answer(option: MiniGameOption) {
     if (done || popping) return;
     const hasDedicatedPopSound = game.id === 'balloon-pop' || game.id === 'letter-bubbles';
     if (!hasDedicatedPopSound || option.id !== round.answerId) playUiSound('pop');
-    if (option.id === round.answerId) {
+    const isCorrect = option.id === round.answerId;
+    const isLetterOption = letterChoiceGames.has(game.id);
+    const selectedLetter = isLetterOption
+      ? getLearningLetters(state.language).find(item => item.upper === option.label || item.lower === option.label)
+      : undefined;
+    if (selectedLetter) {
+      const spokenLetter = getSpokenLetterName(selectedLetter, state.language);
+      const letterFeedback = state.language === 'ur'
+        ? isCorrect ? `${spokenLetter}! شاباش!` : `${spokenLetter}. دوبارہ کوشش کریں!`
+        : isCorrect ? `${spokenLetter}! You found it!` : `${spokenLetter}. Try another letter!`;
+      speak(letterFeedback, state.voice, state.language);
+    }
+    if (isCorrect) {
       if (game.id === 'balloon-pop' || game.id === 'letter-bubbles') {
         playUiSound(game.id === 'balloon-pop' ? 'balloon-pop' : 'bubble-pop');
         setPoppingOptionId(option.id);
         setPopping(true);
       } else {
-        finishAnswer();
+        finishAnswer(!isLetterOption);
       }
     } else {
-      showWrongAnswer();
+      showWrongAnswer(!isLetterOption);
     }
   }
 
@@ -145,7 +201,7 @@ export default function Games() {
                 loop={false}
                 onAnimationFinish={cancelled => {
                   if (cancelled) return;
-                  finishAnswer();
+                  finishAnswer(!letterChoiceGames.has(game.id));
                   setPopping(false);
                 }}
                 style={{ width: 76, height: 76 }}
@@ -160,7 +216,7 @@ export default function Games() {
 
     <View style={{ width: '100%', minHeight: done ? 108 : message ? 66 : 0, alignItems: 'center', justifyContent: 'center', gap: 6 }}>
       <WrongAnswerMessage message={message} />
-      {done && <BigButton label="Play again" emoji="➡️" attention onPress={advance} />}
+      {done && <BigButton label="Next" emoji="➡️" attention onPress={advance} />}
     </View>
     {done && <ConfettiOverlay width={width} height={height} />}
   </Screen>;

@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "reviewerChecks": {
+      "$codeHash": {
+        ".read": "$codeHash === root.child('reviewerCodeHash').val()"
+      }
+    }
+  }
+}

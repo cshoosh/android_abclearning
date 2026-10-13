@@ -1,6 +1,6 @@
 import { Text } from '../components/AppText';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { ParentPage } from '../components/ParentPage';
 import { BigButton, Header } from '../components/ui';
@@ -12,6 +12,7 @@ import {
   restorePremium,
   type LifetimePurchase,
 } from '../services/purchases';
+import { redeemReviewerPremiumCode } from '../services/firebase/reviewerPremiumAccess';
 
 export default function Premium() {
   const state = useAppStore();
@@ -19,7 +20,12 @@ export default function Premium() {
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
+  const [reviewerCode, setReviewerCode] = useState('');
+  const [reviewerCodeError, setReviewerCodeError] = useState('');
   const configured = isPurchaseConfigured();
+  const trialHoursLeft = state.premiumTrialEndsAt
+    ? Math.max(1, Math.ceil((state.premiumTrialEndsAt - Date.now()) / (60 * 60 * 1000)))
+    : 0;
   useEffect(() => {
     let active = true;
     void getLifetimePurchase().then(availablePurchase => {
@@ -62,6 +68,25 @@ export default function Premium() {
     }
   }
 
+  async function unlockReviewerAccess() {
+    if (busy || !reviewerCode.trim()) return;
+    setBusy(true);
+    setReviewerCodeError('');
+    try {
+      const valid = await redeemReviewerPremiumCode(reviewerCode);
+      if (!valid) {
+        setReviewerCodeError('That reviewer code could not be verified. Check the code and try again.');
+        return;
+      }
+      state.setReviewerPremium(true);
+      setReviewerCode('');
+    } catch {
+      setReviewerCodeError('Could not check the code. Connect to the internet and try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <ParentPage>
       <Header title="ABC Friends Premium" />
@@ -86,13 +111,19 @@ export default function Premium() {
         </View>
       </View>
 
-      {state.premium ? (
+      {state.premium && !state.premiumTrialEndsAt ? (
         <>
           <Text style={{ fontSize: 18, fontWeight: '900', color: '#4D9865', textAlign: 'center' }}>Premium is unlocked ⭐</Text>
-          <Text style={{ fontSize: 13, color: '#687B89', textAlign: 'center' }}>This Google Play account has access to the full learning library.</Text>
+          <Text style={{ fontSize: 13, color: '#687B89', textAlign: 'center' }}>{state.reviewerPremium ? 'Reviewer access is verified for this device.' : 'This Google Play account has access to the full learning library.'}</Text>
         </>
       ) : (
         <>
+          {state.premiumTrialEndsAt ? (
+            <View style={{ width: '100%', padding: 16, borderRadius: 20, backgroundColor: '#E9F8E8', gap: 5 }}>
+              <Text style={{ fontSize: 17, fontWeight: '900', color: '#356C48', textAlign: 'center' }}>Your free 3-day Premium preview is active ⭐</Text>
+              <Text style={{ fontSize: 13, lineHeight: 19, color: '#4D687A', textAlign: 'center' }}>{trialHoursLeft} hours left. No payment is taken and it will not renew automatically. After the preview, choose whether to buy Lifetime Premium.</Text>
+            </View>
+          ) : null}
           <View style={{ width: '100%', padding: 17, borderRadius: 20, backgroundColor: '#E8F8FF', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={{ flex: 1, paddingRight: 12 }}>
               <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>Lifetime Premium</Text>
@@ -121,6 +152,29 @@ export default function Premium() {
           ) : null}
         </>
       )}
+
+      {!state.paidPremium && !state.reviewerPremium ? (
+        <View style={{ width: '100%', padding: 16, borderRadius: 20, backgroundColor: '#F1F5F7', gap: 10 }}>
+          <Text style={{ fontSize: 15, fontWeight: '900', color: '#19334D' }}>Google Play reviewer access</Text>
+          <Text style={{ fontSize: 12, lineHeight: 17, color: '#687B89' }}>Enter the reviewer code supplied in the Play Console review instructions.</Text>
+          <TextInput
+            accessibilityLabel="Google Play reviewer access code"
+            autoCapitalize="none"
+            autoCorrect={false}
+            editable={!busy}
+            maxLength={64}
+            onChangeText={setReviewerCode}
+            placeholder="Reviewer access code"
+            placeholderTextColor="#748391"
+            returnKeyType="done"
+            secureTextEntry
+            style={{ width: '100%', backgroundColor: '#fff', padding: 14, borderRadius: 15, fontSize: 15, letterSpacing: 1.2, color: '#19334D' }}
+            value={reviewerCode}
+          />
+          {!!reviewerCodeError && <Text accessibilityRole="alert" accessibilityLiveRegion="assertive" style={{ fontSize: 12, color: '#8A4C3E' }}>{reviewerCodeError}</Text>}
+          <BigButton label={busy ? 'Checking code…' : 'Verify reviewer code'} emoji="🔐" onPress={() => void unlockReviewerAccess()} color="#DFF3FC" small />
+        </View>
+      ) : null}
 
       <BigButton label={busy ? 'Please wait…' : 'Restore purchases'} emoji="↻" onPress={() => void restore()} color="#DFF3FC" />
       <Pressable accessibilityRole="link" onPress={() => router.push('/privacy-policy')}>

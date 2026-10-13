@@ -12,10 +12,17 @@ async function getUrduVoice(): Promise<string | undefined> {
   const urduVoices = voices.filter(voice => voice.language.toLowerCase().replace('_', '-').startsWith('ur-') || voice.language.toLowerCase() === 'ur');
   urduVoices.sort((a, b) => {
     const rank = (voice: Speech.Voice) =>
-      (voice.language.toLowerCase().replace('_', '-') === 'ur-pk' ? 2 : 0) + (voice.quality === Speech.VoiceQuality.Enhanced ? 1 : 0);
+      (voice.quality === Speech.VoiceQuality.Enhanced ? 2 : 0) + (voice.language.toLowerCase().replace('_', '-') === 'ur-pk' ? 1 : 0);
     return rank(b) - rank(a);
   });
   return urduVoices[0]?.identifier;
+}
+
+export function prepareSpeechVoice(language: AppLanguage) {
+  if (language !== 'ur' || cachedUrduVoice) return;
+  void getUrduVoice().then(voice => {
+    cachedUrduVoice = voice;
+  }).catch(() => undefined);
 }
 
 export function speak(text: string, enabled = true, language: AppLanguage = 'en', style: SpeechStyle = 'default') {
@@ -23,21 +30,18 @@ export function speak(text: string, enabled = true, language: AppLanguage = 'en'
 
   const requestId = ++latestSpeechRequest;
   const phrase = translateText(text, language);
+  const isUrdu = language === 'ur';
   const options = {
     language: speechLocale(language),
-    rate: style === 'encouraging' ? 0.98 : 0.82,
-    pitch: style === 'encouraging' ? 1.24 : 1.12,
+    rate: style === 'encouraging' ? (isUrdu ? 1.03 : 0.98) : (isUrdu ? 0.9 : 0.82),
+    pitch: style === 'encouraging' ? (isUrdu ? 1.3 : 1.24) : (isUrdu ? 1.22 : 1.12),
     useApplicationAudioSession: false,
   };
 
   // Stop any previous utterance, but do not wait for the native stop or Urdu voice
   // lookup before starting this one. Both waits made taps feel sluggish.
   void Speech.stop().catch(() => undefined);
-  if (language === 'ur' && !cachedUrduVoice) {
-    void getUrduVoice().then(voice => {
-      cachedUrduVoice = voice;
-    }).catch(() => undefined);
-  }
+  if (isUrdu && !cachedUrduVoice) prepareSpeechVoice(language);
   if (requestId === latestSpeechRequest) {
     Speech.speak(phrase, { ...options, ...(language === 'ur' && cachedUrduVoice ? { voice: cachedUrduVoice } : {}) });
   }

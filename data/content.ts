@@ -1,12 +1,12 @@
 export type Letter = { upper: string; lower: string; word: string; emoji: string; animal?: string; animalEmoji?: string };
 const englishAlphabetEntries: Array<[string, string, string, string, string, string]> = [
   ['A','a','Apple','🍎','Alligator','🐊'],['B','b','Ball','⚽','Bear','🐻'],['C','c','Cookie','🍪','Cat','🐱'],['D','d','Drum','🥁','Dog','🐶'],
-  ['E','e','Egg','🥚','Elephant','🐘'],['F','f','Flower','🌼','Frog','🐸'],['G','g','Giraffe','🦒','Giraffe','🦒'],['H','h','House','🏠','Hippo','🦛'],
+  ['E','e','Egg','🥚','Elephant','🐘'],['F','f','Flower','🌼','Frog','🐸'],['G','g','Grapes','🍇','Giraffe','🦒'],['H','h','House','🏠','Hippo','🦛'],
   ['I','i','Ice cream','🍦','Iguana','🦎'],['J','j','Jellyfish','🪼','Jaguar','🐆'],['K','k','Kite','🪁','Koala','🐨'],['L','l','Leaf','🍃','Lion','🦁'],
   ['M','m','Moon','🌙','Monkey','🐵'],['N','n','Nest','🪺','Newt','🦎'],['O','o','Orange','🍊','Owl','🦉'],['P','p','Pizza','🍕','Panda','🐼'],
   ['Q','q','Queen','👑','Quail','🐦'],['R','r','Rose','🌹','Rabbit','🐰'],['S','s','Sun','☀️','Snake','🐍'],['T','t','Train','🚂','Turtle','🐢'],
   ['U','u','Umbrella','☂️','Unicorn','🦄'],['V','v','Violin','🎻','Vulture','🦅'],['W','w','Water','💧','Whale','🐳'],['X','x','Xylophone','🎼','X-ray fish','🐟'],
-  ['Y','y','Yo-yo','🪀','Yak','🐂'],['Z','z','Zoo','🦒','Zebra','🦓'],
+  ['Y','y','Yo-yo','🪀','Yak','🐂'],['Z','z','Zoo','🦁🐘🐒','Zebra','🦓'],
 ];
 export const alphabet: Letter[] = englishAlphabetEntries.map(([upper, lower, word, emoji, animal, animalEmoji]) => ({ upper, lower, word, emoji, animal, animalEmoji }));
 const animalCardColors: Record<string, string> = {
@@ -37,4 +37,5 @@ export const activities = [
   {id:'counting',title:'Count & Feed',subtitle:'Feed a hungry friend',emoji:'🍎',color:'#FFD17A',route:'/counting'},
   {id:'animal-homes',title:'Animal Homes',subtitle:'Find where friends live',emoji:'🏡',color:'#B8E8D1',route:'/animal-homes'},
   {id:'memory',title:'Memory Match',subtitle:'Find the animal twins',emoji:'🃏',color:'#D9C6FF',route:'/memory'},
+  {id:'celebrate',title:'Celebrate with friends',subtitle:'Tap for a confetti party!',emoji:'🎉',color:'#F8B6D3',route:'/celebrate'},
 ];

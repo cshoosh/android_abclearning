@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { GestureResponderEvent, Image, View, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Text } from '../components/AppText';
 import { BigButton, Header, Pill, Screen } from '../components/ui';
 import { canAccessLetter } from '../domain/access';
@@ -28,9 +28,18 @@ export default function Tracing() {
   const doneRef = useRef(false);
   const state = useAppStore();
   const alphabet = getLearningLetters(state.language);
+  const { letter: requestedLetter, adventureDay } = useLocalSearchParams<{ letter?: string; adventureDay?: string }>();
+  useEffect(() => {
+    if (!requestedLetter) return;
+    const requestedIndex = alphabet.findIndex(entry => entry.upper === requestedLetter);
+    if (requestedIndex >= 0) setIndex(requestedIndex);
+  }, [requestedLetter, state.language, alphabet]);
   const item = alphabet[index];
   const locked = !canAccessLetter(index, state.premium);
   const letter = lower ? item.lower : item.upper;
+  const introPrompt = state.language === 'ur'
+    ? `انگلی سے حرف ${getSpokenLetterName(item, state.language)} لکھیں`
+    : `Let's trace the ${lower ? 'small' : 'big'} letter ${item.upper} with your finger.`;
   const boardHeight = landscape ? Math.max(165, Math.min(285, height - 145)) : Math.max(145, Math.min(285, height * 0.27));
   const baseLetterSize = landscape ? Math.min(180, height * 0.48) : Math.min(210, boardHeight * 0.72);
   // Lowercase letters use x-height, so render and score them at the same
@@ -42,6 +51,12 @@ export default function Tracing() {
   const glyphMask = useMemo(() => decodeTraceMask(traceGlyphMasks[glyphKey]), [glyphKey]);
   const glyphTraceMask = useMemo(() => thinTraceMask(glyphMask), [glyphMask]);
   const glyphClipPath = useMemo(() => traceMaskToSvgPath(glyphMask), [glyphMask]);
+
+  useEffect(() => {
+    if (!state.hydrated || locked) return;
+    speak(introPrompt, state.voice, state.language);
+  }, [introPrompt, locked, state.hydrated, state.voice, state.language]);
+
   const tracePath = marks.map((point, pointIndex) => `${pointIndex === 0 || point.strokeStart ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
   const progressPercent = Math.min(100, Math.round((fillProgress / TRACE_FILL_THRESHOLD) * 100));
   const casePicker = state.language === 'en' && <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -116,6 +131,7 @@ export default function Tracing() {
       doneRef.current = true;
       setDone(true);
       state.reward('trace', state.language === 'ur' ? `ur:${item.upper}` : item.upper);
+      if (adventureDay) state.completeAdventureStep(adventureDay, 'trace');
       speak('Wonderful tracing!', state.voice, state.language);
     }
   }
@@ -154,9 +170,10 @@ export default function Tracing() {
           <View style={{ width: '29%', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
             {casePicker}
             {prompt}
-            {instructions}
-            <View style={{ width: '100%', alignItems: 'center', gap: 8 }}>{actions}</View>
-          </View>
+          {instructions}
+          <View style={{ width: '100%', alignItems: 'center', gap: 8 }}>{actions}</View>
+          {done && adventureDay && <BigButton small={compact} label="Back to adventure" emoji="🌟" color={colors.green} onPress={() => router.back()} />}
+        </View>
           <View style={{ width: '69%' }}>{board}</View>
         </View>
         : <>
@@ -165,6 +182,7 @@ export default function Tracing() {
           {board}
           {instructions}
           {actions}
+          {done && adventureDay && <BigButton small={compact} label="Back to adventure" emoji="🌟" color={colors.green} onPress={() => router.back()} />}
         </>}
   </Screen>;
 }

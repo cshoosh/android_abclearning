@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../components/AppText';
-import { router } from 'expo-router';
 import { animals } from '../data/content';
 import { getLearningLetters } from '../data/learningLetters';
 import { BigButton, BottomSheet, Header, Screen } from '../components/ui';
@@ -72,11 +71,13 @@ export default function Stickers() {
                 )}
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={translateText(`Interesting facts about ${animal.name}`, language)}
+                  accessibilityLabel={translateText(earned ? `Interesting facts about ${animal.name}` : `Collect the ${animal.name} sticker to unlock facts`, language)}
+                  accessibilityState={{ disabled: !earned }}
+                  disabled={!earned}
                   onPress={() => setSelectedAnimal(animal)}
-                  style={{ alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 16, backgroundColor: '#DFF3FC' }}
+                  style={{ alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 16, backgroundColor: earned ? '#DFF3FC' : '#F0F3F4' }}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: '900', color: '#244968' }}>Interesting facts  ›</Text>
+                  <Text style={{ fontSize: 12, fontWeight: '900', color: earned ? '#244968' : '#74858D' }}>{earned ? 'Interesting facts  ›' : '🔒 Collect sticker to unlock'}</Text>
                 </Pressable>
               </View>
             </View>
@@ -85,18 +86,11 @@ export default function Stickers() {
       </View>
 
       <BottomSheet
-        visible={Boolean(selectedAnimal)}
+        visible={Boolean(selectedAnimal && stickers.includes(selectedAnimal.name))}
         onClose={() => setSelectedAnimal(null)}
         title={selectedAnimal ? `Fun facts about ${selectedAnimal.name}` : 'Animal facts'}
       >
         {selectedAnimal && (() => {
-          const earned = stickers.includes(selectedAnimal.name);
-          const letter = alphabet.find(item => item.animal === selectedAnimal.name);
-          const letterIndex = letter ? alphabet.findIndex(item => item.upper === letter.upper) : -1;
-          const needsPremium = Boolean(letter && !premium && letterIndex >= 6);
-          const route = letter ? (needsPremium ? '/parent-gate' : '/find-letter') : '/counting';
-          const actionLabel = needsPremium ? 'Ask a grown-up' : letter ? 'Play letter challenge' : 'Play Count & Feed';
-
           return <View style={{ alignItems: 'center', gap: 12, paddingBottom: 4 }}>
             <View style={{ width: 112, height: 112, borderRadius: 34, backgroundColor: selectedAnimal.color, alignItems: 'center', justifyContent: 'center' }}>
               <AnimalIllustration name={selectedAnimal.name} emoji={selectedAnimal.emoji} size={76} />
@@ -105,8 +99,7 @@ export default function Stickers() {
             <Text style={{ width: '100%', padding: 16, borderRadius: 20, backgroundColor: '#FFF0C5', fontSize: 16, lineHeight: 23, fontWeight: '800', color: '#35586B', textAlign: 'center' }}>
               {getStickerFact(selectedAnimal.name, language)}
             </Text>
-            {!earned && <BigButton label={actionLabel} emoji={needsPremium ? '🔒' : '🎮'} color="#DFF3FC" onPress={() => { setSelectedAnimal(null); router.push(route as never); }} />}
-            {earned && <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars)} />}
+            <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars)} />
           </View>;
         })()}
       </BottomSheet>

@@ -1,23 +1,16 @@
-import { getLocales } from 'expo-localization';
-
 export const languageMetadata = {
   en: { label: 'English', nativeLabel: 'English', direction: 'ltr', speechLocale: 'en-US' },
   ur: { label: 'Urdu', nativeLabel: 'اردو', direction: 'rtl', speechLocale: 'ur-PK' },
 } as const;
 export type AppLanguage = keyof typeof languageMetadata;
-function deviceRegionCode(): string | null | undefined {
-  const locale = getLocales()[0];
-  return locale?.regionCode ?? locale?.languageRegionCode;
-}
-export function getSupportedLanguages(regionCode: string | null | undefined = deviceRegionCode()): AppLanguage[] {
-  return regionCode?.toUpperCase() === 'PK' ? ['en', 'ur'] : ['en'];
+export function getSupportedLanguages(_regionCode?: string | null): AppLanguage[] {
+  return Object.keys(languageMetadata) as AppLanguage[];
 }
 export function getLanguageOptions(regionCode?: string | null): Array<{ code: AppLanguage; label: string; nativeLabel: string; direction: string; speechLocale: string }> {
   return getSupportedLanguages(regionCode).map(code => ({ code, ...languageMetadata[code] }));
 }
 export function normalizeAppLanguage(language: unknown): AppLanguage {
-  if (language === 'ur' && getSupportedLanguages().includes('ur')) return 'ur';
-  return 'en';
+  return language === 'ur' ? 'ur' : 'en';
 }
 
 const urdu: Record<string, string> = {
@@ -81,6 +74,36 @@ const urdu: Record<string, string> = {
   'Letters traced': 'لکھے گئے حروف',
   'Activities played': 'کھیلی گئی سرگرمیاں',
   'Stars earned': 'حاصل ستارے',
+  'This week': 'اس ہفتے',
+  'activities completed': 'سرگرمیاں مکمل ہوئیں',
+  'days played': 'دن کھیلا',
+  'No activities completed in the last 7 days.': 'گزشتہ 7 دنوں میں کوئی سرگرمی مکمل نہیں ہوئی۔',
+  'Practice suggestion': 'مشق کی تجویز',
+  'Trace this letter together:': 'یہ حرف مل کر بنائیں:',
+  'Grown-up tip': 'والدین کے لیے مشورہ',
+  'Trace the letter in the air together, then find something that begins with it.': 'حرف کو مل کر ہوا میں بنائیں، پھر اس سے شروع ہونے والی کوئی چیز ڈھونڈیں۔',
+  'You have explored every letter. Revisit a favorite together!': 'آپ نے سب حروف دیکھ لیے ہیں۔ مل کر اپنا پسندیدہ حرف دہرائیں!',
+  'You have tried every available letter. Revisit a favorite together!': 'آپ نے تمام دستیاب حروف دیکھ لیے ہیں۔ مل کر اپنا پسندیدہ حرف دہرائیں!',
+  'All letters explored': 'تمام حروف دیکھ لیے گئے',
+  "Today's 5-minute adventure": 'آج کا 5 منٹ کا مہم جو کھیل',
+  'A little learning journey for today.': 'آج کے لیے سیکھنے کا ایک چھوٹا سفر۔',
+  "Today's letter": 'آج کا حرف',
+  'Meet the letter': 'حرف سے ملیں',
+  'Listen to the letter and word, then say them together.': 'حرف اور لفظ سنیں، پھر دونوں ساتھ بولیں۔',
+  'Listen & say': 'سنیں اور بولیں',
+  'Trace the letter': 'حرف بنائیں',
+  'Trace this letter with your finger. Take your time!': 'اس حرف کو انگلی سے بنائیں۔ آرام سے کریں!',
+  'Start tracing': 'حرف بنانا شروع کریں',
+  'Try it together': 'مل کر کوشش کریں',
+  'Find something nearby that starts with this letter.': 'قریب کوئی ایسی چیز ڈھونڈیں جس کا نام اس حرف سے شروع ہو۔',
+  'We found it!': 'ہم نے ڈھونڈ لیا!',
+  'Adventure complete!': 'مہم مکمل!',
+  'You earned a star. Come back tomorrow for another little adventure.': 'آپ نے ایک ستارہ جیتا۔ ایک اور چھوٹی مہم کے لیے کل واپس آئیں۔',
+  'Step complete': 'مرحلہ مکمل',
+  'Ready when you are': 'جب تیار ہوں شروع کریں',
+  'This adventure works offline and progress stays on this device.': 'یہ مہم انٹرنیٹ کے بغیر چلتی ہے اور پیش رفت اسی ڈیوائس پر محفوظ رہتی ہے۔',
+  'Finish the step above first.': 'پہلے اوپر والا مرحلہ مکمل کریں۔',
+  'Back to adventure': 'مہم پر واپس جائیں',
   'Progress is stored on this device. It is a play summary, not an educational assessment.': 'سرگرمیاں اسی ڈیوائس میں محفوظ ہیں۔ یہ کھیل کا خلاصہ ہے، تعلیمی جانچ نہیں۔',
   'App language': 'ایپ کی زبان',
   'Language': 'زبان',
@@ -101,6 +124,8 @@ const urdu: Record<string, string> = {
   'OFF': 'آف',
   'Turn voice off': 'بولنے کی آواز بند کریں',
   'Turn voice on': 'بولنے کی آواز چلائیں',
+  'Turn music off': 'پس منظر کی موسیقی بند کریں',
+  'Turn music on': 'پس منظر کی موسیقی چلائیں',
   'Reset all progress': 'ساری سرگرمیاں مٹائیں',
   'Reset this device?': 'ڈیوائس کی سرگرمیاں مٹائیں؟',
   'This clears stars, stickers and activity progress. Your profile and Premium access will stay.': 'اس سے ستارے، اسٹیکرز اور سرگرمیاں مٹ جائیں گی۔ پروفائل اور پریمیم برقرار رہیں گے۔',
@@ -166,12 +191,16 @@ const urdu: Record<string, string> = {
   'Colors': 'رنگ',
   'Shapes': 'شکلیں',
   'Tap each one and say it together!': 'ہر چیز کو چھوئیں اور نام ساتھ بولیں!',
+  'Did you know?': 'کیا آپ جانتے ہیں؟',
+  'Tap a color to find out something fun!': 'مزے کی بات جاننے کے لیے کسی رنگ پر ٹیپ کریں۔',
+  'Tap a shape to find out something fun!': 'مزے کی بات جاننے کے لیے کسی شکل پر ٹیپ کریں۔',
   'More to explore': 'اور بھی ہے',
   'That’s': 'یہ ہے',
   'Red': 'سرخ', 'Blue': 'نیلا', 'Yellow': 'پیلا', 'Green': 'سبز', 'Orange': 'نارنجی', 'Purple': 'جامنی', 'Pink': 'گلابی',
   'Circle': 'دائرہ', 'Square': 'مربع', 'Triangle': 'تکون', 'Star': 'ستارہ', 'Rectangle': 'مستطیل', 'Heart': 'دل',
   'Alligator': 'الیگیٹر', 'Hippo': 'دریائی گھوڑا', 'Iguana': 'آئیگوانا', 'Jaguar': 'جیگوار', 'Koala': 'کوآلا', 'Newt': 'نیوٹ', 'Quail': 'بٹیر', 'Snake': 'سانپ', 'Unicorn': 'یونیکورن', 'Vulture': 'گدھ', 'Whale': 'وہیل', 'X-ray fish': 'ایکس رے مچھلی', 'Yak': 'یاک',
   'Lion': 'شیر', 'Elephant': 'ہاتھی', 'Monkey': 'بندر', 'Panda': 'پانڈا', 'Giraffe': 'زرافہ', 'Zebra': 'زیبرا', 'Bear': 'ریچھ', 'Rabbit': 'خرگوش', 'Cat': 'بلی', 'Dog': 'کتا', 'Penguin': 'پینگوئن', 'Frog': 'مینڈک', 'Fox': 'لومڑی', 'Owl': 'الو', 'Dolphin': 'ڈولفن', 'Turtle': 'کچھوا', 'Cow': 'گائے', 'Sheep': 'بھیڑ',
+  'Goat': 'بکری', 'Butterfly': 'تتلی', 'Bird': 'چڑیا', 'Parrot': 'طوطا', 'Fish': 'مچھلی', 'Horse': 'گھوڑا',
   'Jungle': 'گھنا جنگل', 'Ocean': 'سمندر', 'Farm': 'کھیت', 'Home': 'گھر',
   'Forest': 'درختوں والا جنگل', 'Pond': 'تالاب', 'Savanna': 'ساوانا', 'Grassland': 'گھاس کا میدان', 'Mountains': 'پہاڑ',
   'Count & Feed': 'گنیں اور کھلائیں',
@@ -290,7 +319,7 @@ const urdu: Record<string, string> = {
 };
 
 const wordTranslations: Record<string, string> = {
-  Apple: 'سیب', Ball: 'گیند', 'Ice cream': 'آئس کریم', House: 'گھر', Jellyfish: 'جیلی فِش', Kite: 'پتنگ', Nest: 'گھونسلا', Queen: 'ملکہ', Sun: 'سورج', Umbrella: 'چھتری', Violin: 'وائلن', Whale: 'وہیل', Xylophone: 'زائلوفون', 'Yo-yo': 'یو یو', Yak: 'یاک',
+  Apple: 'سیب', Ball: 'گیند', Cookie: 'بسکٹ', Drum: 'ڈھول', Egg: 'انڈا', Flower: 'پھول', Grapes: 'انگور', House: 'گھر', 'Ice cream': 'آئس کریم', Jellyfish: 'جیلی فِش', Kite: 'پتنگ', Leaf: 'پتا', Moon: 'چاند', Nest: 'گھونسلا', Orange: 'سنگترہ', Pizza: 'پیزا', Queen: 'ملکہ', Rose: 'گلاب', Sun: 'سورج', Train: 'ریل گاڑی', Umbrella: 'چھتری', Violin: 'وائلن', Water: 'پانی', Whale: 'وہیل', Xylophone: 'زائلوفون', 'Yo-yo': 'یو یو', Yak: 'یاک', Zoo: 'چڑیا گھر',
 };
 
 export function translateText(value: string, language: AppLanguage): string {

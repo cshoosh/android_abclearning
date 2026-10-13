@@ -1,5 +1,5 @@
 import { Text } from '../components/AppText';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { BigButton, Header, Screen } from '../components/ui';
 import { createCountRounds } from '../data/playActivities';
@@ -18,6 +18,13 @@ export default function Counting() {
   const [count, setCount] = useState(0);
   const [done, setDone] = useState(false);
   const activity = rounds[round];
+
+  useEffect(() => {
+    if (!state.hydrated) return;
+    const feedingQuestion = translateText(`Can you feed ${activity.friend}?`, state.language);
+    const feedingTask = translateText(`Tap ${activity.target} ${activity.food}!`, state.language);
+    speak(`${feedingQuestion} ${feedingTask}`, state.voice, state.language);
+  }, [activity.food, activity.friend, activity.target, state.hydrated, state.language, state.voice]);
 
   function addFood() {
     if (done) return;

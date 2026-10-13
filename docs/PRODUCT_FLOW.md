@@ -4,6 +4,8 @@
 
 Launch → optional child onboarding → Home → Learning Activity → Reward → Sticker/Progress → Home.
 
+Home also offers a daily three-step adventure: hear the day's letter and word, trace the letter, then find a real-world example together. The letter rotates by local calendar day and completion is saved on-device.
+
 Onboarding has three short steps: welcome, optional animal buddy, and voice setting. No account or child name is required.
 
 ## Parent flow

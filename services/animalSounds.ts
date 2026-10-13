@@ -1,5 +1,3 @@
-import { preload } from 'expo-audio';
-
 const animalSoundAssets: Record<string, number> = {
   Alligator: require('../assets/sounds/alligator.mp3'),
   Lion: require('../assets/sounds/lion.mp3'),
@@ -31,12 +29,6 @@ const animalSoundAssets: Record<string, number> = {
   Unicorn: require('../assets/sounds/unicorn.mp3'),
   'X-ray fish': require('../assets/sounds/x-ray-fish.mp3'),
 };
-
-// Start buffering animal sounds as soon as this module is loaded so the first
-// tap can play without waiting for the audio file to load.
-Object.values(animalSoundAssets).forEach(source => {
-  void preload(source).catch(() => undefined);
-});
 
 export function hasAnimalSound(animalName: string): boolean {
   return animalSoundAssets[animalName] !== undefined;

@@ -5,23 +5,81 @@ import { clearPlayProgress } from '../domain/progress';
 import { normalizeAppLanguage } from '../localization';
 
 type StickerRewardNotice = { id: number; name: string };
-type AppState = Progress & { stickerReward: StickerRewardNotice | null; clearStickerReward: (id: number) => void; hydrated: boolean; parentUnlocked: boolean; purchaseStatusChecked: boolean; unlockParent: () => void; lockParent: () => void; setVerifiedPremium: (premium: boolean) => void; setPurchaseStatusChecked: () => void; hydrate: () => Promise<void>; patch: (values: Partial<Progress>) => void; reward: (activity: string, letter?: string) => void; reset: () => void };
+const PREMIUM_TRIAL_DURATION_MS = 3 * 24 * 60 * 60 * 1000;
+type AppState = Progress & { stickerReward: StickerRewardNotice | null; clearStickerReward: (id: number) => void; hydrated: boolean; parentUnlocked: boolean; purchaseStatusChecked: boolean; paidPremium: boolean; reviewerPremium: boolean; premiumTrialEndsAt: number | null; unlockParent: () => void; lockParent: () => void; setVerifiedPremium: (premium: boolean) => void; setReviewerPremium: (premium: boolean) => void; setPurchaseStatusChecked: () => void; refreshPremiumTrial: () => void; hydrate: (cutoffAt?: number) => Promise<void>; patch: (values: Partial<Progress>) => void; reward: (activity: string, letter?: string) => void; completeAdventureStep: (date: string, step: string) => boolean; reset: () => void };
+
+function effectiveNow(progress: Progress, now: number): number {
+  return Math.max(now, progress.premiumTrialLastSeenAt ?? 0);
+}
+
+function activeTrialEnd(progress: Progress, now: number): number | null {
+  const startedAt = progress.premiumTrialStartedAt;
+  if (startedAt === null) return null;
+  const endsAt = startedAt + PREMIUM_TRIAL_DURATION_MS;
+  return effectiveNow(progress, now) < endsAt ? endsAt : null;
+}
+
 export const useAppStore = create<AppState>((set,get) => ({
-  ...initialProgress, stickerReward: null, hydrated: false, parentUnlocked:false, purchaseStatusChecked:false,
+  ...initialProgress, stickerReward: null, hydrated: false, parentUnlocked:false, purchaseStatusChecked:false, paidPremium:false, reviewerPremium:false, premiumTrialEndsAt:null,
   clearStickerReward:id=>set(state=>state.stickerReward?.id===id?{stickerReward:null}:{}),
   unlockParent:()=>set({parentUnlocked:true}), lockParent:()=>set({parentUnlocked:false}),
-  setVerifiedPremium:premium=>{const next={...get(),premium};set({premium,purchaseStatusChecked:true});void writeProgress({...toProgress(next),premium:false}).catch(()=>undefined);},
+  setVerifiedPremium:premium=>{
+    const current=get();
+    const now=effectiveNow(current,Date.now());
+    const trialEndsAt=activeTrialEnd(current,now);
+    const next={...current,premiumTrialLastSeenAt:current.premiumTrialStartedAt===null?current.premiumTrialLastSeenAt:now};
+    const reviewerPremium=current.reviewerPremium;
+    set({paidPremium:premium,premium:premium||reviewerPremium||trialEndsAt!==null,premiumTrialEndsAt:premium||reviewerPremium?null:trialEndsAt,purchaseStatusChecked:true,premiumTrialLastSeenAt:next.premiumTrialLastSeenAt});
+    void writeProgress({...toProgress(next),premium:false}).catch(()=>undefined);
+  },
+  setReviewerPremium:premium=>{
+    const current=get();
+    const trialEndsAt=activeTrialEnd(current,effectiveNow(current,Date.now()));
+    set({reviewerPremium:premium,premium:current.paidPremium||premium||trialEndsAt!==null,premiumTrialEndsAt:current.paidPremium||premium?null:trialEndsAt});
+  },
   setPurchaseStatusChecked:()=>set({purchaseStatusChecked:true}),
-  hydrate: async () => { const value = await readProgress().catch(() => initialProgress); set({ ...value, language: normalizeAppLanguage(value.language), premium: false, hydrated: true }); },
+  refreshPremiumTrial:()=>{
+    const current=get();
+    if(current.premiumTrialStartedAt===null)return;
+    const now=effectiveNow(current,Date.now());
+    const trialEndsAt=activeTrialEnd(current,now);
+    set({premium:current.paidPremium||current.reviewerPremium||trialEndsAt!==null,premiumTrialEndsAt:current.paidPremium||current.reviewerPremium?null:trialEndsAt,premiumTrialLastSeenAt:now});
+    void writeProgress({...toProgress({...current,premiumTrialLastSeenAt:now}),premium:false}).catch(()=>undefined);
+  },
+  hydrate: async (cutoffAt = 0) => {
+    const value = await readProgress().catch(() => initialProgress);
+    const now = Date.now();
+    const trialStartedAt = value.premiumTrialStartedAt ?? (now < cutoffAt ? now : null);
+    const progress = {
+      ...value,
+      premiumTrialStartedAt: trialStartedAt,
+      premiumTrialLastSeenAt: trialStartedAt === null ? value.premiumTrialLastSeenAt : Math.max(now, value.premiumTrialLastSeenAt ?? 0),
+    };
+    const trialEndsAt = activeTrialEnd(progress, now);
+    // Parent access is transient session state; persisted progress must not reset a gate just opened.
+    set({ ...progress, parentUnlocked: get().parentUnlocked, language: normalizeAppLanguage(value.language), premium: trialEndsAt !== null, premiumTrialEndsAt: trialEndsAt, paidPremium: false, reviewerPremium: false, hydrated: true });
+    void writeProgress({ ...progress, premium: false }).catch(() => undefined);
+  },
   patch: values => {
     const normalizedValues = values.language === undefined ? values : { ...values, language: normalizeAppLanguage(values.language) };
     const next = { ...get(), ...normalizedValues };
     set(normalizedValues);
     void writeProgress(toProgress(next)).catch(() => undefined);
   },
+  completeAdventureStep: (date, step) => {
+    const current = get();
+    if (current.dailyAdventureDate !== date || current.dailyAdventureSteps.includes(step)) return false;
+    const dailyAdventureSteps = [...current.dailyAdventureSteps, step];
+    set({ dailyAdventureSteps });
+    void writeProgress(toProgress({ ...current, dailyAdventureSteps })).catch(() => undefined);
+    return true;
+  },
   reward: (activity, letter) => {
     const current = get();
-    const next = buildReward(current, activity, letter);
+    const next = {
+      ...buildReward(current, activity, letter),
+      activityHistory: [...current.activityHistory, { activity, at: Date.now(), ...(letter ? { item: letter } : {}) }].slice(-180),
+    };
     const sticker = next.stickers.find(name => !current.stickers.includes(name));
     set({ ...next, stickerReward: sticker ? { id: Date.now(), name: sticker } : null });
     void writeProgress(next).catch(() => undefined);
@@ -30,7 +88,7 @@ export const useAppStore = create<AppState>((set,get) => ({
 }));
 
 function toProgress(state: AppState): Progress {
-  const { stickerReward: _stickerReward, clearStickerReward: _clearStickerReward, hydrated: _hydrated, parentUnlocked: _parentUnlocked, purchaseStatusChecked: _purchaseStatusChecked, unlockParent: _unlock, lockParent: _lock, setVerifiedPremium: _setPremium, setPurchaseStatusChecked: _setChecked, hydrate: _hydrate, patch: _patch, reward: _reward, reset: _reset, ...progress } = state;
+  const { stickerReward: _stickerReward, clearStickerReward: _clearStickerReward, hydrated: _hydrated, parentUnlocked: _parentUnlocked, purchaseStatusChecked: _purchaseStatusChecked, paidPremium: _paidPremium, reviewerPremium: _reviewerPremium, premiumTrialEndsAt: _trialEndsAt, refreshPremiumTrial: _refreshTrial, unlockParent: _unlock, lockParent: _lock, setVerifiedPremium: _setPremium, setReviewerPremium: _setReviewerPremium, setPurchaseStatusChecked: _setChecked, hydrate: _hydrate, patch: _patch, reward: _reward, completeAdventureStep: _completeAdventureStep, reset: _reset, ...progress } = state;
   // Premium is store-verified and must never be restored from editable local storage.
   return { ...progress, premium: false };
 }

@@ -9,7 +9,7 @@ export function useWrongAnswerFeedback(voice: boolean, language: AppLanguage) {
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastFeedbackAt = useRef(0);
 
-  const showWrongAnswer = useCallback(() => {
+  const showWrongAnswer = useCallback((announce = true) => {
     setMessage(translateText(WRONG_ANSWER_MESSAGE, language));
     if (timeout.current) clearTimeout(timeout.current);
     timeout.current = setTimeout(() => setMessage(''), MESSAGE_DURATION_MS);
@@ -17,7 +17,7 @@ export function useWrongAnswerFeedback(voice: boolean, language: AppLanguage) {
     const now = Date.now();
     if (now - lastFeedbackAt.current >= 400) {
       lastFeedbackAt.current = now;
-      playWrongAnswerFeedback(voice, language);
+      playWrongAnswerFeedback(announce ? voice : false, language);
     }
   }, [language, voice]);
 

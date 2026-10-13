@@ -2,7 +2,6 @@ import { Text } from './AppText';
 import { AnimalIllustration } from './AnimalIllustration';
 import React, { useEffect } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { useLocales } from 'expo-localization';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import Animated, { BounceIn, cancelAnimation, Easing, FadeInUp, FadeOut, LinearTransition, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
@@ -13,6 +12,7 @@ import { speak } from '../services/audio';
 import { gridColumns } from '../domain/access';
 import { getLanguageOptions, isRTL, translateText } from '../localization';
 import { playUiSound } from '../services/uiSoundEvents';
+import { useLanguageSelectorVisibility } from '../hooks/useLanguageSelectorVisibility';
 
 export function Screen({children, scroll=true}:React.PropsWithChildren<{scroll?:boolean}>) {
   const language = useAppStore(state => state.language);
@@ -84,17 +84,10 @@ export function BottomSheet({visible,onClose,title,children}:React.PropsWithChil
 export function LanguageSwitcher() {
   const { language, patch } = useAppStore();
   const [open,setOpen] = React.useState(false);
-  const locales = useLocales();
-  const regionCode = locales[0]?.regionCode ?? locales[0]?.languageRegionCode;
-  const languageOptions = getLanguageOptions(regionCode);
-  const urduAvailable = languageOptions.some(option => option.code === 'ur');
+  const visible = useLanguageSelectorVisibility();
+  const languageOptions = getLanguageOptions();
   const currentLanguage = languageOptions.find(option => option.code === language) ?? languageOptions[0];
-  useEffect(() => {
-    if (language === 'ur' && !urduAvailable) {
-      patch({ language: 'en' });
-      setOpen(false);
-    }
-  }, [language, patch, urduAvailable]);
+  if (!visible) return null;
   return <>
     {languageOptions.length > 1 && <>
       <View style={{ width:'100%', alignItems:'flex-end' }}>

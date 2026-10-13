@@ -2,7 +2,7 @@
   "expo": {
     "name": "ABC Friends",
     "slug": "abc-friends",
-    "version": "1.0.1",
+    "version": "1.0.3",
     "orientation": "default",
     "scheme": "abckids",
     "icon": "./assets/icon.png",
@@ -12,7 +12,8 @@
     },
     "android": {
       "package": "com.abckids.learning",
-      "versionCode": 2,
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 22,
       "adaptiveIcon": {
         "backgroundColor": "#29B9F2",
         "foregroundImage": "./assets/android-icon-foreground.png"
@@ -27,6 +28,7 @@
       ]
     },
     "web": {
+      "output": "static",
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
@@ -41,7 +43,12 @@
       ],
       "expo-router",
       "expo-sqlite",
-      "expo-audio",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false
+        }
+      ],
       "expo-status-bar",
       "expo-asset",
       [
@@ -67,7 +74,10 @@
           "imageWidth": 240,
           "resizeMode": "contain"
         }
-      ]
+      ],
+      "@react-native-firebase/app",
+      "./plugins/withPlayUploadSigning.js",
+      "expo-secure-store"
     ]
   },
   "react-native-google-mobile-ads": {

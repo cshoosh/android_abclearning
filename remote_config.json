@@ -1,0 +1,36 @@
+{
+  "conditions": [
+    {
+      "name": "Pakistan",
+      "expression": "device.country in ['pk']",
+      "tagColor": "GREEN"
+    }
+  ],
+  "parameters": {
+    "language_selector_enabled": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "conditionalValues": {
+        "Pakistan": {
+          "value": "true"
+        }
+      },
+      "description": "Show the language selector for devices Firebase identifies as being in Pakistan only.",
+      "valueType": "BOOLEAN"
+    },
+    "premium_trial_cutoff_utc": {
+      "defaultValue": {
+        "value": ""
+      },
+      "conditionalValues": {
+        "Pakistan": {
+          "value": "2027-01-01T00:00:00.000Z"
+        }
+      },
+      "description": "Pakistan-only UTC cutoff for starting the one-time, no-payment 72-hour Premium preview. New installs on/after this time do not get a trial. Set the Pakistan value to an empty string to disable the campaign.",
+      "valueType": "STRING"
+    }
+  },
+  "parameterGroups": {}
+}

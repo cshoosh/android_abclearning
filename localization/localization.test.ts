@@ -65,6 +65,25 @@ describe('language support', () => {
     expect(translateText('Learn ABC', 'ur')).toBe('اردو حروف سیکھیں');
   });
 
+  it('keeps Meet companions for native Urdu animal examples and every English letter', () => {
+    const urduAnimalExamples = getLearningLetters('ur').filter(letter => letter.animal);
+    expect(urduAnimalExamples.map(letter => letter.animal)).toEqual([
+      'Goat', 'Butterfly', 'Bird', 'Rabbit', 'Giraffe', 'Lion', 'Parrot', 'Fish', 'Elephant', 'Horse',
+    ]);
+    expect(urduAnimalExamples.every(letter => letter.animalEmoji)).toBe(true);
+    expect(urduAnimalExamples.every(letter => translateLearningWord(letter.animal!, 'ur') !== letter.animal)).toBe(true);
+    expect(getLearningLetters('en').every(letter => letter.animal && letter.animalEmoji)).toBe(true);
+  });
+
+  it('keeps the G example distinct from its Meet animal and uses zoo animals for Zoo', () => {
+    const giraffeLetter = alphabet.find(letter => letter.upper === 'G');
+    const zooLetter = alphabet.find(letter => letter.upper === 'Z');
+    expect(giraffeLetter).toMatchObject({ word: 'Grapes', emoji: '🍇', animal: 'Giraffe' });
+    expect(giraffeLetter?.word).not.toBe(giraffeLetter?.animal);
+    expect(zooLetter).toMatchObject({ word: 'Zoo', emoji: '🦁🐘🐒', animal: 'Zebra' });
+    expect(translateLearningWord('Grapes', 'ur')).toBe('انگور');
+  });
+
   it('provides direction and speech metadata for each supported language', () => {
     expect(isRTL('ur')).toBe(true);
     expect(isRTL('en')).toBe(false);

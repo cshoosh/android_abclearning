@@ -28,7 +28,7 @@ npm test
 
 ## Activities
 
-ABC lessons A–Z, generous finger tracing, 26 animal cards, find-the-letter, letter/animal matching, colors and shapes, three mini-game modes, Count & Feed, Animal Homes, Memory Match, local stars/stickers, and parent progress/settings. The free/premium limits apply to alphabet, tracing, animals, mini-game modes, and stickers. A one-time Premium purchase unlocks the full learning library and removes the parent-dashboard ad. See [the interactivity research note](docs/INTERACTIVITY_RESEARCH.md) for the design rationale.
+ABC lessons A–Z, generous finger tracing, 26 animal cards, find-the-letter, letter/animal matching, colors and shapes, three mini-game modes, Count & Feed, Animal Homes, Memory Match, a daily three-step adventure, local stars/stickers, and parent progress/settings. Daily adventures rotate through available letters, run offline, and save completion on-device. The free/premium limits apply to alphabet, tracing, animals, mini-game modes, and stickers. A one-time Premium purchase unlocks the full learning library and removes the parent-dashboard ad. See [the interactivity research note](docs/INTERACTIVITY_RESEARCH.md) for the design rationale.
 
 ## Android and tablet
 
