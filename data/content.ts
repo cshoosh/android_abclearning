@@ -21,6 +21,13 @@ const animalCardColors: Record<string, string> = {
 export const animals = alphabet.flatMap(letter => letter.animal && letter.animalEmoji
   ? [{ name: letter.animal, emoji: letter.animalEmoji, color: animalCardColors[letter.animal] ?? '#EAF2F5' }]
   : []);
+const avatarOptionNames = ['Lion', 'Panda', 'Elephant', 'Frog', 'Cat', 'Giraffe', 'Rabbit', 'Penguin'] as const;
+export const avatarOptions = avatarOptionNames.map(name => {
+  const animal = animals.find(option => option.name === name)
+    ?? (name === 'Penguin' ? { name, emoji: '🐧', color: '#E4F4FA' } : undefined);
+  if (!animal) throw new Error(`Missing avatar animal: ${name}`);
+  return animal;
+});
 export const colorsAndShapes = [
   {name:'Red',emoji:'🔴',color:'#FF7777'},{name:'Blue',emoji:'🔵',color:'#67C5F0'},{name:'Yellow',emoji:'🟡',color:'#FFD34F'},{name:'Green',emoji:'🟢',color:'#69CB89'},{name:'Orange',emoji:'🟠',color:'#FF9956'},{name:'Purple',emoji:'🟣',color:'#AA8BEF'},{name:'Pink',emoji:'💗',color:'#F28EB5'},
   {name:'Circle',emoji:'⚪',color:'#D8ECF5'},{name:'Square',emoji:'🟦',color:'#70C5EB'},{name:'Triangle',emoji:'🔺',color:'#FF9B60'},{name:'Star',emoji:'⭐',color:'#FFD34F'},{name:'Rectangle',emoji:'🟪',color:'#A98AEF'},{name:'Heart',emoji:'❤️',color:'#FF7E7E'},

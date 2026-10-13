@@ -1,68 +1,49 @@
 # ABC Friends Privacy Policy
 
-**Last updated: October 2, 2026**
+**Last updated: October 13, 2026**
 
-ABC Friends is an offline-first learning app for children and caregivers. A child can use the learning activities without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. On Android, a non-personalized ad may appear only in the parent-gated dashboard while Premium is inactive. An adult may buy or restore a one-time Premium purchase through Google Play.
+ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.
 
-## 1. Who this policy is for
+## 1. About this policy
 
-ABC Friends is made for young children and their parents or caregivers. This policy explains what information stays on the device, what may be shared with service providers, and how parents can manage or delete it.
-
-**App operator:** ABC Friends  
-**Privacy contact:** [info@021labs.online](mailto:info@021labs.online)
+This policy explains what ABC Friends keeps on a device, what limited information may be handled by service providers, and how parents can manage or delete information.
 
 ## 2. Information kept on the device
 
-A parent may choose a short nickname and an animal avatar for a child. ABC Friends also saves the selected app language and sound settings, letters viewed or traced, activities played, stars, and stickers. This information stays on the device. ABC Friends does not send the child’s nickname, avatar, or learning progress to us.
+A parent may choose a short nickname and an animal avatar for a child. The app also saves the selected language and sound settings, letters viewed or traced, activities played, stars, and stickers. This information stays on the device. ABC Friends does not receive the child’s nickname, avatar, or learning progress.
 
-Please do not use a nickname that includes a child’s full name, school, address, phone number, or other private details. The operating system or a device backup service may copy app data according to the family’s device settings; that backup is controlled by the device provider, not ABC Friends.
+Please avoid nicknames that include a child’s full name, school, address, phone number, or other private details. A device backup may keep a copy according to the family’s device settings; that backup is managed by the device provider.
 
-## 3. Speech and sound
+## 3. Voice and sounds
 
-When voice is turned on, ABC Friends asks the device’s built-in text-to-speech service to speak letters and words. The app does not record a child’s voice or use speech recognition. The device or speech-service provider may handle the text under its own settings and privacy terms. Bundled animal sounds play from the device and are not uploaded by ABC Friends.
+When voice is on, the device can speak letters and words aloud. ABC Friends does not record a child’s voice or recognize spoken speech. The device’s voice feature may handle the text according to its own settings and privacy terms. Animal sounds included in the app play on the device and are not uploaded by ABC Friends.
 
-## 4. What we do not use
+## 4. Service providers and sharing
 
-ABC Friends does not run its own behavioral advertising or user analytics, social features, public child profiles, or child-to-child messaging. It does not ask for a child’s precise location, contacts, photos, camera access, or microphone recordings. We do not sell children’s information.
+ABC Friends does not sell children’s information or share a child’s nickname, avatar, or learning progress. To provide app features, process adult purchases, and keep services safe and reliable, service providers may handle limited information about the app and device, approximate location, ad interactions, or errors. ABC Friends does not link this information to a child’s profile or progress.
 
-## 5. Sharing and service providers
+If a parent contacts us, we receive the email address and message so we can reply. We may share information when required by law or when necessary to protect someone’s safety, the app, or our legal rights. App stores and device providers may separately process information under their own privacy policies.
 
-We do not share a child’s profile or learning progress. On Android, Google Mobile Ads and its consent tools may automatically collect and share approximate location inferred from IP address, app interactions such as launches and taps, diagnostics, and device or other identifiers for advertising, analytics, and fraud prevention. Ads are child-directed, non-personalized, and limited to the parent area. The Android advertising-ID permission is blocked, but other identifiers may still be processed. Google Play and RevenueCat process adult purchase history and purchase status, including any legacy subscription still in its paid period; they do not receive the child’s nickname, profile, or learning progress. If a parent emails us, we receive the email address and message so we can reply. We may disclose information if required by law or when necessary to protect a person’s safety, the app, or our legal rights.
+## 5. Purchases and advertising
 
-Apple, Google, and device operating-system providers may separately process information when families download or use their services. Their own privacy policies apply.
+An adult may make a one-time Premium purchase through the app store. The store handles payment details and shares purchase status so Premium can be unlocked or restored. ABC Friends does not receive card or bank details. The purchase does not renew automatically. Existing subscribers may keep Premium through any period they have already paid for; the store manages any related renewal or cancellation. During a limited launch offer, eligible users in Pakistan may receive a three-day Premium preview. It ends automatically, takes no payment, and does not renew.
 
-## 6. Purchases and ads
+On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. It does not appear in children’s activities and does not offer a reward for watching. The advertising provider may handle limited information, such as approximate location, ad interactions, or service errors, to show and protect ads.
 
-An adult can make a one-time Premium purchase through Google Play. Before purchase, Google Play shows the localized price and charges the Google Play account once; there is no automatic renewal. Existing subscribers may retain Premium through the end of a period they have already paid for; Google Play manages any such legacy subscription renewal or cancellation. Google Play handles payment details; RevenueCat verifies purchase status to unlock Premium and restore access. ABC Friends does not collect card details. A non-personalized Google Mobile Ads banner may appear only in the parent-gated dashboard on Android while Premium is inactive; it does not appear in child activities and is not rewarded. Google Play, RevenueCat and Google Mobile Ads process their respective information under their own terms and privacy policies.
+## 6. Keeping and deleting information
 
-## 7. How long information is kept and deletion
+Information saved on the device remains there until a parent resets the relevant app data, clears ABC Friends from the device, or uninstalls the app. **Reset all progress** clears learning activity, stars, and stickers; the child’s nickname, avatar, and preferences remain. To remove all app data, use the device’s app-storage settings or uninstall ABC Friends. A device backup may keep a copy according to the device provider’s settings.
 
-Information stored on the device remains there until a parent resets the relevant app data, clears ABC Friends from the device, or uninstalls the app. **Reset all progress** clears learning activity, stars, and stickers; the child nickname, avatar, and preferences remain. To remove all app data, use the device’s app-storage controls or uninstall ABC Friends. A device backup may retain a copy according to device-provider settings.
+You can ask us to delete a support email or other information we control by writing to [info@021labs.online](mailto:info@021labs.online?subject=ABC%20Friends%20Privacy%20Request). We keep support emails only as long as needed to respond and follow up, or to meet legal and security obligations.
 
-We keep support emails only as long as needed to answer and follow up on the request or meet legal and security duties.
+## 7. Children and parents’ choices
 
-## 8. Parents’ choices and rights
+Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.
 
-Parents can turn off voice in app settings and reset the child’s local learning progress at any time. Rights available under local privacy law may include access, correction, deletion, restriction, objection, or a complaint to a privacy regulator.
+## 8. Security and changes
 
-## 9. Security
+We limit the information the app needs and use reasonable safeguards to protect it. A child’s profile and learning information stay on the device. Parents should keep the device up to date and use its screen lock. If a future feature needs to collect or share a child’s personal information, we will update this policy and seek parental permission where required before enabling it. We will update the date above when this policy changes and provide an in-app notice for important changes.
 
-We limit the information the app needs and use reasonable safeguards to protect it. Child profile and learning information stays on the device. Parents should keep the device up to date and use its screen lock to protect saved information.
+## Contact
 
-## 10. Children and changes to this policy
-
-Children can use the learning activities without giving us personal information or creating an online account. The app may use an optional nickname on the device, but we do not knowingly collect a child’s personal information online through the current app. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate.
-
-If a future feature needs to collect or share a child’s personal information, we will update this policy and obtain parental permission where applicable before enabling that collection. Privacy laws differ by country and may give families additional rights. We will update the date above when this policy changes and provide an in-app notice for important changes.
-
-## 11. Contact us
-
-A parent or guardian can contact ABC Friends with a privacy question or concern:
-
-**Email:** [info@021labs.online](mailto:info@021labs.online?subject=ABC%20Kids%20Privacy%20Request)
-
----
-
-## Publisher review before public release
-
-The app publisher must add its legal name, postal address, and a telephone contact, configure an approved Google consent message and Ad Review Center controls, and complete legal and store disclosure review before public release. The publisher remains responsible for Google Play Data safety and App Store privacy disclosures and must verify Google’s current data handling and child-directed practices in each launch market. This draft describes the current implementation but is not legal advice.
+A parent or guardian can contact ABC Friends with a privacy question or request at [info@021labs.online](mailto:info@021labs.online?subject=ABC%20Friends%20Privacy%20Request).
