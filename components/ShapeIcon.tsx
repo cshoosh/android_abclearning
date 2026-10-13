@@ -32,7 +32,7 @@ export function ShapeIcon({ name, size }: ShapeIconProps) {
       shape = <Rect x="16" y="27" width="80" height="34" rx="5" {...common} />;
       break;
     case 'Heart':
-      shape = <Path d="M56 77 21 44C2 22 28 5 45 20L56 30 67 20C84 5 110 22 91 44Z" {...common} />;
+      shape = <Path d="M56 78C48 71 18 50 18 32 18 20 26 12 38 12 46 12 52 16 56 24 60 16 66 12 74 12 86 12 94 20 94 32 94 50 64 71 56 78Z" {...common} />;
       break;
     default:
       return null;
