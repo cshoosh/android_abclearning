@@ -10,6 +10,7 @@ import { colors } from '../theme/tokens';
 import { speak } from '../services/audio';
 import { LionMascot } from '../components/LionMascot';
 import { AnimalIllustration } from '../components/AnimalIllustration';
+import { GooglePlayDownloadButton } from '../components/GooglePlayDownloadButton';
 import { translateText } from '../localization';
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
     {page === 1 && <AvatarPicker selectedAvatar={state.avatar} onSelect={avatar => state.patch({ avatar })} />}
     {page === 2 && <View style={{ flexDirection: 'row', gap: 12 }}><BigButton label="Sound on" emoji="🔊" onPress={() => state.patch({ voice: true, music: true, effects: true })} color={colors.green} /><BigButton label="Sound off" emoji="🔇" onPress={() => state.patch({ voice: false, music: false, effects: false })} color="#D9EAF2" /></View>}
     <BigButton label={page < 2 ? 'Next' : 'Let’s play!'} emoji={page < 2 ? '✨' : '🎉'} onPress={() => page < 2 ? setPage(page + 1) : state.patch({ onboarded: true })} color={colors.yellow} attention />
+    <GooglePlayDownloadButton />
   </View></Screen>;
   return <Screen>
     <LanguageSwitcher />
@@ -45,6 +47,7 @@ export default function Home() {
           </View>
           <Text style={{ fontSize: 34 }}>➡️</Text>
         </Pressable>
+        <GooglePlayDownloadButton />
       </View>
       <View style={{ width: landscape ? '60%' : '100%' }}>
         <SectionTitle>Pick a game to play</SectionTitle><View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{activities.map((item, index) => <ActivityTile key={item.id} index={index} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
