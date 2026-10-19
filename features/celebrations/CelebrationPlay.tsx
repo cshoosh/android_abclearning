@@ -32,7 +32,7 @@ export function CelebrationPlay() {
     const { locationX, locationY } = event.nativeEvent;
     setBurst({ id: Date.now(), x: locationX, y: locationY, particles: createConfettiBurst() });
     playUiSound('pop');
-    speak(scene.cheer, state.voice, state.language, 'encouraging');
+    speak(translateText(scene.cheer, state.language), state.voice, state.language, 'encouraging');
   }
 
   return <Screen>
@@ -57,7 +57,7 @@ export function CelebrationPlay() {
 
     <Animated.View key={scene.id} entering={FadeIn.duration(180)} layout={LinearTransition.duration(180)} style={{ width: '100%', height: stageHeight, borderRadius: 32, backgroundColor: scene.color, overflow: 'hidden', borderWidth: 2, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 20 }}>
       {scene.decorations.map((decoration, index) => <FloatingDecoration key={`${scene.id}-${decoration}`} emoji={decoration} index={index} />)}
-      <Text style={{ fontSize: 13, fontWeight: '900', letterSpacing: 1, color: '#607989' }}>🎉  {scene.id === 'birthday' ? 'A DAY TO CELEBRATE' : scene.id === 'friendship' ? 'SIDE BY SIDE' : 'YOU ARE A STAR'}  🎉</Text>
+      <Text style={{ fontSize: 13, fontWeight: '900', letterSpacing: 1, color: '#607989' }}>🎉  {translateText(scene.id === 'birthday' ? 'A DAY TO CELEBRATE' : scene.id === 'friendship' ? 'SIDE BY SIDE' : 'YOU ARE A STAR', state.language)}  🎉</Text>
       <View pointerEvents="none" style={{ width: '100%', alignItems: 'center', gap: 4 }}>
         <Text style={{ fontSize: landscape ? 25 : 28, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{scene.title}</Text>
         <Text style={{ fontSize: 15, fontWeight: '700', color: '#526C7B', textAlign: 'center' }}>{scene.subtitle}</Text>

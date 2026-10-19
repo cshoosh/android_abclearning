@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { ParentPage } from '../components/ParentPage';
 import { BigButton, Header } from '../components/ui';
 import { useAppStore } from '../store/useAppStore';
+import { translateText } from '../localization';
 import {
   getLifetimePurchase,
   isPurchaseConfigured,
@@ -46,9 +47,9 @@ export default function Premium() {
     try {
       const result = await purchasePremium(lifetimePurchase.product);
       if (result.active) state.setVerifiedPremium(true);
-      if (!result.cancelled) Alert.alert(result.active ? 'Premium unlocked' : 'Not completed', result.message);
+      if (!result.cancelled) Alert.alert(translateText(result.active ? 'Premium unlocked' : 'Not completed', state.language), translateText(result.message, state.language));
     } catch {
-      Alert.alert('Please try again', 'Google Play could not complete this purchase. Premium was not unlocked.');
+      Alert.alert(translateText('Please try again', state.language), translateText('Google Play could not complete this purchase. Premium was not unlocked.', state.language));
     } finally {
       setBusy(false);
     }
@@ -60,9 +61,9 @@ export default function Premium() {
     try {
       const result = await restorePremium();
       state.setVerifiedPremium(result.active);
-      Alert.alert(result.active ? 'Purchase restored' : 'No purchase found', result.message);
+      Alert.alert(translateText(result.active ? 'Purchase restored' : 'No purchase found', state.language), translateText(result.message, state.language));
     } catch {
-      Alert.alert('Please try again', 'Google Play could not check your purchases right now.');
+      Alert.alert(translateText('Please try again', state.language), translateText('Google Play could not check your purchases right now.', state.language));
     } finally {
       setBusy(false);
     }
@@ -75,13 +76,13 @@ export default function Premium() {
     try {
       const valid = await redeemReviewerPremiumCode(reviewerCode);
       if (!valid) {
-        setReviewerCodeError('That reviewer code could not be verified. Check the code and try again.');
+        setReviewerCodeError(translateText('That reviewer code could not be verified. Check the code and try again.', state.language));
         return;
       }
       state.setReviewerPremium(true);
       setReviewerCode('');
     } catch {
-      setReviewerCodeError('Could not check the code. Connect to the internet and try again.');
+      setReviewerCodeError(translateText('Could not check the code. Connect to the internet and try again.', state.language));
     } finally {
       setBusy(false);
     }
@@ -94,14 +95,14 @@ export default function Premium() {
         <Text style={{ fontSize: 67 }}>🌟</Text>
         <Text style={{ fontSize: 26, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>Open the whole jungle</Text>
         {['All 26 letters and tracing', '26 animal friends', 'All games, colors and shapes', 'Every sticker', 'No ads in ABC Friends'].map(row => (
-          <Text key={row} style={{ fontSize: 15, fontWeight: '700', color: '#4D687A' }}>✓  {row}</Text>
+          <Text key={row} style={{ fontSize: 15, fontWeight: '700', color: '#4D687A' }}>✓  {translateText(row, state.language)}</Text>
         ))}
       </View>
 
       <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 20, backgroundColor: '#E8F8FF' }}>
         <Image
           source={require('../assets/branding/payment-secure.png')}
-          accessibilityLabel="Wallet and lock payment illustration"
+          accessibilityLabel={translateText('Wallet and lock payment illustration', state.language)}
           style={{ width: 68, height: 68 }}
           resizeMode="contain"
         />
@@ -140,7 +141,7 @@ export default function Premium() {
             )}
           </View>
 
-          {loading ? <ActivityIndicator accessibilityLabel="Loading one-time purchase" /> : null}
+          {loading ? <ActivityIndicator accessibilityLabel={translateText('Loading one-time purchase', state.language)} /> : null}
           {!!loadError && !loading ? <Text accessibilityLiveRegion="polite" style={{ fontSize: 13, color: '#8A4C3E', textAlign: 'center' }}>{loadError}</Text> : null}
           {lifetimePurchase && configured ? (
             <>
@@ -158,13 +159,13 @@ export default function Premium() {
           <Text style={{ fontSize: 15, fontWeight: '900', color: '#19334D' }}>Google Play reviewer access</Text>
           <Text style={{ fontSize: 12, lineHeight: 17, color: '#687B89' }}>Enter the reviewer code supplied in the Play Console review instructions.</Text>
           <TextInput
-            accessibilityLabel="Google Play reviewer access code"
+            accessibilityLabel={translateText('Google Play reviewer access code', state.language)}
             autoCapitalize="none"
             autoCorrect={false}
             editable={!busy}
             maxLength={64}
             onChangeText={setReviewerCode}
-            placeholder="Reviewer access code"
+            placeholder={translateText('Reviewer access code', state.language)}
             placeholderTextColor="#748391"
             returnKeyType="done"
             secureTextEntry

@@ -2,14 +2,14 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/AppText';
 import { Header, Screen } from '../components/ui';
 import { privacyPolicyContent } from '../data/privacyPolicy';
-import { isRTL } from '../localization';
+import { isRTL, translateText } from '../localization';
 import { useAppStore } from '../store/useAppStore';
 import { colors, radius, space } from '../theme/tokens';
 
 export default function PrivacyPolicy() {
   const language = useAppStore(state => state.language);
   const rtl = isRTL(language);
-  const copy = (value: { en: string; ur: string }) => language === 'ur' ? value.ur : value.en;
+  const copy = (value: { en: string; ur: string }) => language === 'ur' ? value.ur : translateText(value.en, language);
 
   return (
     <Screen>

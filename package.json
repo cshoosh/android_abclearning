@@ -15,6 +15,7 @@
     "expo-crypto": "~57.0.3",
     "expo-dev-client": "~57.0.19",
     "expo-haptics": "~57.0.3",
+    "expo-intent-launcher": "~57.0.1",
     "expo-linking": "~57.0.11",
     "expo-localization": "~57.0.2",
     "expo-router": "~57.0.24",
@@ -59,7 +60,8 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "build:web": "expo export --platform web && node scripts/prepareWebsite.mjs"
   },
   "private": true
 }

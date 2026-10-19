@@ -29,7 +29,20 @@ const stickerFacts: Record<string, { en: string; ur: string }> = {
   Zebra: { en: 'Every zebra has its own pattern of stripes.', ur: 'ہر زیبرا کی دھاریوں کا انداز الگ ہوتا ہے۔' },
 };
 
+const koreanStickerFacts: Record<string, string> = {
+  Alligator: '앨리게이터는 튼튼한 꼬리로 헤엄쳐요.', Bear: '곰은 냄새를 아주 잘 맡아요.', Cat: '기분 좋은 고양이는 조용히 가르랑거릴 수 있어요.',
+  Dog: '개는 코를 사용해 세상을 탐험해요.', Elephant: '코끼리는 코로 물건을 집어 올려요.', Frog: '많은 개구리는 물속의 올챙이로 태어나요.',
+  Giraffe: '기린은 긴 목을 뻗어 높은 곳의 잎을 먹어요.', Hippo: '하마는 물속에서 많은 시간을 보내요.', Iguana: '이구아나는 햇볕을 쬐며 몸을 따뜻하게 해요.',
+  Jaguar: '재규어의 점박이 무늬는 숲에서 몸을 숨기는 데 도움이 돼요.', Koala: '코알라는 유칼립투스 잎을 먹어요.', Lion: '사자의 커다란 갈기가 얼굴을 둘러싸고 있어요.',
+  Monkey: '많은 원숭이는 손으로 나무를 타요.', Newt: '도롱뇽은 물과 땅에서 살 수 있는 작은 동물이에요.', Owl: '부엉이는 주변을 보려고 머리를 돌릴 수 있어요.',
+  Panda: '자이언트판다는 대나무를 맛있게 먹어요.', Quail: '메추라기는 땅에 둥지를 만드는 작은 새예요.', Rabbit: '토끼의 긴 귀는 작은 소리도 듣도록 도와줘요.',
+  Snake: '뱀은 땅을 미끄러지듯 움직여요.', Turtle: '거북이의 등껍질은 몸을 보호해 줘요.', Unicorn: '유니콘은 이야기 속에 나오는 마법의 동물이에요.',
+  Vulture: '독수리는 동물의 사체를 치워 자연을 깨끗하게 해요.', Whale: '고래는 공기로 숨 쉬며 숨을 쉬려고 수면 위로 올라와요.',
+  'X-ray fish': '엑스레이테트라는 몸이 비치는 아주 작은 물고기예요.', Yak: '야크의 두꺼운 털은 산에서 몸을 따뜻하게 해 줘요.', Zebra: '얼룩말은 저마다 다른 줄무늬를 가지고 있어요.',
+};
+
 export function getStickerFact(animalName: string, language: AppLanguage): string {
   const fact = stickerFacts[animalName];
-  return fact ? fact[language] : '';
+  if (language === 'ko') return koreanStickerFacts[animalName] ?? fact?.en ?? '';
+  return fact ? (language === 'ur' ? fact.ur : fact.en) : '';
 }

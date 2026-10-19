@@ -1,6 +1,6 @@
 import { animals, colorsAndShapes } from '../data/content';
 import { getLearningLetters } from '../data/learningLetters';
-import { translateLearningWord, translateText, type AppLanguage } from '../localization';
+import { translateColorShapeName, translateLearningWord, translateText, type AppLanguage } from '../localization';
 
 export type MiniGameId = 'balloon-pop' | 'animal-match' | 'first-letter' | 'color-pop' | 'shape-hunt' | 'count-stars' | 'animal-puzzle' | 'letter-bubbles';
 export type MiniGameOption = { id: string; label: string; emoji?: string; color?: string; name?: string };
@@ -110,7 +110,9 @@ export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: strin
   if (gameId === 'color-pop' || gameId === 'shape-hunt') {
     const items = gameId === 'color-pop' ? colors : shapes;
     const target = different(items, previousTargetId, item => item.name, random);
-    const displayName = (item: typeof target) => isUrdu ? translateText(item.name, language) : item.name;
+    const displayName = (item: typeof target) => language === 'ur'
+      ? translateText(item.name, language)
+      : language === 'ko' ? translateColorShapeName(item.name, language) : item.name;
     return {
       targetId: target.name,
       answerId: displayName(target),

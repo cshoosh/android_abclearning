@@ -77,7 +77,9 @@ export default function Stickers() {
                   onPress={() => setSelectedAnimal(animal)}
                   style={{ alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 16, backgroundColor: earned ? '#DFF3FC' : '#F0F3F4' }}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: '900', color: earned ? '#244968' : '#74858D' }}>{earned ? 'Interesting facts  ›' : '🔒 Collect sticker to unlock'}</Text>
+                  {earned
+                    ? <Text translate={false} style={{ fontSize: 12, fontWeight: '900', color: '#244968' }}>{translateText('Interesting facts', language)}  ›</Text>
+                    : <Text style={{ fontSize: 12, fontWeight: '900', color: '#74858D' }}>🔒 {translateText('Collect sticker to unlock', language)}</Text>}
                 </Pressable>
               </View>
             </View>
@@ -88,7 +90,7 @@ export default function Stickers() {
       <BottomSheet
         visible={Boolean(selectedAnimal && stickers.includes(selectedAnimal.name))}
         onClose={() => setSelectedAnimal(null)}
-        title={selectedAnimal ? `Fun facts about ${selectedAnimal.name}` : 'Animal facts'}
+        title={translateText(selectedAnimal ? `Fun facts about ${selectedAnimal.name}` : 'Animal facts', language)}
       >
         {selectedAnimal && (() => {
           return <View style={{ alignItems: 'center', gap: 12, paddingBottom: 4 }}>

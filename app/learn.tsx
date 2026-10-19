@@ -48,7 +48,7 @@ export default function Learn() {
           {animals.some(animal => animal.name === item.word)
             ? <AnimalIllustration name={item.word} emoji={item.emoji} size={landscape ? 54 : width > 650 ? 94 : 76} />
             : <Text style={{ fontSize: landscape ? 54 : width > 650 ? 94 : 76 }}>{item.emoji}</Text>}
-          <Text translate={false} style={{ fontSize: landscape ? 19 : 25, fontWeight: '900', color: colors.ink, marginTop: 5 }}>{item.word}{language === 'ur' ? '' : '!'}</Text>
+          <Text translate={false} style={{ fontSize: landscape ? 19 : 25, fontWeight: '900', color: colors.ink, marginTop: 5 }}>{translateLearningWord(item.word, language)}{language === 'ur' || language === 'ko' ? '' : '!'}</Text>
         </Pressable>
         {item.animal && <Pressable accessibilityRole="button" accessibilityLabel={translateText(`Hear ${item.animal}`, language)} onPress={() => speak(translateLearningWord(item.animal!, language), true, language)} style={{ marginTop: 9, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, backgroundColor: '#FFFFFFD9', flexDirection: 'row', alignItems: 'center', gap: 9 }}>
           <AnimalIllustration name={item.animal} emoji={item.animalEmoji ?? '🐾'} size={40} />

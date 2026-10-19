@@ -1,6 +1,7 @@
 export const languageMetadata = {
   en: { label: 'English', nativeLabel: 'English', direction: 'ltr', speechLocale: 'en-US' },
   ur: { label: 'Urdu', nativeLabel: 'اردو', direction: 'rtl', speechLocale: 'ur-PK' },
+  ko: { label: 'Korean', nativeLabel: '한국어', direction: 'ltr', speechLocale: 'ko-KR' },
 } as const;
 export type AppLanguage = keyof typeof languageMetadata;
 export function getSupportedLanguages(_regionCode?: string | null): AppLanguage[] {
@@ -10,10 +11,232 @@ export function getLanguageOptions(regionCode?: string | null): Array<{ code: Ap
   return getSupportedLanguages(regionCode).map(code => ({ code, ...languageMetadata[code] }));
 }
 export function normalizeAppLanguage(language: unknown): AppLanguage {
-  return language === 'ur' ? 'ur' : 'en';
+  return language === 'ur' || language === 'ko' ? language : 'en';
 }
 
-const urdu: Record<string, string> = {
+const korean: Record<string, string> = Object.assign({
+  'HELLO, LITTLE EXPLORER': '안녕, 꼬마 탐험가!',
+  'Welcome to ABC Friends!': 'ABC Friends에 오신 것을 환영해요!',
+  'Let’s Learn!': '함께 배워요!', 'A happy little world of letters and animals.': '글자와 동물이 가득한 즐거운 세상이에요.',
+  'Choose a friend': '친구를 골라요', 'Pick an animal to be your little buddy.': '나의 동물 친구를 골라요.',
+  'Sound on?': '소리를 켤까요?', 'You can change this later with a grown-up.': '나중에 어른과 함께 바꿀 수 있어요.',
+  'Next': '다음', 'Let’s play!': '함께 놀아요!', 'Sound on': '소리 켜기', 'Sound off': '소리 끄기',
+  'Welcome': '환영해요', 'Pick a game to play': '하고 싶은 놀이를 골라요', 'Tap a picture and let’s play.': '그림을 눌러 놀이를 시작해요.',
+  'Animal Homes': '동물의 집', 'Which letter starts this word?': '이 단어는 어떤 글자로 시작할까요?',
+  'Which letter starts this animal’s name?': '이 동물 이름은 어떤 글자로 시작할까요?',
+  'Which animal starts with this letter?': '이 글자로 시작하는 동물은 무엇일까요?',
+  'Hear the letter and animal': '글자와 동물 이름 듣기', 'Tap the matching animal': '맞는 동물을 눌러요',
+  'Trace the big letter with your finger to earn a star!': '손가락으로 큰 글자를 따라 쓰고 별을 받아요!',
+  'You earned a star! Trace the next letter.': '별을 받았어요! 다음 글자를 따라 써 봐요.',
+  'Follow the letter shape. Little lines are okay!': '글자 모양을 따라가요. 삐뚤어도 괜찮아요!',
+  'Pick the name of this color': '이 색깔의 이름을 골라요', 'Pick the name of this shape': '이 모양의 이름을 골라요',
+  'How many stars?': '별이 몇 개일까요?', 'Getting our jungle ready…': '정글을 준비하고 있어요…',
+  'Finish an activity to earn a star and a sticker reward.': '활동을 완료하고 별과 스티커를 받아요.',
+  'COLLECTED ✓': '모았어요 ✓', 'That’s Red! 🌈': '빨간색이에요! 🌈',
+  '🔊 Tap me to hear a hello!': '🔊 누르면 인사말을 들을 수 있어요!', 'Learn ABC': '알파벳 배우기', 'Letters & words': '글자와 단어',
+  'Trace Letters': '글자 따라 쓰기', 'Draw with a finger': '손가락으로 그려요', 'Animal Sounds': '동물 소리',
+  'Meet animal friends': '동물 친구 만나기', 'Meet A to Z animal friends': 'A부터 Z까지 동물 친구 만나기',
+  'Listen and tap': '듣고 눌러요', 'Match Game': '짝 맞추기', 'Pair letters & animals': '글자와 동물 짝짓기',
+  'Colors & Shapes': '색깔과 모양', 'See, say and play': '보고, 말하고, 놀아요', 'Mini Games': '미니 게임',
+  'Eight changing mini-games': '계속 바뀌는 여덟 가지 미니 게임', 'Sticker Book': '스티커 모음', 'Your animal friends': '나의 동물 친구들',
+  'Feed a hungry friend': '배고픈 친구에게 먹이 주기', 'Find where friends live': '친구들의 집 찾기', 'Find the animal twins': '같은 동물 찾기',
+  'Parent': '보호자', 'Grown-ups only area': '보호자 전용 공간', 'Hi,': '안녕,', 'Parent Dashboard': '보호자 대시보드',
+  'Family controls': '가족 설정', 'Premium': '프리미엄', '⭐ Premium active': '⭐ 프리미엄 이용 중', 'Unlock every activity': '모든 활동 열기',
+  'Progress': '진행 상황', 'See activities and stars': '활동과 별 보기', 'Settings': '설정', 'Sound, profile and reset': '소리, 프로필 및 초기화',
+  'Privacy & help': '개인정보 및 도움말', 'Privacy, terms and support': '개인정보, 이용 약관 및 지원', 'Done ✕': '완료 ✕',
+  'Little explorer': '꼬마 탐험가', 'activities': '활동', 'Child Progress': '아이의 진행 상황', 'Letters explored': '살펴본 글자',
+  'Letters traced': '따라 쓴 글자', 'Activities played': '완료한 활동', 'Stars earned': '모은 별', 'This week': '이번 주',
+  'activities completed': '개의 활동 완료', 'days played': '일 동안 놀이함', 'No activities completed in the last 7 days.': '지난 7일 동안 완료한 활동이 없어요.',
+  'Practice suggestion': '연습 제안', 'Trace this letter together:': '함께 이 글자를 따라 써 봐요:', 'Grown-up tip': '보호자 팁',
+  'Trace the letter in the air together, then find something that begins with it.': '함께 공중에 글자를 그린 다음, 이 글자로 시작하는 것을 찾아보세요.',
+  'All letters explored': '모든 글자를 살펴봤어요', "Today's 5-minute adventure": '오늘의 5분 모험', 'A little learning journey for today.': '오늘의 즐거운 배움 여행이에요.',
+  "Today's letter": '오늘의 글자', 'Meet the letter': '글자 만나기', 'Listen & say': '듣고 말해요', 'Trace the letter': '글자 따라 쓰기',
+  'Trace this letter with your finger. Take your time!': '손가락으로 글자를 따라 써요. 천천히 해도 괜찮아요!', 'Start tracing': '따라 쓰기 시작',
+  'Try it together': '함께 해봐요', 'We found it!': '찾았어요!', 'Adventure complete!': '모험 완료!', 'Step complete': '단계 완료',
+  'Ready when you are': '준비되면 시작해요', 'Back to adventure': '모험으로 돌아가기', 'App language': '앱 언어', 'Language': '언어',
+  'Close': '닫기', 'Opens language choices': '언어 선택 열기', 'Choose app language': '앱 언어 선택', 'Choose the language for this app.': '앱에서 사용할 언어를 선택해요.',
+  'Voice needs a grown-up': '보호자의 도움이 필요해요', 'This device could not start speech in this language. Your app language is saved. Ask a grown-up to install its voice in Android text-to-speech settings.': '이 기기에서 이 언어의 음성을 시작하지 못했어요. 앱 언어는 저장했어요. 보호자에게 Android 텍스트 음성 변환 설정에서 음성을 설치해 달라고 부탁해요.',
+  'Later': '나중에', 'Speech setup': '음성 설정', 'If a voice is missing, a grown-up can choose the speech engine and install Urdu or Korean voice data here. Return to the app and test the voice.': '음성이 없다면 보호자가 여기에서 음성 엔진을 선택하고 우르두어 또는 한국어 음성 데이터를 설치할 수 있어요. 앱으로 돌아와 음성을 확인해요.',
+  'Open Android voice settings': 'Android 음성 설정 열기', 'Test selected voice': '선택한 음성 확인', 'Open your device accessibility or speech settings to manage voices.': '기기의 접근성 또는 음성 설정에서 음성을 관리해 주세요.',
+  'Settings could not open': '설정을 열 수 없어요', 'Open Android Settings, then search for Text-to-speech output and install the selected language voice.': 'Android 설정을 열고 텍스트 음성 변환 출력을 검색한 다음 선택한 언어의 음성을 설치해 주세요.',
+  'Voice test': '음성 확인', 'Speech started. If you need offline speech, check that this language voice is downloaded.': '음성이 시작됐어요. 오프라인 음성이 필요하면 이 언어의 음성이 다운로드되었는지 확인해 주세요.',
+  'Speech could not start. Open voice settings and install this language voice, then try again.': '음성을 시작하지 못했어요. 음성 설정을 열어 이 언어의 음성을 설치한 다음 다시 시도해 주세요.',
+  'No clear result came back. Listen for the sample; if it is silent, install the language voice in settings.': '결과를 확인할 수 없어요. 샘플을 들어 보고 소리가 나지 않으면 설정에서 언어 음성을 설치해 주세요.',
+  'English': '영어', 'Urdu': '우르두어', 'Korean': '한국어', 'Child profile': '아이 프로필', 'Optional nickname': '별명 (선택)',
+  'Version': '버전',
+  'Let’s pop a balloon! Listen for the letter and find it.': '풍선을 터뜨려 봐요! 글자를 듣고 찾아요.',
+  'Let’s match animals to their starting letters! Listen and choose.': '동물과 이름의 첫 글자를 짝지어 봐요! 듣고 골라요.',
+  'Let’s find the first letter in each animal’s name!': '동물 이름의 첫 글자를 찾아봐요!',
+  'Let’s play with colors! Listen and find the right color.': '색깔 놀이를 해요! 듣고 알맞은 색을 찾아요.',
+  'Let’s hunt for shapes! Listen and find the right shape.': '모양을 찾아봐요! 듣고 알맞은 모양을 골라요.',
+  'Let’s count the stars together! Listen and choose the number.': '별을 함께 세어 봐요! 듣고 숫자를 골라요.',
+  'Let’s solve an animal puzzle! Listen and find the animal.': '동물 퍼즐을 풀어 봐요! 듣고 동물을 찾아요.',
+  'Let’s pop letter bubbles! Listen and find the matching letter.': '글자 거품을 터뜨려 봐요! 듣고 같은 글자를 찾아요.',
+  'Tap a color to find out something fun!': '색깔을 눌러 재미있는 이야기를 알아봐요!',
+  'Tap a shape to find out something fun!': '모양을 눌러 재미있는 이야기를 알아봐요!',
+  'Did you know?': '알고 있었나요?', 'Can you find...': '찾을 수 있을까요?',
+  'Checking code…': '코드를 확인하고 있어요…', 'Verify reviewer code': '검토자 코드 확인', 'Restore purchases': '구매 복원',
+  'Tap to feed!': '눌러서 먹이를 줘요!', 'Hear it': '들어 봐요', 'FRIEND': '친구',
+  'NOT YET': '아직이에요', 'Interesting facts': '재미있는 이야기', 'Collect sticker to unlock': '스티커를 모아 열어 봐요',
+  'Yum yum! ⭐': '냠냠! ⭐',
+  'Balloons': '풍선', 'Animal Match': '동물 짝 맞추기', 'First Letter': '첫 글자', 'Colors': '색깔',
+  'Shapes': '모양', 'Count': '세기', 'Puzzle': '퍼즐', 'Bubbles': '거품',
+  'Optional child nickname': '아이 별명 (선택)', 'Sound controls': '소리 설정', 'Voice': '음성', 'Music': '음악', 'Sound effects': '효과음',
+  'ON': '켜짐', 'OFF': '꺼짐', 'Turn voice off': '음성 끄기', 'Turn voice on': '음성 켜기', 'Turn music off': '배경 음악 끄기',
+  'Turn music on': '배경 음악 켜기', 'Reset all progress': '진행 상황 모두 초기화', 'Reset this device?': '이 기기의 데이터를 초기화할까요?',
+  'Cancel': '취소', 'Reset progress': '진행 상황 초기화', 'Please wait…': '잠시만 기다려 주세요…', 'Grown-ups': '보호자', 'Parent Gate': '보호자 확인',
+  'Hold…': '누르고 있어요…', 'Hold here': '여기를 누르고 있어요', 'Opening parent area…': '보호자 공간을 여는 중…',
+  'Children can keep enjoying the activities.': '아이들은 계속해서 활동을 즐길 수 있어요.', 'Privacy & Help': '개인정보 및 도움말',
+  'Privacy-first by design': '개인정보를 먼저 생각해요', 'Read Privacy Policy': '개인정보 처리방침 읽기', 'Email privacy support': '개인정보 지원팀에 이메일 보내기',
+  'Terms of use': '이용 약관', 'Hear the counting prompt': '숫자 세기 안내 듣기', 'Choose buddy': '친구 고르기',
+  'Please try again': '다시 시도해 주세요', 'Your purchase could not be completed right now.': '지금은 구매를 완료할 수 없어요.',
+  'Email address': '이메일 주소', 'Hello': '안녕', 'friend': '친구', 'Yes!': '맞아요!', 'Yummy!': '맛있어요!',
+  'Let’s learn and play together.': '함께 배우고 놀아요.', 'Find the letter A': 'A 글자 찾기',
+}, {
+  'A perfect match!': '완벽한 짝이에요!', 'All friends found a home! ⭐': '모든 친구가 집을 찾았어요! ⭐',
+  'Animal Friends': '동물 친구들', 'Animal pairs': '동물 짝', 'Ask a grown-up': '보호자에게 부탁하기',
+  'Ask a grown-up to open the Parent area.': '보호자 공간을 열려면 어른에게 부탁해요.', 'Back': '뒤로', 'Back to parent area': '보호자 공간으로 돌아가기',
+  'Can you feed': '먹이를 줄 수 있나요', 'Clear': '지우기', 'Contact': '문의하기', 'Count & Feed': '세고 먹이 주기',
+  'Did you know?': '알고 있었나요?', 'Feed another friend': '다른 친구에게 먹이 주기', 'Find something nearby that starts with this letter.': '주변에서 이 글자로 시작하는 것을 찾아봐요.',
+  'Find the Letter': '글자 찾기', 'Find two of the same animal!': '같은 동물 두 마리를 찾아요!', 'Finish the step above first.': '먼저 위의 단계를 완료해요.',
+  'For a grown-up: press and hold the button for 3 seconds.': '보호자용: 버튼을 3초 동안 길게 눌러 주세요.', 'For grown-ups': '보호자용',
+  'Grown-up tip: count real snacks together after the game.': '보호자 팁: 놀이가 끝나면 실제 간식을 함께 세어 보세요.',
+  'Hear this letter and word again': '이 글자와 단어 다시 듣기', 'Hooray! You did it!': '야호! 해냈어요!', 'Invite a friend': '친구 초대하기',
+  'Listen to the question': '질문 듣기', 'Little explorer': '꼬마 탐험가', 'Loading one-time purchase': '일회성 구매를 불러오는 중',
+  'Match the Friend': '친구 짝 맞추기', 'Meet new animals': '새로운 동물 만나기', 'Memory Match': '기억력 짝 맞추기',
+  'More animal stickers are waiting for a grown-up to unlock.': '더 많은 동물 스티커가 있어요. 보호자에게 열어 달라고 해요.', 'More letters are waiting!': '더 많은 글자가 기다리고 있어요!',
+  'Next friend': '다음 친구', 'Next match': '다음 짝', 'OF': '/', 'Open the whole jungle': '정글 전체 열기', 'Play again': '다시 놀기',
+  'Press and hold to enter parent area': '보호자 공간에 들어가려면 길게 눌러 주세요', 'Premium is unlocked ⭐': '프리미엄이 열렸어요 ⭐',
+  'Resetting progress does not refund or remove a Google Play purchase.': '진행 상황을 초기화해도 Google Play 구매가 환불되거나 취소되지 않아요.',
+  'Shapes': '모양', 'Sticker collected!': '스티커를 모았어요!', 'Stickers collected': '모은 스티커',
+  'Tap a letter, picture or animal friend': '글자, 그림 또는 동물 친구를 눌러요', 'Tap an animal with 🔊 to hear its sound!': '🔊 표시가 있는 동물을 눌러 소리를 들어요!',
+  'Tap to feed!': '눌러서 먹이를 줘요!', 'Trace a Letter': '글자 따라 쓰기', 'Trace progress': '따라 쓰기 진행 상황',
+  'Trace the letter to fill it in!': '글자를 따라 써서 채워요!', 'Where does this friend live?': '이 친구는 어디에 살까요?',
+  'Wonderful tracing!': '정말 잘 따라 썼어요!', 'You found every animal pair!': '모든 동물 짝을 찾았어요!',
+  'You found every friend! ⭐': '모든 친구를 찾았어요! ⭐', 'You found it! ⭐ 🎉': '찾았어요! ⭐ 🎉', 'Your little collection': '나의 작은 모음집',
+  'A LITTLE LEARNING, A LOT OF JOY': '조금씩 배우고, 많이 웃어요', 'A LITTLE PEACE OF MIND': '보호자에게 작은 안심을',
+  'A playful place for little learners to explore the alphabet, trace letters and meet animal friends—at their own pace.': '아이들이 자기 속도에 맞춰 알파벳을 익히고, 글자를 따라 쓰고, 동물 친구를 만나는 즐거운 공간이에요.',
+  'Could not check the code. Connect to the internet and try again.': '코드를 확인할 수 없어요. 인터넷에 연결한 뒤 다시 시도해 주세요.',
+  'Every tap makes a brand-new confetti explosion! 🎊': '화면을 누를 때마다 새로운 색종이 폭죽이 터져요! 🎊',
+  'Explore letters, trace the alphabet and play animal learning games with ABC Friends. A joyful, offline-first learning app for young children.': 'ABC Friends와 함께 글자를 익히고 알파벳을 따라 쓰며 동물 학습 놀이를 해요. 어린이를 위한 즐겁고 오프라인에서도 사용할 수 있는 학습 앱이에요.',
+  'Learn • Trace • Play': '배우고 • 따라 쓰고 • 놀아요', 'Letters, animals & happy little games': '글자와 동물, 즐거운 놀이',
+  'Letters, tracing, animal sounds and happy little games for young learners.': '어린 학습자를 위한 글자, 따라 쓰기, 동물 소리와 즐거운 놀이예요.',
+  'Little activities. Big discoveries.': '작은 활동으로 큰 발견을 해요.', 'Little learners, happy discoveries.': '꼬마 학습자의 즐거운 발견.',
+  'Made for curious kids. Considered for parents.': '호기심 많은 아이와 보호자를 생각해 만들었어요.', 'Made for little hands': '작은 손에 꼭 맞아요',
+  'No child account is needed. Learning progress stays on the device, and parent settings sit behind a parent gate. Children can play learning activities without ads.': '아이 계정은 필요하지 않아요. 학습 진행 상황은 기기에 저장되고 보호자 설정은 보호자 확인 뒤에 있어요. 아이들은 광고 없이 학습 놀이를 할 수 있어요.',
+  'No child account is required. A child’s optional nickname, avatar, settings, and learning progress stay on this device.': '아이 계정은 필요하지 않아요. 아이가 선택한 별명과 아바타, 설정 및 학습 진행 상황은 이 기기에 저장돼요.',
+  'Offline-friendly play': '오프라인에서도 즐기는 놀이', 'One secure payment through Google Play. No subscription or renewal.': 'Google Play에서 한 번 안전하게 결제해요. 구독이나 자동 갱신은 없어요.',
+  'Pay once · Keep it forever': '한 번 결제하고 계속 이용해요', 'Pick a party, then tap anywhere to send confetti flying!': '축제를 고른 다음 화면 어디든 눌러 색종이를 날려요!',
+  'Ready for a little learning adventure?': '작은 배움 모험을 떠날까요?', 'Short, joyful ways to build early letter and learning skills.': '글자와 기초 학습 능력을 즐겁게 키워 주는 짧은 활동이에요.',
+  'Start exploring ABC Friends': 'ABC Friends 탐험 시작하기', 'Tap below to learn something fun!': '아래를 눌러 재미있는 것을 배워요!',
+  'Tap for a surprise!': '깜짝 선물을 보려면 눌러요!', 'Tap for a confetti party!': '눌러서 색종이 파티를 열어요!', 'Test ad failed:': '테스트 광고 실패:',
+  'Birthday': '생일', 'Friends': '친구', 'Great job': '참 잘했어요!',
+  'Animal facts': '동물 이야기',
+  "Oopsie! That's okay! Let's try again!": '앗, 괜찮아요! 다시 해봐요!',
+  'Birthday party!': '생일 파티!', 'Make a wish and celebrate together!': '소원을 빌고 함께 축하해요!',
+  'Happy birthday! Make a wish!': '생일 축하해요! 소원을 빌어요!',
+  'Friends forever!': '언제나 친구!', 'Every day is better with friends.': '친구와 함께라면 매일이 더 즐거워요.',
+  'Yay for wonderful friends!': '멋진 친구들, 정말 좋아요!',
+  'You did amazing!': '정말 멋지게 해냈어요!', 'Let’s cheer for our little star!': '우리 꼬마 별을 함께 응원해요!',
+  'A DAY TO CELEBRATE': '축하하는 날', 'SIDE BY SIDE': '함께 나란히', 'YOU ARE A STAR': '너는 반짝이는 별',
+  'Test ad request unavailable. Check consent and network, then reopen this page.': '테스트 광고를 사용할 수 없어요. 동의 설정과 네트워크를 확인한 뒤 이 페이지를 다시 열어 주세요.',
+  'That reviewer code could not be verified. Check the code and try again.': '검토자 코드를 확인할 수 없어요. 코드를 확인한 뒤 다시 시도해 주세요.',
+  'The one-time Premium purchase is not set up for this build yet.': '이 빌드에서는 프리미엄 일회성 구매가 아직 설정되지 않았어요.',
+  'The purchase price could not be loaded. Check your connection and try again.': '구매 가격을 불러올 수 없어요. 연결을 확인한 뒤 다시 시도해 주세요.',
+  'Trace the letter in the air together, then find something that begins with it.': '함께 공중에 글자를 그려 본 다음, 그 글자로 시작하는 것을 찾아봐요.',
+  'You earned a star. Come back tomorrow for another little adventure.': '별을 얻었어요. 내일 다시 와서 새로운 모험을 해봐요.',
+  'Your free 3-day Premium preview is active ⭐': '무료 3일 프리미엄 체험이 시작됐어요 ⭐',
+  'hours left. No payment is taken and it will not renew automatically. After the preview, choose whether to buy Lifetime Premium.': '시간 남았어요. 지금 결제되지 않으며 자동 갱신되지 않아요. 체험이 끝나면 평생 프리미엄을 구매할지 선택할 수 있어요.',
+  '© 2026 ABC Friends': '© 2026 ABC Friends',
+  'Listen': '듣기', 'Listen again': '다시 듣기', 'Can you find...': '찾을 수 있을까요?',
+  'You found it! Great job!': '찾았어요! 정말 잘했어요!', 'Try another letter!': '다른 글자를 찾아봐요!',
+  'It is not that letter. Try again!': '이 글자가 아니에요. 다시 해봐요!',
+}, {
+  'Listen to the letter': '글자 듣기', 'Letters explored': '살펴본 글자', 'Letters traced': '따라 쓴 글자',
+  'A friendly lion mascot': '친근한 사자 마스코트', 'ABC Friends Premium': 'ABC Friends 프리미엄', 'Activities': '활동',
+  'Advertisement': '광고', 'Celebrate with friends': '친구들과 축하해요', 'Colors': '색깔', 'For parents': '보호자용',
+  'Google Play checkout': 'Google Play 결제', 'Launch offer': '출시 기념 혜택', 'Lifetime Premium': '평생 프리미엄',
+  'Listen to the letter and word, then say them together.': '글자와 단어를 듣고 함께 말해 봐요.',
+  'One payment through Google Play unlocks Premium for this account. No renewal or recurring charge. The store shows the final price before you confirm.': 'Google Play에서 한 번 결제하면 이 계정에서 프리미엄을 이용할 수 있어요. 자동 갱신이나 반복 결제는 없어요. 결제 전에 스토어에서 최종 가격을 확인할 수 있어요.',
+  'All 26 letters and tracing': '알파벳 26자와 따라 쓰기 전체', '26 animal friends': '동물 친구 26마리',
+  'All games, colors and shapes': '모든 게임과 색깔, 모양', 'Every sticker': '모든 스티커', 'No ads in ABC Friends': 'ABC Friends에 광고가 없어요',
+  'Reviewer access is verified for this device.': '이 기기의 검토자 이용 권한이 확인됐어요.',
+  'This Google Play account has access to the full learning library.': '이 Google Play 계정은 모든 학습 콘텐츠를 이용할 수 있어요.',
+  'Privacy policy': '개인정보 처리방침', 'Purchase restored': '구매를 복원했어요', 'No purchase found': '구매 내역을 찾을 수 없어요',
+  'Premium unlocked': '프리미엄이 열렸어요', 'Not completed': '완료되지 않았어요',
+  'The store did not confirm the purchase yet.': '스토어에서 아직 구매를 확인하지 못했어요.',
+  'Your ABC Friends purchase has been restored.': 'ABC Friends 구매를 복원했어요.',
+  'No ABC Friends purchase was found for this Google Play account.': '이 Google Play 계정에서 ABC Friends 구매 내역을 찾을 수 없어요.',
+  'Purchase canceled.': '구매가 취소됐어요.',
+  'Premium is unlocked for your Google Play account. Enjoy the full learning library!': 'Google Play 계정에서 프리미엄이 열렸어요. 모든 학습 콘텐츠를 즐겨 보세요!',
+  'The one-time purchase is not available in this build yet.': '이 빌드에서는 일회성 구매를 아직 사용할 수 없어요.',
+  'Purchases are not available in this build yet.': '이 빌드에서는 구매 기능을 아직 사용할 수 없어요.',
+  'That reviewer code could not be verified. Check the code and try again.': '검토자 코드를 확인할 수 없어요. 코드를 확인한 뒤 다시 시도해 주세요.',
+  'Could not check the code. Connect to the internet and try again.': '코드를 확인할 수 없어요. 인터넷에 연결한 뒤 다시 시도해 주세요.',
+  'Progress is stored on this device. It is a play summary, not an educational assessment.': '진행 상황은 이 기기에 저장돼요. 이는 놀이 기록이며 교육 평가가 아니에요.',
+  'Sticker collection progress': '스티커 모으기 진행 상황',
+  'Take turns with a grown-up: “What do you think is under this card?”': '어른과 번갈아 가며 물어봐요. “이 카드 아래에는 무엇이 있을까?”',
+  'Tap': '누르기', 'This adventure works offline and progress stays on this device.': '이 모험은 오프라인에서도 할 수 있고 진행 상황은 이 기기에 저장돼요.',
+  'This clears stars, stickers and activity progress. Your profile and Premium access will stay.': '별, 스티커와 활동 진행 상황을 삭제해요. 프로필과 프리미엄 이용 권한은 유지돼요.',
+  'You have tried every available letter. Revisit a favorite together!': '모든 글자를 살펴봤어요. 좋아하는 글자를 함께 다시 만나 봐요!',
+  'A–Z animal friends 🐾': 'A부터 Z까지 동물 친구들 🐾', 'Google Play reviewer access': 'Google Play 검토자 이용',
+  'Google Play reviewer access code': 'Google Play 검토자 코드', 'Reviewer access code': '검토자 이용 코드',
+  'Google Play could not check your purchases right now.': '지금은 Google Play에서 구매 내역을 확인할 수 없어요.',
+  'Google Play could not complete this purchase. Premium was not unlocked.': 'Google Play에서 구매를 완료하지 못했어요. 프리미엄이 열리지 않았어요.',
+  'Google Play handles payment. RevenueCat verifies Premium access. Restore purchases to recover access on this account.': '결제는 Google Play에서 처리하고 RevenueCat이 프리미엄 이용 권한을 확인해요. 구매 복원으로 이 계정의 이용 권한을 되찾을 수 있어요.',
+  'Enter the reviewer code supplied in the Play Console review instructions.': 'Play Console 검토 안내에 제공된 검토자 코드를 입력하세요.',
+  'Opens the ABC Friends listing on Google Play': 'Google Play의 ABC Friends 페이지 열기', 'Open ABC Friends in your browser': '브라우저에서 ABC Friends 열기',
+  'Play ABC Friends': 'ABC Friends 플레이', 'Play ABC Friends in your browser': '브라우저에서 ABC Friends 플레이', 'Play now': '지금 플레이',
+  'Open ABC Friends and explore together.': 'ABC Friends를 열고 함께 탐험해요.', 'Get ABC Friends on Google Play': 'Google Play에서 ABC Friends 받기',
+  'Download ABC Friends from Google Play': 'Google Play에서 ABC Friends 다운로드',
+  'Wallet and lock payment illustration': '지갑과 자물쇠 결제 그림', '⭐ Well matched! ⭐': '⭐ 짝을 잘 맞췄어요! ⭐',
+  '👨‍👩‍👧 Parent': '👨‍👩‍👧 보호자', '💡 Did you know?': '💡 알고 있었나요?', '🔊 Hear it': '🔊 들어 보기', '🔊 Listen': '🔊 듣기',
+  'Music and sound effects generated with Stable Audio 3.0 · Powered by Stability AI': '음악과 효과음은 Stability AI의 Stable Audio 3.0으로 제작했어요.',
+  'ABC Friends Privacy Policy': 'ABC Friends 개인정보 처리방침', 'Last updated: October 13, 2026': '최종 업데이트: 2026년 10월 13일',
+  'ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.': 'ABC Friends는 어린이와 가족을 위한 학습 앱입니다. 어린이는 계정을 만들지 않고도 앱을 이용할 수 있습니다. 선택 입력한 아이의 별명, 아바타, 설정 및 학습 진행 상황은 기기에 저장됩니다. Android에서는 Premium이 비활성 상태일 때 보호자 공간에만 맞춤형이 아닌 광고가 표시될 수 있습니다. 성인은 Premium을 일회성으로 구매할 수 있습니다. 파키스탄의 일부 자격을 갖춘 가족은 제한된 혜택으로 3일 체험을 받을 수 있으며, 체험은 자동으로 종료되고 갱신되지 않습니다.',
+  '1. About this policy': '1. 이 방침에 대하여',
+  'This policy explains what ABC Friends keeps on a device, what limited information may be handled by service providers, and how parents can manage or delete information.': '이 방침은 ABC Friends가 기기에 저장하는 정보, 서비스 제공자가 처리할 수 있는 제한된 정보, 그리고 보호자가 정보를 관리하거나 삭제하는 방법을 설명합니다.',
+  '2. Information kept on the device': '2. 기기에 저장되는 정보',
+  'A parent may choose a short nickname and an animal avatar for a child. The app also saves the selected language and sound settings, letters viewed or traced, activities played, stars, and stickers. This information stays on the device. ABC Friends does not receive the child’s nickname, avatar, or learning progress.': '보호자는 아이를 위한 짧은 별명과 동물 아바타를 선택할 수 있습니다. 앱은 선택한 언어와 소리 설정, 살펴보거나 따라 쓴 글자, 이용한 활동, 별과 스티커도 저장합니다. 이 정보는 기기에 보관됩니다. ABC Friends는 아이의 별명, 아바타 또는 학습 진행 정보를 받지 않습니다.',
+  'Please avoid nicknames that include a child’s full name, school, address, phone number, or other private details. A device backup may keep a copy according to the family’s device settings; that backup is managed by the device provider.': '아이의 전체 이름, 학교, 주소, 전화번호 또는 기타 개인정보가 포함된 별명은 사용하지 마세요. 가족의 기기 설정에 따라 기기 백업에 사본이 저장될 수 있으며, 해당 백업은 기기 제공자가 관리합니다.',
+  '3. Voice and sounds': '3. 음성과 소리',
+  'When voice is on, the device can speak letters and words aloud. ABC Friends does not record a child’s voice or recognize spoken speech. The device’s voice feature may handle the text according to its own settings and privacy terms. Animal sounds included in the app play on the device and are not uploaded by ABC Friends.': '음성이 켜져 있으면 기기에서 글자와 단어를 소리 내어 읽을 수 있습니다. ABC Friends는 아이의 음성을 녹음하거나 말소리를 인식하지 않습니다. 기기의 음성 기능은 자체 설정 및 개인정보 처리방침에 따라 텍스트를 처리할 수 있습니다. 앱에 포함된 동물 소리는 기기에서 재생되며 ABC Friends가 업로드하지 않습니다.',
+  '4. Service providers and sharing': '4. 서비스 제공자 및 정보 공유',
+  'ABC Friends does not sell children’s information or share a child’s nickname, avatar, or learning progress. To provide app features, process adult purchases, and keep services safe and reliable, service providers may handle limited information about the app and device, approximate location, ad interactions, or errors. ABC Friends does not link this information to a child’s profile or progress.': 'ABC Friends는 어린이의 정보를 판매하거나 아이의 별명, 아바타 또는 학습 진행 상황을 공유하지 않습니다. 앱 기능 제공, 성인 구매 처리, 서비스의 안전성과 안정성 유지를 위해 서비스 제공자가 앱과 기기, 대략적인 위치, 광고 상호작용 또는 오류에 관한 제한된 정보를 처리할 수 있습니다. ABC Friends는 이 정보를 아이의 프로필이나 진행 상황과 연결하지 않습니다.',
+  'If a parent contacts us, we receive the email address and message so we can reply. We may share information when required by law or when necessary to protect someone’s safety, the app, or our legal rights. App stores and device providers may separately process information under their own privacy policies.': '보호자가 문의하면 답변을 위해 이메일 주소와 메시지를 받습니다. 법률상 요구되거나 개인의 안전, 앱 또는 당사의 법적 권리를 보호하는 데 필요한 경우 정보를 공유할 수 있습니다. 앱 스토어와 기기 제공자는 각자의 개인정보 처리방침에 따라 별도로 정보를 처리할 수 있습니다.',
+  '5. Purchases and advertising': '5. 구매 및 광고',
+  'An adult may make a one-time Premium purchase through the app store. The store handles payment details and shares purchase status so Premium can be unlocked or restored. ABC Friends does not receive card or bank details. The purchase does not renew automatically. Existing subscribers may keep Premium through any period they have already paid for; the store manages any related renewal or cancellation. During a limited launch offer, eligible users in Pakistan may receive a three-day Premium preview. It ends automatically, takes no payment, and does not renew.': '성인은 앱 스토어를 통해 Premium을 일회성으로 구매할 수 있습니다. 결제 정보는 스토어가 처리하며 Premium 잠금 해제 또는 복원을 위해 구매 상태를 공유합니다. ABC Friends는 카드나 은행 정보를 받지 않습니다. 구매는 자동 갱신되지 않습니다. 기존 구독자는 이미 결제한 기간 동안 Premium을 이용할 수 있으며 관련 갱신이나 해지는 스토어가 관리합니다. 제한된 출시 혜택 기간에 파키스탄의 자격을 갖춘 사용자는 3일 Premium 체험을 받을 수 있습니다. 체험은 자동 종료되며 결제가 없고 갱신되지 않습니다.',
+  'On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. It does not appear in children’s activities and does not offer a reward for watching. The advertising provider may handle limited information, such as approximate location, ad interactions, or service errors, to show and protect ads.': 'Android에서는 Premium이 비활성 상태일 때 맞춤형이 아닌 광고가 보호자 공간에만 표시될 수 있습니다. 어린이 활동에는 광고가 표시되지 않으며, 시청 보상도 제공하지 않습니다. 광고 표시와 보호를 위해 광고 제공자가 대략적인 위치, 광고 상호작용 또는 서비스 오류 등의 제한된 정보를 처리할 수 있습니다.',
+  '6. Keeping and deleting information': '6. 정보 보관 및 삭제',
+  'Information saved on the device remains there until a parent resets the relevant app data, clears ABC Friends from the device, or uninstalls the app. “Reset all progress” clears learning activity, stars, and stickers; the child’s nickname, avatar, and preferences remain. To remove all app data, use the device’s app-storage settings or uninstall ABC Friends. A device backup may keep a copy according to the device provider’s settings.': '기기에 저장된 정보는 보호자가 해당 앱 데이터를 초기화하거나 기기에서 ABC Friends 데이터를 삭제하거나 앱을 제거할 때까지 기기에 남아 있습니다. “모든 진행 상황 초기화”는 학습 활동, 별 및 스티커를 삭제하지만 아이의 별명, 아바타 및 환경설정은 유지합니다. 앱 데이터를 모두 삭제하려면 기기의 앱 저장 공간 설정을 사용하거나 ABC Friends를 제거하세요. 기기 제공자의 설정에 따라 백업에 사본이 남을 수 있습니다.',
+  'You can ask us to delete a support email or other information we control by writing to info@021labs.online. We keep support emails only as long as needed to respond and follow up, or to meet legal and security obligations.': 'info@021labs.online로 이메일을 보내 지원 이메일이나 당사가 관리하는 기타 정보를 삭제해 달라고 요청할 수 있습니다. 당사는 답변과 후속 조치 또는 법적·보안상 의무 이행에 필요한 기간 동안만 지원 이메일을 보관합니다.',
+  '7. Children and parents’ choices': '7. 어린이와 보호자의 선택',
+  'Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.': '어린이는 개인정보를 공유하거나 온라인 계정을 만들지 않고 학습 활동을 이용할 수 있습니다. 현재 앱을 통해 ABC Friends는 어린이의 개인정보를 온라인으로 고의 수집하지 않습니다. 보호자는 앱 설정에서 언제든 음성을 끄고 아이의 학습 진행 상황을 초기화할 수 있습니다. 아이가 개인정보를 보냈다고 생각되면 당사에 문의해 주세요. 요청을 검토하고 적절한 경우 해당 정보를 삭제하겠습니다. 개인정보 권리는 지역에 따라 다르며 정보 열람, 정정, 삭제 또는 개인정보 감독 기관에 대한 민원 등이 포함될 수 있습니다.',
+  '8. Security and changes': '8. 보안 및 변경 사항',
+  'We limit the information the app needs and use reasonable safeguards to protect it. A child’s profile and learning information stay on the device. Parents should keep the device up to date and use its screen lock. If a future feature needs to collect or share a child’s personal information, we will update this policy and seek parental permission where required before enabling it. We will update the date above when this policy changes and provide an in-app notice for important changes.': '당사는 앱에 필요한 정보를 제한하고 이를 보호하기 위해 합리적인 안전 조치를 취합니다. 아이의 프로필과 학습 정보는 기기에 저장됩니다. 보호자는 기기를 최신 상태로 유지하고 화면 잠금을 사용해야 합니다. 향후 기능에서 어린이 개인정보를 수집하거나 공유해야 하는 경우 이 방침을 업데이트하고, 필요한 경우 해당 기능을 활성화하기 전에 보호자의 동의를 받겠습니다. 방침이 변경되면 위 날짜를 업데이트하고 중요한 변경 사항은 앱에서 안내합니다.',
+  'Privacy questions or requests': '개인정보 관련 질문 또는 요청', 'A parent or guardian can contact ABC Friends at:': '부모 또는 보호자는 다음 주소로 ABC Friends에 문의할 수 있습니다:',
+});
+
+const koreanWords: Record<string, string> = {
+  Apple: '사과', Ball: '공', Cookie: '쿠키', Drum: '북', Egg: '달걀', Flower: '꽃', Grapes: '포도', House: '집', 'Ice cream': '아이스크림',
+  Jellyfish: '해파리', Kite: '연', Leaf: '잎', Moon: '달', Nest: '둥지', Orange: '오렌지', Pizza: '피자', Queen: '여왕', Rose: '장미',
+  Sun: '태양', Train: '기차', Umbrella: '우산', Violin: '바이올린', Water: '물', Whale: '고래', Xylophone: '실로폰', 'Yo-yo': '요요', Yak: '야크', Zoo: '동물원',
+  Alligator: '악어', Bear: '곰', Cat: '고양이', Dog: '개', Elephant: '코끼리', Frog: '개구리', Giraffe: '기린', Hippo: '하마', Iguana: '이구아나',
+  Jaguar: '재규어', Koala: '코알라', Lion: '사자', Monkey: '원숭이', Newt: '도롱뇽', Owl: '부엉이', Panda: '판다', Quail: '메추라기', Rabbit: '토끼',
+  Snake: '뱀', Turtle: '거북이', Unicorn: '유니콘', Vulture: '독수리', Zebra: '얼룩말', 'X-ray fish': '엑스레이 물고기', Penguin: '펭귄', Red: '빨강', Blue: '파랑', Yellow: '노랑', Green: '초록',
+  Jungle: '정글', Ocean: '바다', Farm: '농장', Home: '집', Forest: '숲', Pond: '연못', Savanna: '사바나', Grassland: '초원', Mountains: '산',
+  fish: '물고기', berries: '열매', bones: '뼈', leaves: '나뭇잎', bugs: '벌레', grass: '풀', 'leafy greens': '잎채소',
+  'pieces of meat': '고기 조각', 'eucalyptus leaves': '유칼립투스 잎', bananas: '바나나', worms: '벌레', mice: '생쥐', bamboo: '대나무',
+  seeds: '씨앗', carrots: '당근', 'magic apples': '마법 사과', krill: '크릴새우', 'fish flakes': '물고기 사료',
+  Purple: '보라', Pink: '분홍', Circle: '원', Square: '정사각형', Triangle: '삼각형', Rectangle: '직사각형', Heart: '하트', Star: '별',
+};
+
+const koreanColorShapeNames: Record<string, string> = {
+  Red: '빨간색', Blue: '파란색', Yellow: '노란색', Green: '초록색', Orange: '주황색', Purple: '보라색', Pink: '분홍색',
+  Circle: '원', Square: '정사각형', Triangle: '삼각형', Star: '별', Rectangle: '직사각형', Heart: '하트',
+};
+
+const urdu: Record<string, string> = Object.assign({
   'HELLO, LITTLE EXPLORER': 'سلام، ننھے دوست!',
   'Welcome to ABC Friends!': 'ABC Friends میں خوش آمدید!',
   'Let’s Learn!': 'آؤ سیکھیں!',
@@ -46,7 +269,7 @@ const urdu: Record<string, string> = {
   'Eight changing mini-games': 'آٹھ بدلتے ہوئے چھوٹے کھیل',
   'Sticker Book': 'اسٹیکر کتاب',
   'Your animal friends': 'آپ کے جانور دوست',
-  'Feed a hungry friend': 'بھوک دوست کو کھانا دیں',
+  'Feed a hungry friend': 'بھوکے دوست کو کھانا دیں',
   'Find where friends live': 'دوستوں کا گھر ڈھونڈیں',
   'Find the animal twins': 'ایک جیسے جانور ڈھونڈیں',
   'Parent': 'والدین',
@@ -70,6 +293,7 @@ const urdu: Record<string, string> = {
   'ABC Friends · Version 1.0.0': 'ABC Friends · ورژن 1.0.0',
   'ABC Friends Premium': 'ABC Friends پریمیم',
   'Child Progress': 'بچے کی سرگرمیاں',
+  'Version': 'ورژن',
   'Letters explored': 'دیکھے گئے حروف',
   'Letters traced': 'لکھے گئے حروف',
   'Activities played': 'کھیلی گئی سرگرمیاں',
@@ -111,6 +335,17 @@ const urdu: Record<string, string> = {
   'Opens language choices': 'زبان منتخب کرنے کے لیے کھولیں',
   'Choose app language': 'ایپ کی زبان چنیں',
   'Choose the language for this app.': 'ایپ کے لیے زبان چنیں۔',
+  'Voice needs a grown-up': 'والدین کی مدد درکار ہے',
+  'This device could not start speech in this language. Your app language is saved. Ask a grown-up to install its voice in Android text-to-speech settings.': 'اس ڈیوائس پر اس زبان کی آواز شروع نہیں ہو سکی۔ ایپ کی زبان محفوظ ہو گئی ہے۔ کسی بڑے سے کہیں کہ Android ٹیکسٹ ٹو اسپیچ سیٹنگز میں اس زبان کی آواز انسٹال کریں۔',
+  'Later': 'بعد میں', 'Speech setup': 'بولنے کی آواز کی ترتیب',
+  'If a voice is missing, a grown-up can choose the speech engine and install Urdu or Korean voice data here. Return to the app and test the voice.': 'اگر آواز موجود نہ ہو تو والدین یہاں اسپیچ انجن چن کر اردو یا کوریائی آواز انسٹال کر سکتے ہیں۔ ایپ میں واپس آ کر آواز آزمائیں۔',
+  'Open Android voice settings': 'Android آواز کی سیٹنگز کھولیں', 'Test selected voice': 'منتخب آواز آزمائیں',
+  'Open your device accessibility or speech settings to manage voices.': 'آوازوں کے انتظام کے لیے ڈیوائس کی accessibility یا speech سیٹنگز کھولیں۔',
+  'Settings could not open': 'سیٹنگز نہیں کھل سکیں',
+  'Open Android Settings, then search for Text-to-speech output and install the selected language voice.': 'Android Settings کھولیں، Text-to-speech output تلاش کریں اور منتخب زبان کی آواز انسٹال کریں۔',
+  'Voice test': 'آواز کا ٹیسٹ', 'Speech started. If you need offline speech, check that this language voice is downloaded.': 'آواز شروع ہو گئی۔ آف لائن آواز کے لیے دیکھیں کہ اس زبان کی آواز ڈاؤن لوڈ ہے۔',
+  'Speech could not start. Open voice settings and install this language voice, then try again.': 'آواز شروع نہیں ہوئی۔ voice settings کھول کر اس زبان کی آواز انسٹال کریں، پھر دوبارہ آزمائیں۔',
+  'No clear result came back. Listen for the sample; if it is silent, install the language voice in settings.': 'واضح نتیجہ نہیں ملا۔ نمونہ سنیں؛ اگر آواز نہ آئے تو سیٹنگز میں زبان کی آواز انسٹال کریں۔',
   'English': 'English',
   'Urdu': 'اردو',
   'Child profile': 'بچے کا پروفائل',
@@ -146,6 +381,7 @@ const urdu: Record<string, string> = {
   'No child account is required. A child’s optional nickname, avatar, settings, and learning progress stay on this device.': 'بچے کے لیے اکاؤنٹ بنانا ضروری نہیں۔ بچے کا اختیاری نام، اوتار، ترتیبات اور سیکھنے کی پیش رفت اسی ڈیوائس پر رہتی ہے۔',
   'No child account, precise location, contacts, recordings, camera access, behavioral ads or chat. Learning and progress work offline. Purchases and family settings are behind the Parent Gate.': 'بچے کا اکاؤنٹ، درست مقام، رابطے، ریکارڈنگ، کیمرہ، ذاتی اشتہارات یا چیٹ نہیں۔ سیکھنے اور سرگرمیوں کے لیے انٹرنیٹ ضروری نہیں۔ خریداری اور گھر والوں کی ترتیبات والدین کے حصے میں ہیں۔',
   'Read Privacy Policy': 'رازداری کی پالیسی پڑھیں',
+  'Privacy policy': 'رازداری کی پالیسی',
   'Email privacy support': 'رازداری کے لیے ای میل کریں',
   'Terms of use': 'استعمال کی شرائط',
   'Contact support': 'مدد سے رابطہ کریں',
@@ -192,6 +428,7 @@ const urdu: Record<string, string> = {
   'Shapes': 'شکلیں',
   'Tap each one and say it together!': 'ہر چیز کو چھوئیں اور نام ساتھ بولیں!',
   'Did you know?': 'کیا آپ جانتے ہیں؟',
+  'Interesting facts': 'دلچسپ معلومات', 'Collect sticker to unlock': 'کھولنے کے لیے اسٹیکر جمع کریں', 'Animal facts': 'جانوروں کے بارے میں دلچسپ باتیں',
   'Tap a color to find out something fun!': 'مزے کی بات جاننے کے لیے کسی رنگ پر ٹیپ کریں۔',
   'Tap a shape to find out something fun!': 'مزے کی بات جاننے کے لیے کسی شکل پر ٹیپ کریں۔',
   'More to explore': 'اور بھی ہے',
@@ -274,6 +511,7 @@ const urdu: Record<string, string> = {
   'All games, colors and shapes': 'تمام کھیل، رنگ اور شکلیں',
   'Every sticker': 'تمام اسٹیکر',
   'No advertising': 'اشتہارات نہیں',
+  'No ads in ABC Friends': 'ABC Friends میں اشتہارات نہیں ہیں',
   'Open the whole jungle': 'پوری جنگل کی دنیا کھولیں',
   'A one-time purchase · local development mock': 'ایک بار کی خریداری · آزمائشی ورژن',
   'Premium is active on this device ⭐': 'اس ڈیوائس پر پریمیم فعال ہے ⭐',
@@ -316,18 +554,227 @@ const urdu: Record<string, string> = {
   'Yummy!': 'مزے دار!',
   'Yes!': 'ہاں!',
   'Let’s try another home.': 'چلیں، دوسرا گھر آزمائیں۔',
-};
+}, {
+  'A perfect match!': 'بہترین جوڑی!', 'All friends found a home! ⭐': 'سب دوستوں کو گھر مل گیا! ⭐',
+  'Animal Friends': 'جانور دوست', 'Animal pairs': 'جانوروں کے جوڑے', 'Ask a grown-up': 'کسی بڑے سے کہیں',
+  'Ask a grown-up to open the Parent area.': 'والدین کا حصہ کھولنے کے لیے کسی بڑے سے کہیں۔', 'Back': 'واپس', 'Back to parent area': 'والدین کے حصے میں واپس جائیں',
+  'Clear': 'صاف کریں', 'Contact': 'رابطہ', 'Count & Feed': 'گنیں اور کھلائیں', 'Did you know?': 'کیا آپ جانتے ہیں؟',
+  'Feed another friend': 'ایک اور دوست کو کھانا دیں', 'Find something nearby that starts with this letter.': 'قریب کوئی ایسی چیز ڈھونڈیں جس کا نام اس حرف سے شروع ہو۔',
+  'Find the Letter': 'حرف ڈھونڈیں', 'Find two of the same animal!': 'ایک جیسے دو جانور ڈھونڈیں!', 'Finish the step above first.': 'پہلے اوپر والا مرحلہ مکمل کریں۔',
+  'For a grown-up: press and hold the button for 3 seconds.': 'والدین: بٹن کو 3 سیکنڈ تک دبا کر رکھیں۔', 'For grown-ups': 'والدین کے لیے',
+  'Grown-up tip: count real snacks together after the game.': 'والدین کے لیے مشورہ: کھیل کے بعد اصل ناشتے کی چیزیں مل کر گنیں۔',
+  'Hear this letter and word again': 'یہ حرف اور لفظ دوبارہ سنیں', 'Hooray! You did it!': 'واہ! آپ نے کر دکھایا!', 'Invite a friend': 'دوست کو بلائیں',
+  'Listen to the question': 'سوال سنیں', 'Loading one-time purchase': 'ایک بار کی خریداری لوڈ ہو رہی ہے', 'Match the Friend': 'دوست کی جوڑی ملائیں',
+  'Meet new animals': 'نئے جانوروں سے ملیں', 'Memory Match': 'یادداشت کا کھیل', 'More letters are waiting!': 'مزید حروف آپ کے منتظر ہیں!',
+  'Next friend': 'اگلا دوست', 'Next match': 'اگلی جوڑی', 'OF': 'میں سے', 'Open the whole jungle': 'پورا جنگل کھولیں', 'Play again': 'دوبارہ کھیلیں',
+  'Premium is unlocked ⭐': 'پریمیم کھل گیا ہے ⭐', 'Resetting progress does not refund or remove a Google Play purchase.': 'سرگرمیاں مٹانے سے Google Play کی خریداری واپس یا منسوخ نہیں ہوتی۔',
+  'Shapes': 'شکلیں', 'Sticker collected!': 'اسٹیکر مل گیا!', 'Tap a letter, picture or animal friend': 'حرف، تصویر یا جانور دوست کو چھوئیں',
+  'Tap an animal with 🔊 to hear its sound!': 'آواز سننے کے لیے 🔊 والے جانور کو چھوئیں!', 'Tap to feed!': 'کھلانے کے لیے چھوئیں!',
+  'Trace a Letter': 'حرف لکھیں', 'Trace progress': 'حرف لکھنے کی پیش رفت', 'Trace the letter to fill it in!': 'حرف کو لکھ کر بھریں!',
+  'Where does this friend live?': 'یہ دوست کہاں رہتا ہے؟', 'Wonderful tracing!': 'بہت خوب لکھا!', 'You found every animal pair!': 'آپ نے سب جانوروں کے جوڑے ڈھونڈ لیے!',
+  'You found every friend! ⭐': 'آپ نے سب دوست ڈھونڈ لیے! ⭐', 'You found it! ⭐ 🎉': 'آپ نے ڈھونڈ لیا! ⭐ 🎉', 'Your little collection': 'آپ کا چھوٹا سا مجموعہ',
+  'Could not check the code. Connect to the internet and try again.': 'کوڈ چیک نہیں ہو سکا۔ انٹرنیٹ سے منسلک ہو کر دوبارہ کوشش کریں۔',
+  'This Google Play account has access to the full learning library.': 'اس Google Play اکاؤنٹ کو سیکھنے کے تمام مواد تک رسائی حاصل ہے۔',
+  'Every tap makes a brand-new confetti explosion! 🎊': 'ہر بار چھونے پر رنگین کاغذوں کی نئی خوشی بکھرتی ہے! 🎊',
+  'Learn • Trace • Play': 'سیکھیں • لکھیں • کھیلیں', 'Letters, animals & happy little games': 'حروف، جانور اور خوشیوں بھرے کھیل',
+  'Letters, tracing, animal sounds and happy little games for young learners.': 'ننھے سیکھنے والوں کے لیے حروف، لکھائی، جانوروں کی آوازیں اور خوشیوں بھرے کھیل۔',
+  'Little activities. Big discoveries.': 'چھوٹی سرگرمیاں، بڑی دریافتیں۔', 'Little learners, happy discoveries.': 'ننھے سیکھنے والوں کی خوشگوار دریافتیں۔',
+  'Made for curious kids. Considered for parents.': 'متجسس بچوں کے لیے، والدین کی فکر کے ساتھ۔', 'Made for little hands': 'ننھے ہاتھوں کے لیے بنایا گیا',
+  'Offline-friendly play': 'بغیر انٹرنیٹ کے کھیلیں', 'One secure payment through Google Play. No subscription or renewal.': 'Google Play کے ذریعے ایک محفوظ ادائیگی۔ کوئی سبسکرپشن یا خودکار تجدید نہیں۔',
+  'Pay once · Keep it forever': 'ایک بار خریدیں · ہمیشہ استعمال کریں', 'Pick a party, then tap anywhere to send confetti flying!': 'پارٹی چنیں، پھر رنگین کاغذ اڑانے کے لیے کہیں بھی چھوئیں!',
+  'Birthday': 'سالگرہ', 'Friends': 'دوست', 'Great job': 'شاباش', 'Birthday party!': 'سالگرہ کی پارٹی!',
+  'Make a wish and celebrate together!': 'کوئی خواہش مانگیں اور مل کر خوشی منائیں!', 'Happy birthday! Make a wish!': 'سالگرہ مبارک! کوئی خواہش مانگیں!',
+  'Friends forever!': 'ہمیشہ کے دوست!', 'Every day is better with friends.': 'دوستوں کے ساتھ ہر دن زیادہ اچھا ہوتا ہے.',
+  'Yay for wonderful friends!': 'پیارے دوستوں کے نام، واہ!', 'You did amazing!': 'آپ نے بہت خوب کیا!',
+  'Let’s cheer for our little star!': 'آئیں، اپنے ننھے ستارے کی حوصلہ افزائی کریں!',
+  'A DAY TO CELEBRATE': 'جشن منانے کا دن', 'SIDE BY SIDE': 'ساتھ ساتھ', 'YOU ARE A STAR': 'آپ ایک ستارہ ہیں',
+  'Ready for a little learning adventure?': 'سیکھنے کی چھوٹی مہم کے لیے تیار ہیں؟', 'Short, joyful ways to build early letter and learning skills.': 'حروف اور سیکھنے کی ابتدائی مہارتیں بڑھانے کے مختصر اور خوشگوار طریقے۔',
+  'Start exploring ABC Friends': 'ABC Friends کی سیر شروع کریں', 'Tap below to learn something fun!': 'مزے کی چیز سیکھنے کے لیے نیچے چھوئیں!', 'Tap for a surprise!': 'سرپرائز کے لیے چھوئیں!', 'Tap for a confetti party!': 'رنگین کاغذوں کی پارٹی شروع کرنے کے لیے چھوئیں!',
+  'Test ad failed:': 'آزمائشی اشتہار ناکام:', 'Test ad request unavailable. Check consent and network, then reopen this page.': 'آزمائشی اشتہار دستیاب نہیں۔ رضامندی اور نیٹ ورک چیک کرکے یہ صفحہ دوبارہ کھولیں۔',
+  'That reviewer code could not be verified. Check the code and try again.': 'جائزہ لینے والے کا کوڈ تصدیق نہیں ہو سکا۔ کوڈ چیک کرکے دوبارہ کوشش کریں۔',
+  'The one-time Premium purchase is not set up for this build yet.': 'اس بلڈ میں پریمیم کی ایک بار کی خریداری ابھی ترتیب نہیں دی گئی۔',
+  'The purchase price could not be loaded. Check your connection and try again.': 'خریداری کی قیمت لوڈ نہیں ہو سکی۔ کنکشن چیک کرکے دوبارہ کوشش کریں۔',
+  'Your free 3-day Premium preview is active ⭐': 'آپ کا 3 دن کا مفت پریمیم پیش منظر فعال ہے ⭐',
+  'hours left. No payment is taken and it will not renew automatically. After the preview, choose whether to buy Lifetime Premium.': 'گھنٹے باقی ہیں۔ ابھی ادائیگی نہیں ہوگی اور یہ خودکار طور پر تجدید نہیں ہوگا۔ پیش منظر کے بعد لائف ٹائم پریمیم خریدنے کا انتخاب کریں۔',
+  '© 2026 ABC Friends': '© 2026 ABC Friends',
+  'Listen': 'سنیں', 'Listen again': 'دوبارہ سنیں', 'Can you find...': 'کیا آپ ڈھونڈ سکتے ہیں؟',
+  'You found it! Great job!': 'آپ نے ڈھونڈ لیا! بہت خوب!', 'Try another letter!': 'ایک اور حرف آزمائیں!',
+  'It is not that letter. Try again!': 'یہ درست حرف نہیں۔ دوبارہ کوشش کریں!', 'Listen to the letter': 'حرف سنیں',
+  'A friendly lion mascot': 'دوستانہ شیر کا کردار', 'ABC Friends Premium': 'ABC Friends پریمیم', 'Activities': 'سرگرمیاں',
+  'Advertisement': 'اشتہار', 'Celebrate with friends': 'دوستوں کے ساتھ جشن منائیں', 'Colors': 'رنگ', 'For parents': 'والدین کے لیے',
+  'Google Play checkout': 'Google Play ادائیگی', 'Launch offer': 'لانچ کی پیشکش', 'Lifetime Premium': 'لائف ٹائم پریمیم',
+  'Listen to the letter and word, then say them together.': 'حرف اور لفظ سنیں، پھر دونوں ساتھ بولیں۔',
+  'One payment through Google Play unlocks Premium for this account. No renewal or recurring charge. The store shows the final price before you confirm.': 'Google Play کے ذریعے ایک ادائیگی سے اس اکاؤنٹ پر پریمیم کھل جاتا ہے۔ کوئی خودکار تجدید یا بار بار ادائیگی نہیں۔ تصدیق سے پہلے اسٹور حتمی قیمت دکھاتا ہے۔',
+  'Progress is stored on this device. It is a play summary, not an educational assessment.': 'سرگرمیاں اسی ڈیوائس میں محفوظ ہیں۔ یہ کھیل کا خلاصہ ہے، تعلیمی جانچ نہیں۔',
+  'Sticker collection progress': 'اسٹیکر جمع کرنے کی پیش رفت',
+  'Take turns with a grown-up: “What do you think is under this card?”': 'کسی بڑے کے ساتھ باری باری پوچھیں: “آپ کے خیال میں اس کارڈ کے نیچے کیا ہے؟”',
+  'Tap': 'چھوئیں', 'This adventure works offline and progress stays on this device.': 'یہ مہم انٹرنیٹ کے بغیر چلتی ہے اور پیش رفت اسی ڈیوائس پر محفوظ رہتی ہے.',
+  'This clears stars, stickers and activity progress. Your profile and Premium access will stay.': 'اس سے ستارے، اسٹیکرز اور سرگرمیاں مٹ جائیں گی۔ پروفائل اور پریمیم برقرار رہیں گے۔',
+  'You have tried every available letter. Revisit a favorite together!': 'آپ نے تمام دستیاب حروف آزمائے ہیں۔ مل کر اپنا پسندیدہ حرف دوبارہ دیکھیں!',
+  'A–Z animal friends 🐾': 'الف سے ے تک جانور دوست 🐾', 'Google Play reviewer access': 'Google Play کے جائزہ کار کی رسائی',
+  'Google Play reviewer access code': 'Google Play جائزہ کار کا کوڈ', 'Reviewer access code': 'جائزہ کار کا کوڈ',
+  'Google Play could not check your purchases right now.': 'Google Play ابھی آپ کی خریداری چیک نہیں کر سکا۔',
+  'Google Play could not complete this purchase. Premium was not unlocked.': 'Google Play خریداری مکمل نہیں کر سکا۔ پریمیم نہیں کھلا۔',
+  'Google Play handles payment. RevenueCat verifies Premium access. Restore purchases to recover access on this account.': 'ادائیگی Google Play سنبھالتا ہے اور RevenueCat پریمیم رسائی کی تصدیق کرتا ہے۔ اس اکاؤنٹ کی رسائی واپس پانے کے لیے خریداری بحال کریں۔',
+  'Enter the reviewer code supplied in the Play Console review instructions.': 'Play Console کے جائزے کی ہدایات میں دیا گیا جائزہ کار کا کوڈ درج کریں۔',
+  'Opens the ABC Friends listing on Google Play': 'Google Play پر ABC Friends کی فہرست کھولتا ہے', 'Open ABC Friends in your browser': 'براؤزر میں ABC Friends کھولیں',
+  'Play ABC Friends': 'ABC Friends کھیلیں', 'Play ABC Friends in your browser': 'براؤزر میں ABC Friends کھیلیں', 'Play now': 'ابھی کھیلیں',
+  'Open ABC Friends and explore together.': 'ABC Friends کھولیں اور مل کر دریافت کریں۔', 'Get ABC Friends on Google Play': 'Google Play سے ABC Friends حاصل کریں',
+  'Download ABC Friends from Google Play': 'Google Play سے ABC Friends ڈاؤن لوڈ کریں',
+  'Wallet and lock payment illustration': 'بٹوے اور تالے کی ادائیگی کی تصویر', '⭐ Well matched! ⭐': '⭐ خوب جوڑی ملائی! ⭐',
+  '👨‍👩‍👧 Parent': '👨‍👩‍👧 والدین', '💡 Did you know?': '💡 کیا آپ جانتے ہیں؟', '🔊 Hear it': '🔊 سنیں', '🔊 Listen': '🔊 سنیں',
+  'Music and sound effects generated with Stable Audio 3.0 · Powered by Stability AI': 'موسیقی اور صوتی اثرات Stable Audio 3.0 سے تیار کیے گئے · Stability AI کی معاونت سے',
+});
 
 const wordTranslations: Record<string, string> = {
   Apple: 'سیب', Ball: 'گیند', Cookie: 'بسکٹ', Drum: 'ڈھول', Egg: 'انڈا', Flower: 'پھول', Grapes: 'انگور', House: 'گھر', 'Ice cream': 'آئس کریم', Jellyfish: 'جیلی فِش', Kite: 'پتنگ', Leaf: 'پتا', Moon: 'چاند', Nest: 'گھونسلا', Orange: 'سنگترہ', Pizza: 'پیزا', Queen: 'ملکہ', Rose: 'گلاب', Sun: 'سورج', Train: 'ریل گاڑی', Umbrella: 'چھتری', Violin: 'وائلن', Water: 'پانی', Whale: 'وہیل', Xylophone: 'زائلوفون', 'Yo-yo': 'یو یو', Yak: 'یاک', Zoo: 'چڑیا گھر',
 };
 
+// Prefer natural, child-friendly Urdu for common on-screen instructions.
+const naturalUrduTranslations: Record<string, string> = {
+  'Sound on?': 'آواز آن کریں؟', 'Let’s play!': 'چلو، کھیلتے ہیں!',
+  'Learn ABC': 'انگریزی حروف سیکھیں', 'Family controls': 'گھر والوں کی سیٹنگز',
+  'Child Progress': 'بچے کی پیش رفت', 'Letters explored': 'دیکھے ہوئے حروف',
+  'Letters traced': 'حروف کی مشق', 'Activities played': 'کھیلے گئے کھیل',
+  'No activities completed in the last 7 days.': 'پچھلے 7 دنوں میں کوئی سرگرمی مکمل نہیں ہوئی۔',
+  'Practice suggestion': 'مشق کا مشورہ', 'Trace this letter together:': 'آئیے، اس حرف کو مل کر لکھیں:',
+  'Today\'s 5-minute adventure': 'آج کی پانچ منٹ کی مہم',
+  'A little learning journey for today.': 'آج سیکھنے کا چھوٹا سا سفر۔',
+  'Getting our jungle ready…': 'جنگل تیار ہو رہا ہے…',
+  'Count & Feed': 'گنتی کریں اور کھانا کھلائیں', 'Can you feed': 'کیا آپ کھانا کھلا سکتے ہیں؟',
+  'Feed another friend': 'ایک اور دوست کو کھانا کھلائیں', 'Animal Homes': 'جانوروں کے گھر',
+  'Find the animal twins': 'ایک جیسے جانور ڈھونڈیں', 'Find two of the same animal!': 'ایک جیسے دو جانور ڈھونڈیں!',
+  'Open the whole jungle': 'جنگل کی پوری دنیا کھولیں', 'Parent Gate': 'والدین کی تصدیق',
+  'Sound controls': 'آواز کی سیٹنگز', 'days played': 'دن کھیلنے آئے', 'Tap': 'یہاں دبائیں',
+  'No child account is required. A child’s optional nickname, avatar, settings, and learning progress stay on this device.': 'بچے کے لیے اکاؤنٹ بنانا ضروری نہیں۔ اس کا رکھا ہوا نام، اوتار، سیٹنگز اور سیکھنے کی پیش رفت اسی ڈیوائس پر محفوظ رہتی ہے۔',
+  'Tap a picture and let’s play.': 'تصویر پر دبائیں، پھر کھیل شروع کریں۔',
+  '🔊 Tap me to hear a hello!': '🔊 میرا سلام سننے کے لیے یہاں دبائیں!',
+  'Listen and tap': 'سنیں اور درست چیز پر دبائیں',
+  'Trace Letters': 'انگلی سے حروف لکھیں', 'Draw with a finger': 'انگلی سے بنائیں',
+  'Sticker Book': 'اسٹیکرز کی کتاب',
+  'Stars earned': 'ملے ہوئے ستارے', 'Tap the matching animal': 'درست جانور چنیں۔',
+  'Tap each one and say it together!': 'ایک ایک چیز پر دبائیں اور اس کا نام مل کر بولیں!',
+  'Tap a color to find out something fun!': 'رنگ کے بارے میں مزے کی بات جاننے کے لیے اس پر دبائیں۔',
+  'Tap a shape to find out something fun!': 'شکل کے بارے میں مزے کی بات جاننے کے لیے اس پر دبائیں۔',
+  'Tap to feed!': 'کھانا کھلانے کے لیے یہاں دبائیں!',
+  'Tap a letter, picture or animal friend': 'حرف، تصویر یا جانور دوست پر دبائیں۔',
+  'Tap an animal with 🔊 to hear its sound!': 'آواز سننے کے لیے 🔊 والے جانور پر دبائیں!',
+  'Pick the name of this color': 'اس رنگ کا نام بتائیں۔', 'Pick the name of this shape': 'اس شکل کا نام بتائیں۔',
+  'Tap the bubble with...': 'صحیح حرف والا بلبلہ پھوڑیں!',
+  'Tap for a surprise!': 'سرپرائز دیکھنے کے لیے یہاں دبائیں!',
+  'Tap for a confetti party!': 'یہاں دبائیں اور رنگین کاغذوں کی بارش دیکھیں!',
+  'Tap below to learn something fun!': 'مزے کی بات جاننے کے لیے نیچے دبائیں!',
+  'No advertising': 'کوئی اشتہار نہیں', 'Every sticker': 'تمام اسٹیکرز',
+  'Reset all progress': 'ساری پیش رفت مٹا دیں', 'Reset progress': 'پیش رفت مٹا دیں',
+  'More animal stickers are waiting for a grown-up to unlock.': 'مزید جانوروں کے اسٹیکرز کھلوانے کے لیے کسی بڑے سے کہیں۔',
+  'Stickers collected': 'جمع کیے گئے اسٹیکرز', 'COLLECTED ✓': 'جمع ہو گیا ✓',
+  'NOT YET': 'ابھی نہیں',
+  "Oopsie! That's okay! Let's try again!": 'ارے، کوئی بات نہیں! چلو دوبارہ کوشش کرتے ہیں!',
+  'You found it! ⭐ 🎉': 'مل گیا! ⭐ 🎉', 'Play again': 'چلو، دوبارہ کھیلتے ہیں!',
+  'Interesting facts': 'مزے کی معلومات', 'Collect sticker to unlock': 'اسٹیکر جمع کریں اور کھولیں',
+  'Grown-up tip': 'والدین کے لیے مشورہ',
+};
+
 export function translateText(value: string, language: AppLanguage): string {
   if (language === 'en') return value;
+  if (language === 'ko') {
+    const leading = value.match(/^\s*/)?.[0] ?? '';
+    const trailing = value.match(/\s*$/)?.[0] ?? '';
+    const key = value.trim();
+    const exact = korean[key] ?? koreanWords[key];
+    if (exact) return `${leading}${exact}${trailing}`;
+    const factsTitle = key.match(/^(?:Fun|Interesting) facts about (.+)$/);
+    if (factsTitle) return `${koreanWords[factsTitle[1]] ?? factsTitle[1]}의 재미있는 이야기`;
+    const unlockFacts = key.match(/^Collect the (.+) sticker to unlock facts$/);
+    if (unlockFacts) return `${koreanWords[unlockFacts[1]] ?? unlockFacts[1]} 스티커를 모아 이야기를 열어요`;
+    const confettiBurst = key.match(/^Make a confetti burst for (.+)$/);
+    if (confettiBurst) return `${korean[confettiBurst[1]] ?? confettiBurst[1]} 색종이 폭죽 터뜨리기`;
+    const lifetimePurchase = key.match(/^Unlock forever · (.+)$/);
+    if (lifetimePurchase) return `평생 이용권 구매 · ${lifetimePurchase[1]}`;
+    const trialHours = key.match(/^(\d+) hours left\. No payment is taken and it will not renew automatically\. After the preview, choose whether to buy Lifetime Premium\.$/);
+    if (trialHours) return `${trialHours[1]}시간 남았어요. 결제되지 않으며 자동 갱신되지 않아요. 체험이 끝난 뒤 평생 프리미엄 구매 여부를 선택할 수 있어요.`;
+    const balloon = key.match(/^Pop the balloon with the letter ([A-Z])$/);
+    if (balloon) return `${balloon[1]} 글자 풍선을 터뜨려요`;
+    const lower = key.match(/^Tap the lowercase letter for ([A-Z])$/);
+    if (lower) return `${lower[1]}의 소문자를 눌러요`;
+    const namedAnimal = key.match(/^Tap the animal called (.+)$/);
+    if (namedAnimal) return `${koreanWords[namedAnimal[1]] ?? namedAnimal[1]}을(를) 눌러요`;
+    const hear = key.match(/^Hear (.+)$/);
+    if (hear) return `${koreanWords[hear[1]] ?? hear[1]} 듣기`;
+    const letter = key.match(/^Hear the letter ([A-Z])$/);
+    if (letter) return `${letter[1]} 글자 듣기`;
+    const letterLabel = key.match(/^Letter ([A-Z])$/);
+    if (letterLabel) return `${letterLabel[1]} 글자`;
+    const find = key.match(/^Find the letter ([A-Z])$/);
+    if (find) return `${find[1]} 글자 찾기`;
+    const canFind = key.match(/^Can you find the letter ([A-Z])\?$/);
+    if (canFind) return `${canFind[1]} 글자를 찾을 수 있을까요?`;
+    const hearLetter = key.match(/^Hear ([A-Z])$/);
+    if (hearLetter) return `${hearLetter[1]} 글자 듣기`;
+    const hearTheLetter = key.match(/^Hear the letter ([A-Z])$/);
+    if (hearTheLetter) return `${hearTheLetter[1]} 글자 듣기`;
+    const traceIntro = key.match(/^Let's trace the (small|big) letter ([A-Z]) with your finger\.$/);
+    if (traceIntro) return `손가락으로 ${traceIntro[1] === 'small' ? '작은' : '큰'} ${traceIntro[2]} 글자를 따라 써요.`;
+    const tracePrompt = key.match(/^Trace the (small|big) letter with your finger to earn a star!$/);
+    if (tracePrompt) return `손가락으로 ${tracePrompt[1] === 'small' ? '작은' : '큰'} 글자를 따라 쓰고 별을 받아요!`;
+    const joinName = key.match(/^([A-Z]) is for (.+)$/);
+    if (joinName) return `${joinName[1]}는 ${koreanWords[joinName[2]] ?? joinName[2]}의 첫 글자예요`;
+    const feedPrompt = key.match(/^Can you feed (.+)\?$/);
+    if (feedPrompt) return `${koreanWords[feedPrompt[1]] ?? feedPrompt[1]}에게 먹이를 줄 수 있을까요?`;
+    const tapToFeed = key.match(/^Tap (\d+) (.+)!$/);
+    if (tapToFeed) return `${koreanWords[tapToFeed[2]] ?? tapToFeed[2]} ${tapToFeed[1]}개를 눌러 먹이를 줘요!`;
+    const animalHomeQuestion = key.match(/^Where does (.+) live\?$/);
+    if (animalHomeQuestion) return `${koreanWords[animalHomeQuestion[1]] ?? animalHomeQuestion[1]}은(는) 어디에 살까요?`;
+    const animalHomeAnswer = key.match(/^Yes! The (.+) lives in the (.+)\.$/);
+    if (animalHomeAnswer) return `맞아요! ${koreanWords[animalHomeAnswer[1]] ?? animalHomeAnswer[1]}은(는) ${koreanWords[animalHomeAnswer[2]] ?? animalHomeAnswer[2]}에 살아요.`;
+    const fullAnimal = key.match(/^Hooray! (.+) is full!$/);
+    if (fullAnimal) return `야호! ${koreanWords[fullAnimal[1]] ?? fullAnimal[1]}의 배가 불러요!`;
+    const homeQuestion = key.match(/^Where does this friend live\?$/);
+    if (homeQuestion) return '이 친구는 어디에 살까요?';
+    const friendProgress = key.match(/^FRIEND (\d+) OF (\d+)$/);
+    if (friendProgress) return `친구 ${friendProgress[1]} / ${friendProgress[2]}`;
+    const tryAnother = key.match(/^([A-Z])\. Try another letter!$/);
+    if (tryAnother) return `${tryAnother[1]} 글자예요. 다른 글자를 찾아봐요!`;
+    const foundLetter = key.match(/^([A-Z])! You found it! Great job!$/);
+    if (foundLetter) return `${foundLetter[1]} 글자예요! 찾았어요! 정말 잘했어요!`;
+    const foundLetterShort = key.match(/^([A-Z])! You found it!$/);
+    if (foundLetterShort) return `${foundLetterShort[1]} 글자예요! 찾았어요!`;
+    const letterCongrats = key.match(/^([A-Z])! (.+)$/);
+    if (letterCongrats && korean[letterCongrats[2]]) return `${letterCongrats[1]} 글자예요! ${korean[letterCongrats[2]]}`;
+    const firstAnimalIntro = key.match(/^Can you guess which animal starts with ([A-Z])\?$/);
+    if (firstAnimalIntro) return `${firstAnimalIntro[1]} 글자로 시작하는 동물 이름을 골라 볼까요?`;
+    const helloName = key.match(/^Hello (.+)! Let’s learn and play together\.$/);
+    if (helloName) return `안녕, ${helloName[1]}! 함께 배우고 놀아요.`;
+    const hiName = key.match(/^Hi, (.+)!$/);
+    if (hiName) return `안녕, ${hiName[1]}!`;
+    const didYouKnow = key.match(/^Did you know\? (.+)$/);
+    if (didYouKnow) return `알고 있었나요? ${didYouKnow[1]}`;
+    const feed = key.match(/^Feed (.+?) (.+)$/);
+    if (feed) return `${koreanWords[feed[1]] ?? feed[1]}에게 ${koreanWords[feed[2]] ?? feed[2]} 주기`;
+    const give = key.match(/^Give (.+) (\d+) (.+)$/);
+    if (give) return `${koreanWords[give[1]] ?? give[1]}에게 ${give[3]} ${give[2]}개 주기`;
+    const matchingAnimal = key.match(/^Tap the animal whose name starts with this letter$/);
+    if (matchingAnimal) return '이 글자로 시작하는 동물을 눌러요';
+    const twins = key.match(/^You found the (.+) twins!$/);
+    if (twins) return `${koreanWords[twins[1]] ?? twins[1]} 짝을 찾았어요!`;
+    const stars = key.match(/^(\d+) stars$/);
+    if (stars) return `별 ${stars[1]}개`;
+    const plate = key.match(/^Plate: (\d+) of (\d+)$/);
+    if (plate) return `접시: ${plate[1]} / ${plate[2]}`;
+    const count = key.match(/^(\d+) of (\d+)$/);
+    if (count) return `${count[1]} / ${count[2]}`;
+    const hungry = key.match(/^(.+) is hungry$/);
+    if (hungry) return `${koreanWords[hungry[1]] ?? hungry[1]} 배고파요`;
+    const home = key.match(/^(.+) home$/);
+    if (home) return `${koreanWords[home[1]] ?? home[1]}의 집`;
+    return value;
+  }
   if (language !== 'ur') return value;
   const leading = value.match(/^\s*/)?.[0] ?? '';
   const trailing = value.match(/\s*$/)?.[0] ?? '';
   const key = value.trim();
+  const natural = naturalUrduTranslations[key];
+  if (natural) return `${leading}${natural}${trailing}`;
   const exact = urdu[key] ?? wordTranslations[key];
   if (exact) return `${leading}${exact}${trailing}`;
   const decorated = key.match(/^([^A-Za-z0-9]+)([A-Za-z0-9].*)$/);
@@ -338,9 +785,9 @@ export function translateText(value: string, language: AppLanguage): string {
   const balloonLetter = key.match(/^Pop the balloon with the letter ([A-Z])$/);
   if (balloonLetter) return `حرف ${balloonLetter[1]} والا غبارہ پھوڑیں`;
   const lowercaseLetter = key.match(/^Tap the lowercase letter for ([A-Z])$/);
-  if (lowercaseLetter) return `حرف ${lowercaseLetter[1]} کا چھوٹا حرف چھوئیں`;
+  if (lowercaseLetter) return `حرف ${lowercaseLetter[1]} کا چھوٹا حرف چنیں`;
   const namedAnimal = key.match(/^Tap the animal called (.+)$/);
-  if (namedAnimal) return `${urdu[namedAnimal[1]] ?? namedAnimal[1]} والے جانور کو چھوئیں`;
+  if (namedAnimal) return `${urdu[namedAnimal[1]] ?? namedAnimal[1]} والے جانور پر دبائیں`;
   const animalSound = key.match(/^Hear the sound of (.+)$/);
   if (animalSound) return `${urdu[animalSound[1]] ?? animalSound[1]} کی آواز سنیں`;
   const feedAction = key.match(/^Feed (.+?) (.+)$/);
@@ -348,15 +795,21 @@ export function translateText(value: string, language: AppLanguage): string {
   const giveFeed = key.match(/^Give (.+?) (\d+) (.+)$/);
   if (giveFeed && urdu[giveFeed[3]]) return `${urdu[giveFeed[1]] ?? giveFeed[1]} کو ${giveFeed[2]} ${urdu[giveFeed[3]]} دیں`;
   const feedPrompt = key.match(/^Tap (\d+) (.+)!$/);
-  if (feedPrompt && urdu[feedPrompt[2]]) return `چھوئیں: ${feedPrompt[1]} ${urdu[feedPrompt[2]]}!`;
+  if (feedPrompt && urdu[feedPrompt[2]]) return `${feedPrompt[1]} ${urdu[feedPrompt[2]]} کھلانے کے لیے یہاں دبائیں!`;
   const numbered = key.match(/^(\d+) of (\d+)$/);
   if (numbered) return `${numbered[1]} میں سے ${numbered[2]}`;
   const friendCount = key.match(/^FRIEND (\d+) OF (\d+)$/);
   if (friendCount) return `دوست ${friendCount[1]} میں سے ${friendCount[2]}`;
+  const confettiBurst = key.match(/^Make a confetti burst for (.+)$/);
+  if (confettiBurst) return `${urdu[confettiBurst[1]] ?? confettiBurst[1]} کے لیے یہاں دبائیں`;
+  const factsTitle = key.match(/^(?:Fun|Interesting) facts about (.+)$/);
+  if (factsTitle) return `${urdu[factsTitle[1]] ?? factsTitle[1]} کے بارے میں دلچسپ معلومات`;
+  const unlockFacts = key.match(/^Collect the (.+) sticker to unlock facts$/);
+  if (unlockFacts) return `${urdu[unlockFacts[1]] ?? unlockFacts[1]} کا اسٹیکر جمع کرکے معلومات کھولیں`;
   const stickerChallenge = key.match(/^Find ([A-Z]) in Find the Letter\. Tap it to earn the (.+) sticker\.$/);
-  if (stickerChallenge) return `حرف ${stickerChallenge[1]} تلاش کریں، پھر چھو کر ${urdu[stickerChallenge[2]] ?? stickerChallenge[2]} کا اسٹیکر پائیں۔`;
+  if (stickerChallenge) return `حرف ${stickerChallenge[1]} ڈھونڈیں اور اس پر دبائیں، تو ${urdu[stickerChallenge[2]] ?? stickerChallenge[2]} کا اسٹیکر ملے گا۔`;
   const stickerFeed = key.match(/^Play Count & Feed for a star and a surprise sticker\. Keep playing to collect (.+)\.$/);
-  if (stickerFeed) return `گنیں اور کھلائیں کھیلیں، ستارہ اور سرپرائز اسٹیکر پائیں۔ ${urdu[stickerFeed[1]] ?? stickerFeed[1]} جمع کرنے کے لیے کھیلتے رہیں۔`;
+  if (stickerFeed) return `گنتی اور کھلانے والا کھیل کھیلیں، ستارہ اور سرپرائز اسٹیکر جیتیں۔ ${urdu[stickerFeed[1]] ?? stickerFeed[1]} کا اسٹیکر پانے کے لیے کھیلتے رہیں۔`;
   const stickerButton = key.match(/^(Ask a grown-up|Play letter challenge|Play Count & Feed) to earn (.+) sticker$/);
   if (stickerButton) return `${urdu[stickerButton[1]] ?? stickerButton[1]}، ${urdu[stickerButton[2]] ?? stickerButton[2]} کا اسٹیکر پانے کے لیے`;
   const hearFindLetter = key.match(/^Hear find ([A-Z])$/);
@@ -427,5 +880,11 @@ export function speechLocale(language: AppLanguage): string {
 }
 
 export function translateLearningWord(value: string, language: AppLanguage): string {
+  if (language === 'ko') return koreanWords[value] ?? value;
   return language === 'ur' ? wordTranslations[value] ?? urdu[value] ?? value : value;
+}
+
+export function translateColorShapeName(value: string, language: AppLanguage): string {
+  if (language === 'ko') return koreanColorShapeNames[value] ?? value;
+  return translateText(value, language);
 }

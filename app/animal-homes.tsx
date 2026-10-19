@@ -8,7 +8,7 @@ import { useAppStore } from '../store/useAppStore';
 import { speak } from '../services/audio';
 import { useWrongAnswerFeedback } from '../hooks/useWrongAnswerFeedback';
 import Animated, { FadeInUp, BounceIn, LinearTransition } from 'react-native-reanimated';
-import { translateText } from '../localization';
+import { translateLearningWord, translateText } from '../localization';
 import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
 import { hasAnimalSound } from '../services/animalSounds';
 
@@ -71,7 +71,7 @@ export default function AnimalHomes() {
           speak(round.animal, state.voice, state.language);
           if (hasAnimalSound(round.animal)) setSoundRequest({ animalName: round.animal, key: soundKey.current++ });
         }}>
-          <Text style={{ fontSize: 21, fontWeight: '900', color: '#244968' }}>🔊 {round.animal}</Text>
+          <Text style={{ fontSize: 21, fontWeight: '900', color: '#244968' }}>🔊 {translateLearningWord(round.animal, state.language)}</Text>
         </Pressable>
       </View>
       <View style={{ width: landscape ? '68%' : '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: 12 }}>

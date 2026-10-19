@@ -55,9 +55,9 @@ export default function Counting() {
       <Header title="Count & Feed" />
       <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', alignItems: 'stretch', justifyContent: 'space-between', gap: 12 }}>
       <View style={{ width: landscape ? '37%' : '100%', borderRadius: 30, padding: landscape ? 13 : 20, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF0C8', gap: landscape ? 6 : 10 }}>
-        <Text style={{ fontSize: 18, fontWeight: '900', color: '#35556A' }}>Can you feed {activity.friend}?</Text>
+        <Text style={{ fontSize: 18, fontWeight: '900', color: '#35556A' }}>{translateText(`Can you feed ${activity.friend}?`, state.language)}</Text>
         <View accessibilityLabel={translateText(`${activity.friend} is hungry`, state.language)}><AnimalIllustration name={activity.friend} emoji={activity.friendEmoji} size={landscape ? 70 : 100} /></View>
-        <Text style={{ fontSize: 22, fontWeight: '900', color: '#244968', textAlign: 'center' }}>Tap {activity.target} {activity.food}!</Text>
+        <Text style={{ fontSize: 22, fontWeight: '900', color: '#244968', textAlign: 'center' }}>{translateText(`Tap ${activity.target} ${activity.food}!`, state.language)}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={translateText('Hear the counting prompt', state.language)} onPress={() => speak(`Give ${activity.friend} ${activity.target} ${activity.food}`, true, state.language)} style={{ padding: 12, backgroundColor: '#fff', borderRadius: 20 }}>
           <Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>🔊 Hear it</Text>
         </Pressable>
@@ -73,7 +73,7 @@ export default function Counting() {
         style={({ pressed }) => ({ width: '100%', minHeight: landscape ? Math.min(142, height * 0.35) : 152, borderRadius: 30, backgroundColor: '#8DD5A8', alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.96 : 1 }] })}
       >
         <Text style={{ fontSize: 69 }}>{activity.foodEmoji}</Text>
-        <Text style={{ fontSize: 21, fontWeight: '900', color: '#19334D' }}>Tap to feed!</Text>
+        <Text style={{ fontSize: 21, fontWeight: '900', color: '#19334D' }}>{translateText('Tap to feed!', state.language)}</Text>
       </Pressable>
       </View>
       </View>

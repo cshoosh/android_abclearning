@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ABC Friends — Sound review</title>
+  <style>
+    :root { color-scheme: light; font-family: ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #19334d; background: #f5fbff; }
+    * { box-sizing: border-box; }
+    body { max-width: 920px; margin: auto; padding: 28px 18px 60px; }
+    header { padding: 24px; border-radius: 28px; background: linear-gradient(135deg,#dff4ff,#fff2ca); }
+    h1 { margin: 0 0 8px; font-size: clamp(28px,6vw,40px); }
+    h2 { margin: 28px 0 12px; }
+    p { line-height: 1.55; }
+    .muted { color: #607989; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    button { border:0; border-radius:16px; padding:12px 16px; min-height:46px; color:#19334d; background:#ffd85d; font:700 15px inherit; cursor:pointer; }
+    button.secondary { background:#e3f4fc; }
+    button:disabled { opacity:.55; cursor:default; }
+    .group { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+    .card { background:white; border:1px solid #dfebf1; border-radius:20px; padding:15px; box-shadow:0 6px 18px #234d6610; }
+    .label { font-weight:850; font-size:17px; }
+    .ref { color:#607989; font-size:13px; margin:4px 0 10px; }
+    audio { width:100%; height:40px; }
+    .speech { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; }
+    .urdu { direction:rtl; text-align:right; font-size:17px; }
+    #status { min-height:24px; color:#42667a; font-weight:700; }
+    footer { margin-top:30px; border-top:1px solid #d9e8ef; padding-top:14px; color:#607989; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ABC Friends sound check</h1>
+    <p>Listen to bundled animal calls, interface effects, background music, and audio captured from the Android app. App recordings are microphone captures of the emulator playback; the language examples include an English reference.</p>
+    <div class="toolbar">
+      <button id="play-all">Play all short sounds</button>
+      <button id="stop-all" class="secondary">Stop playback</button>
+    </div>
+    <div id="status" role="status" aria-live="polite">Ready</div>
+  </header>
+
+  <h2>Captured from the Android app</h2>
+  <p class="muted">These players use recordings of the app's own TTS output. English text is provided as a meaning reference. The alphabet tracks play as full recordings.</p>
+  <p class="muted"><a href="../recordings/tts-review/PRONUNCIATION-ANALYSIS.md">Open the pronunciation analysis</a></p>
+  <div class="group" id="app-recordings">
+    <article class="card"><div class="label">Urdu alphabet: 37 letters and example words</div><div class="ref">English reference: the Urdu letter names and their example words, from Alif to Bari Yay.</div><audio controls preload="none" src="../recordings/tts-review/urdu-alphabet-37-letters.m4a"></audio></article>
+    <article class="card"><div class="label">Urdu Chay / “Chiriya” — suspected pronunciation</div><div class="ref">English reference: Chay for Bird (چڑیا). Isolated from the app capture for a closer listen; ASR heard “چلیہ” / “چھلیا”.</div><audio controls preload="none" src="../recordings/tts-review/urdu-chiriya-suspect-segment.m4a"></audio></article>
+    <article class="card"><div class="label">Korean alphabet: A–Z</div><div class="ref">English reference: A for Apple through Z for Zoo, spoken with Korean example words.</div><audio controls preload="none" src="../recordings/tts-review/korean-alphabet-A-Z.m4a"></audio></article>
+    <article class="card"><div class="label">Urdu activity opening prompts</div><div class="ref">English reference: the spoken introductions captured while opening the app's animal, letter-finding, matching, color and shape, mini-game, counting, animal-home, memory, and celebration activities.</div><audio controls preload="none" src="../recordings/tts-review/urdu-activity-intros.m4a"></audio></article>
+    <article class="card"><div class="label">Korean activity opening prompts</div><div class="ref">English reference: the same set of activity introductions, captured from the Korean app interface.</div><audio controls preload="none" src="../recordings/tts-review/korean-activity-intros.m4a"></audio></article>
+    <article class="card"><div class="label">Urdu counting and feeding responses</div><div class="ref">English reference: a hippo asks for three pieces of grass, counts each tap, then says it is full.</div><audio controls preload="none" src="../recordings/tts-review/urdu-counting-correct-answer.m4a"></audio></article>
+    <article class="card"><div class="label">Korean counting and feeding responses</div><div class="ref">English reference: a yak asks for three pieces of grass, counts each tap, then says it is full.</div><audio controls preload="none" src="../recordings/tts-review/korean-counting-correct-answer.m4a"></audio></article>
+    <article class="card"><div class="label">Urdu animal-homes correct answer</div><div class="ref">English reference: an X-ray fish is asked where it lives; the ocean choice is selected and praised.</div><audio controls preload="none" src="../recordings/tts-review/urdu-animal-homes-correct-answer.m4a"></audio></article>
+    <article class="card"><div class="label">Korean animal-homes correct answer</div><div class="ref">English reference: a vulture is asked where it lives; the savanna choice is selected and praised.</div><audio controls preload="none" src="../recordings/tts-review/korean-animal-homes-correct-answer.m4a"></audio></article>
+    <article class="card"><div class="label">Urdu Find the Letter feedback</div><div class="ref">English reference: the app asks for the letter ظ; a wrong choice is followed by the correct choice and praise.</div><audio controls preload="none" src="../recordings/tts-review/urdu-find-letter-answer-feedback.m4a"></audio></article>
+    <article class="card"><div class="label">Korean Find the Letter feedback</div><div class="ref">English reference: the app asks for C; a wrong choice is followed by C and praise.</div><audio controls preload="none" src="../recordings/tts-review/korean-find-letter-answer-feedback.m4a"></audio></article>
+    <article class="card"><div class="label">Urdu voice availability sample</div><div class="ref">English reference: “Hello! Let’s learn together.” The app reported that speech started.</div><audio controls preload="none" src="../recordings/tts-review/urdu-settings-voice-test.m4a"></audio></article>
+    <article class="card"><div class="label">Korean voice availability sample</div><div class="ref">English reference: “Hello! Let’s learn together.” The app reported that speech started.</div><audio controls preload="none" src="../recordings/tts-review/korean-settings-voice-test.m4a"></audio></article>
+  </div>
+
+  <h2>Animal calls</h2>
+  <p class="muted">English reference: the animal name and the kind of call represented by the clip.</p>
+  <div id="animals" class="group"></div>
+
+  <h2>Interface effects</h2>
+  <div id="effects" class="group"></div>
+
+  <h2>Background music</h2>
+  <div id="music" class="group"></div>
+
+  <footer>Local review page for ABC Friends. Sound files are loaded from this workspace; this page does not upload or record audio.</footer>
+  <script>
+    const animals = [
+      ['Alligator','alligator.mp3','growl'], ['Bear','bear.mp3','growl'], ['Cat','cat.mp3','meow'], ['Dog','dog.mp3','bark'],
+      ['Dolphin','dolphin.mp3','clicks and whistles'], ['Elephant','elephant.mp3','trumpet'], ['Fox','fox.mp3','call'], ['Frog','frog.mp3','croak'],
+      ['Giraffe','giraffe.mp3','grunt'], ['Hippo','hippo.mp3','grunt'], ['Iguana','iguana.mp3','call'], ['Jaguar','jaguar.mp3','growl'],
+      ['Koala','koala.mp3','call'], ['Lion','lion.mp3','roar'], ['Monkey','monkey.mp3','chatter'], ['Newt','newt.mp3','call'],
+      ['Owl','owl.mp3','hoot'], ['Panda','panda.mp3','twitter'], ['Penguin','penguin.mp3','call'], ['Quail','quail.mp3','call'],
+      ['Rabbit','rabbit.mp3','call'], ['Snake','snake.mp3','hiss'], ['Turtle','turtle.mp3','call'], ['Unicorn','unicorn.mp3','fantasy sound'],
+      ['Vulture','vulture.mp3','call'], ['Whale','whale.mp3','song'], ['X-ray fish','x-ray-fish.mp3','underwater call'], ['Yak','yak.mp3','call'], ['Zebra','zebra.mp3','bray'],
+    ];
+    const effects = [
+      ['Button pop','ui-pop.mp3','Soft pop with a marimba sparkle'],
+      ['Success chime','ui-success.mp3','Two ascending notes'],
+      ['Bubble pop','bubble-pop.wav','Bubble-popping effect'],
+      ['Balloon pop','balloon-pop.wav','Balloon-popping effect'],
+    ];
+    const activePlayers = new Set();
+    const status = document.getElementById('status');
+    function makeAudioCard(title, ref, src) {
+      const card = document.createElement('article'); card.className = 'card';
+      const label = document.createElement('div'); label.className = 'label'; label.textContent = title;
+      const reference = document.createElement('div'); reference.className = 'ref'; reference.textContent = `English reference: ${ref}`;
+      const audio = document.createElement('audio'); audio.controls = true; audio.preload = 'none'; audio.src = src;
+      audio.addEventListener('play', () => { activePlayers.add(audio); status.textContent = `Playing: ${title}`; });
+      audio.addEventListener('pause', () => activePlayers.delete(audio));
+      audio.addEventListener('ended', () => { activePlayers.delete(audio); status.textContent = `Finished: ${title}`; });
+      audio.addEventListener('error', () => { status.textContent = `Could not load ${title}: ${audio.currentSrc}`; });
+      card.append(label, reference, audio); return { card, audio };
+    }
+    const allShortSounds = [];
+    for (const [name,file,call] of animals) {
+      const item=makeAudioCard(`${name} sound`, `${name} — ${call}`, `../assets/sounds/${file}`);
+      document.getElementById('animals').append(item.card); allShortSounds.push(item.audio);
+    }
+    for (const [name,file,ref] of effects) {
+      const item=makeAudioCard(name,ref,`../assets/sounds/${file}`);
+      document.getElementById('effects').append(item.card); allShortSounds.push(item.audio);
+    }
+    const music=makeAudioCard('ABC Friends gentle loop','Calm instrumental background music','../assets/music/abc-friends-gentle-loop.mp3');
+    music.audio.loop=true; document.getElementById('music').append(music.card);
+    document.getElementById('play-all').addEventListener('click', async () => {
+      for (const audio of allShortSounds) { audio.currentTime=0; await audio.play().catch(()=>{}); await new Promise(resolve=>audio.addEventListener('ended',resolve,{once:true})); }
+      status.textContent='Finished all animal calls and interface effects.';
+    });
+    document.getElementById('stop-all').addEventListener('click', () => {
+      for (const audio of [...activePlayers]) { audio.pause(); audio.currentTime=0; }
+      status.textContent='Playback stopped.';
+    });
+  </script>
+</body>
+</html>

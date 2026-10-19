@@ -1,5 +1,5 @@
 import { alphabet as englishAlphabet, type Letter } from './content';
-import type { AppLanguage } from '../localization';
+import { translateLearningWord, type AppLanguage } from '../localization';
 
 // Urdu has no uppercase/lowercase distinction, so both fields contain the
 // same character. Keep a Meet companion when the native example is an animal.
@@ -42,6 +42,7 @@ export function getSpokenLetterName(letter: Letter, language: AppLanguage): stri
 }
 
 export function getSpokenLearningWord(word: string, language: AppLanguage): string {
+  if (language === 'ko') return translateLearningWord(word, language);
   if (language !== 'ur') return word;
   if (word === 'پتنگ') return 'پَتَنگ';
   if (word === 'تتلی') return 'تِتلی';

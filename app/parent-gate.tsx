@@ -2,6 +2,7 @@ import { Text } from '../components/AppText';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { Header, Screen } from '../components/ui';
 import { useAppStore } from '../store/useAppStore';
 import { translateText } from '../localization';
@@ -12,6 +13,7 @@ export default function ParentGate() {
   const [ready, setReady] = useState(false);
   const unlock = useAppStore(state => state.unlockParent);
   const language = useAppStore(state => state.language);
+  const { next } = useLocalSearchParams<{ next?: string }>();
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
@@ -25,7 +27,7 @@ export default function ParentGate() {
       timer.current = null;
       setReady(true);
       unlock();
-      router.replace('/parent');
+      router.replace(next === 'voice-settings' ? '/parent-settings' : '/parent');
     }, 3000);
   }
 

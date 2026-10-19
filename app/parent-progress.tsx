@@ -19,7 +19,7 @@ export default function Progress() {
   const tracedCount = progress.tracedLetters.filter(belongsToLanguage).length;
   const weekly = getWeeklyActivitySummary(progress.activityHistory, Date.now());
   const availableLetters = progress.premium ? letters : letters.slice(0, 6);
-  const practiceLetter = getSuggestedPracticeLetter(availableLetters, progress.viewedLetters, progress.tracedLetters, progress.language);
+  const practiceLetter = getSuggestedPracticeLetter(availableLetters, progress.viewedLetters, progress.tracedLetters, progress.language === 'ur' ? 'ur' : 'en');
   const isUrdu = progress.language === 'ur';
   const stats = [
     ['Letters explored', exploredCount, letters.length, '🔤'],
@@ -27,6 +27,9 @@ export default function Progress() {
     ['Activities played', progress.activities.length, 8, '🎮'],
     ['Stars earned', progress.stars, null, '⭐'],
   ] as const;
+  const weeklySummary = progress.language === 'ko'
+    ? `${weekly.activities}개 활동 완료 · ${weekly.activeDays}일 놀이함`
+    : `${weekly.activities} ${translateText('activities completed', progress.language)} · ${weekly.activeDays} ${translateText('days played', progress.language)}`;
 
   return <ParentPage>
     <Header title="Child Progress" />
@@ -36,9 +39,7 @@ export default function Progress() {
         <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>This week</Text>
       </View>
       {weekly.activities > 0
-        ? <Text style={{ fontSize: 16, fontWeight: '800', color: '#42667A' }}>
-          {weekly.activities} {translateText('activities completed', progress.language)} · {weekly.activeDays} {translateText('days played', progress.language)}
-        </Text>
+        ? <Text translate={false} style={{ fontSize: 16, fontWeight: '800', color: '#42667A' }}>{weeklySummary}</Text>
         : <Text style={{ fontSize: 15, fontWeight: '700', color: '#42667A' }}>No activities completed in the last 7 days.</Text>}
     </View>
     <View style={{ width: '100%', padding: 18, backgroundColor: '#FFF4D6', borderRadius: 22, marginTop: 8, gap: 9 }}>
@@ -69,7 +70,7 @@ export default function Progress() {
     </View>
     {stats.map(([label, value, total, emoji]) => <View key={label} style={{ width: '100%', padding: 18, backgroundColor: '#fff', borderRadius: 22, marginTop: 5 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>{emoji}  {label}</Text>
+        <Text translate={false} style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>{emoji}  {translateText(label, progress.language)}</Text>
         <Text style={{ fontSize: 18, fontWeight: '900', color: '#50829B' }}>{value}{total ? ` / ${total}` : ''}</Text>
       </View>
       {total && <View style={{ height: 9, backgroundColor: '#E9F0F3', borderRadius: 10, marginTop: 12 }}>

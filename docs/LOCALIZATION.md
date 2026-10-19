@@ -6,8 +6,9 @@ The app keeps English source text and language-specific copy in one place so scr
 
 - English (`en`): left-to-right interface and `en-US` speech.
 - Urdu (`ur`): right-to-left interface and `ur-PK` speech.
+- Korean (`ko`): left-to-right interface and `ko-KR` speech.
 
-Parents can open the language bottom sheet from Home (also available during onboarding) or Parent Settings. Learning letters stay in English, with the example word shown in Urdu as well; activity labels and instructions are translated.
+Parents can open the language bottom sheet from Home (also available during onboarding) or Parent Settings. The English alphabet remains the learning alphabet in Korean mode; core screens, activity prompts, example words, learning facts, and the privacy policy have Korean copy. Urdu and Korean both retain English as a fallback for any new or unlisted copy. The language picker is remotely enabled for South Korea and Pakistan.
 
 ## Add another language
 

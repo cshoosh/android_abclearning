@@ -55,6 +55,24 @@ const colorShapeFacts: Record<string, { en: string; ur: string }> = {
   },
 };
 
+const koreanColorShapeFacts: Record<string, string> = {
+  Red: '빨간색은 주의를 끌기 위해 표지판이나 신호등에 자주 쓰여요.',
+  Blue: '햇빛이 공기 중에 퍼지기 때문에 하늘이 파랗게 보일 수 있어요.',
+  Yellow: '해바라기는 자라면서 밝은 꽃 얼굴을 해 쪽으로 돌려요.',
+  Green: '엽록소는 많은 식물의 잎을 초록색으로 보이게 하고 햇빛으로 양분을 만들도록 도와줘요.',
+  Orange: '많은 색상환에서 주황색은 빨간색과 노란색 사이에 있어요.',
+  Purple: '빨간색 물감과 파란색 물감을 섞으면 보라색이 돼요.',
+  Pink: '빨간색 물감에 흰색을 섞으면 더 연한 분홍색이 돼요.',
+  Circle: '원에는 모서리가 없어요.',
+  Square: '정사각형은 네 변의 길이가 같고 모서리가 네 개예요.',
+  Triangle: '삼각형은 곧은 변이 세 개, 모서리가 세 개예요.',
+  Star: '뾰족한 끝이 다섯 개인 별에는 꼭짓점이 다섯 개 있어요.',
+  Rectangle: '직사각형은 모서리가 네 개이고 길이가 같은 변이 두 쌍 있어요.',
+  Heart: '사람들은 사랑과 친절을 나타낼 때 하트 모양을 자주 사용해요.',
+};
+
 export function getColorShapeFact(name: string, language: AppLanguage): string {
-  return colorShapeFacts[name]?.[language] ?? '';
+  const fact = colorShapeFacts[name];
+  if (language === 'ko') return koreanColorShapeFacts[name] ?? fact?.en ?? '';
+  return fact ? (language === 'ur' ? fact.ur : fact.en) : '';
 }

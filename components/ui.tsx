@@ -1,14 +1,14 @@
 import { Text } from './AppText';
 import { AnimalIllustration } from './AnimalIllustration';
 import React, { useEffect } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Alert, Modal, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import Animated, { BounceIn, cancelAnimation, Easing, FadeInUp, FadeOut, LinearTransition, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { colors, radius, space } from '../theme/tokens';
 import { useAppStore } from '../store/useAppStore';
-import { speak } from '../services/audio';
+import { speak, testSpeechVoice } from '../services/audio';
 import { gridColumns } from '../domain/access';
 import { getLanguageOptions, isRTL, translateText } from '../localization';
 import { playUiSound } from '../services/uiSoundEvents';
@@ -29,12 +29,14 @@ export function Header({title, back=true, right, onHome}: {title:string;back?:bo
   const language = useAppStore(state => state.language);
   const buttonLabel = translateText(back ? 'Back' : 'Home', language);
   const buttonHint = translateText(back ? 'Returns to the previous screen' : 'Returns to the home screen', language);
-  return <View style={[s.header,landscape&&s.landscapeHeader]}><Pressable accessibilityRole="button" accessibilityLabel={buttonLabel} accessibilityHint={buttonHint} onPress={()=>back?router.back():onHome?onHome():router.replace('/')} style={({pressed})=>[s.back,landscape&&s.landscapeBack,{transform:[{scale:pressed?0.96:1}]}]}>{back
+  return <View style={[s.header,landscape&&s.landscapeHeader]}><Pressable accessibilityRole="button" accessibilityLabel={buttonLabel} accessibilityHint={buttonHint} onPress={()=>back?router.back():onHome?onHome():router.replace(Platform.OS==='web'?'/play':'/')} style={({pressed})=>[s.back,landscape&&s.landscapeBack,{transform:[{scale:pressed?0.96:1}]}]}>{back
     ? <Svg width={24} height={24} viewBox="0 0 24 24"><Path d={isRTL(language)?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'} fill="none" stroke={colors.navy} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></Svg>
     : <Text style={s.backArrow}>🏠</Text>}<Text style={s.backText}>{buttonLabel}</Text></Pressable><Text style={s.headerTitle}>{title}</Text><View style={s.headerRight}>{right}</View></View>;
 }
 export function BigButton({label,emoji,onPress,color=colors.yellow,small=false,attention=false}: {label:string;emoji?:string;onPress:()=>void;color?:string;small?:boolean;attention?:boolean}) {
-  const button = <Pressable accessibilityRole="button" onPress={()=>{playUiSound('pop');onPress();}} style={({pressed})=>[s.button,{backgroundColor:color,minHeight:small?50:64,transform:[{scale:pressed?0.97:1}]}]}><Text style={s.buttonText}>{emoji?`${emoji}  `:''}{label}</Text></Pressable>;
+  const language = useAppStore(state => state.language);
+  const translatedLabel = translateText(label, language);
+  const button = <Pressable accessibilityRole="button" accessibilityLabel={translatedLabel} onPress={()=>{playUiSound('pop');onPress();}} style={({pressed})=>[s.button,{backgroundColor:color,minHeight:small?50:64,transform:[{scale:pressed?0.97:1}]}]}><Text style={s.buttonText}>{emoji?`${emoji}  `:''}{translatedLabel}</Text></Pressable>;
   return attention ? <AttentionPulse>{button}</AttentionPulse> : button;
 }
 function AttentionPulse({children}:React.PropsWithChildren) {
@@ -102,7 +104,23 @@ export function LanguageSwitcher() {
         <ScrollView showsVerticalScrollIndicator={false} style={{flexShrink:1}} contentContainerStyle={{ gap:10, paddingBottom:8 }}>
           {languageOptions.map(option => {
             const active = language === option.code;
-            return <Pressable key={option.code} accessibilityRole="button" accessibilityState={{ selected:active }} onPress={()=>{patch({ language:option.code });setOpen(false);}} style={[s.languageOption,active&&s.languageOptionActive]}>
+            return <Pressable key={option.code} accessibilityRole="button" accessibilityState={{ selected:active }} onPress={()=>{
+              patch({ language:option.code });
+              setOpen(false);
+              if (option.code !== language && useAppStore.getState().voice) {
+                void testSpeechVoice(option.code).then(result => {
+                  if (result !== 'unavailable') return;
+                  Alert.alert(
+                    translateText('Voice needs a grown-up', option.code),
+                    translateText('This device could not start speech in this language. Your app language is saved. Ask a grown-up to install its voice in Android text-to-speech settings.', option.code),
+                    [
+                      { text:translateText('Later', option.code), style:'cancel' },
+                      { text:translateText('Ask a grown-up', option.code), onPress:()=>router.push('/parent-gate?next=voice-settings') },
+                    ],
+                  );
+                });
+              }
+            }} style={[s.languageOption,active&&s.languageOptionActive]}>
               <View style={{flex:1,gap:3}}><Text translate={false} style={s.languageOptionNative}>{option.nativeLabel}</Text><Text style={s.languageOptionEnglish}>{option.label}</Text></View>
               <Text style={s.languageOptionCheck}>{active?'✓':''}</Text>
             </Pressable>;

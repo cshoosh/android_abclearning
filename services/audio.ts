@@ -46,3 +46,33 @@ export function speak(text: string, enabled = true, language: AppLanguage = 'en'
     Speech.speak(phrase, { ...options, ...(language === 'ur' && cachedUrduVoice ? { voice: cachedUrduVoice } : {}) });
   }
 }
+
+export type SpeechCheckResult = 'available' | 'unavailable' | 'unknown';
+
+/** Plays a short translated sample and reports native TTS start/error callbacks. */
+export function testSpeechVoice(language: AppLanguage): Promise<SpeechCheckResult> {
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = (result: SpeechCheckResult) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      resolve(result);
+    };
+    const timeout = setTimeout(() => finish('unknown'), 7000);
+    const requestId = ++latestSpeechRequest;
+    void Speech.stop().catch(() => undefined);
+    try {
+      Speech.speak(translateText('Hello! Let’s learn together.', language), {
+        language: speechLocale(language),
+        rate: 0.85,
+        pitch: 1.1,
+        onDone: () => finish('available'),
+        onError: () => finish('unavailable'),
+      });
+    } catch {
+      finish('unavailable');
+    }
+    if (requestId !== latestSpeechRequest) finish('unknown');
+  });
+}

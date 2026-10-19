@@ -8,7 +8,7 @@ import { colorsAndShapes } from '../data/content';
 import { gridColumns } from '../domain/access';
 import { speak } from '../services/audio';
 import { useAppStore } from '../store/useAppStore';
-import { translateText } from '../localization';
+import { translateColorShapeName, translateText } from '../localization';
 import { getColorShapeFact } from '../data/colorShapeFacts';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 
@@ -45,7 +45,7 @@ export default function ColorsShapes() {
             <Pressable
               key={value.name}
               accessibilityRole="button"
-              accessibilityLabel={translateText(locked ? 'More to explore, locked' : value.name, state.language)}
+              accessibilityLabel={locked ? translateText('More to explore, locked', state.language) : translateColorShapeName(value.name, state.language)}
               accessibilityState={{ selected: selected === value.name, disabled: locked }}
               onPress={() => {
                 if (locked) {
@@ -54,8 +54,8 @@ export default function ColorsShapes() {
                 }
                 setSelected(value.name);
                 const fact = getColorShapeFact(value.name, state.language);
-                const spokenName = translateText(value.name, state.language);
-                const spokenFact = state.language === 'ur' ? `کیا آپ جانتے ہیں؟ ${fact}` : `Did you know? ${fact}`;
+                const spokenName = translateColorShapeName(value.name, state.language);
+                const spokenFact = `${translateText('Did you know?', state.language)} ${fact}`;
                 speak(`${spokenName}. ${spokenFact}`, state.voice, state.language);
               }}
               style={{
@@ -72,8 +72,8 @@ export default function ColorsShapes() {
               {locked ? <Text style={{ fontSize: width > 600 ? 68 : 57 }}>🔒</Text> : mode === 'Shapes' ? (
                 <ShapeIcon name={value.name} size={width > 600 ? 108 : 92} />
               ) : <Text style={{ fontSize: width > 600 ? 68 : 57 }}>{value.emoji}</Text>}
-              <Text style={{ fontWeight: '900', fontSize: width > 600 ? 21 : 18, color: '#19334D' }}>
-                {locked ? 'More to explore' : value.name}
+              <Text translate={false} style={{ fontWeight: '900', fontSize: width > 600 ? 21 : 18, color: '#19334D' }}>
+                {locked ? translateText('More to explore', state.language) : translateColorShapeName(value.name, state.language)}
               </Text>
             </Pressable>
           );
