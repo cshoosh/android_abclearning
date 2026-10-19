@@ -112,7 +112,7 @@ export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: strin
     const target = different(items, previousTargetId, item => item.name, random);
     const displayName = (item: typeof target) => language === 'ur'
       ? translateText(item.name, language)
-      : language === 'ko' ? translateColorShapeName(item.name, language) : item.name;
+      : language === 'ko' || language === 'ar' ? translateColorShapeName(item.name, language) : item.name;
     return {
       targetId: target.name,
       answerId: displayName(target),

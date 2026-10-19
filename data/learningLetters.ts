@@ -42,7 +42,7 @@ export function getSpokenLetterName(letter: Letter, language: AppLanguage): stri
 }
 
 export function getSpokenLearningWord(word: string, language: AppLanguage): string {
-  if (language === 'ko') return translateLearningWord(word, language);
+  if (language === 'ko' || language === 'ar') return translateLearningWord(word, language);
   if (language !== 'ur') return word;
   if (word === 'پتنگ') return 'پَتَنگ';
   if (word === 'تتلی') return 'تِتلی';

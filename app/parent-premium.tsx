@@ -181,7 +181,7 @@ export default function Premium() {
       <Pressable accessibilityRole="link" onPress={() => router.push('/privacy-policy')}>
         <Text style={{ color: '#276E8B', fontSize: 13, textDecorationLine: 'underline' }}>Privacy policy</Text>
       </Pressable>
-      <Text style={{ fontSize: 12, color: '#687B89', textAlign: 'center' }}>Google Play handles payment. RevenueCat verifies Premium access. Restore purchases to recover access on this account.</Text>
+      <Text style={{ fontSize: 12, color: '#687B89', textAlign: 'center' }}>Google Play securely processes your purchase. If Premium isn't showing, restore purchases for this account.</Text>
       <BigButton label="Back to parent area" onPress={() => router.replace('/parent')} color="#EAF2F5" small />
     </ParentPage>
   );

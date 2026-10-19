@@ -77,7 +77,7 @@ export default function Counting() {
       </Pressable>
       </View>
       </View>
-      <Text style={{ fontSize: 20, fontWeight: '900', color: '#46667A' }}>{done ? 'Yum yum! ⭐' : `${count} of ${activity.target}`}</Text>
+      <Text style={{ fontSize: 20, fontWeight: '900', color: '#46667A' }}>{done ? translateText('Yum yum! ⭐', state.language) : translateText(`${count} of ${activity.target}`, state.language)}</Text>
       {done && <Animated.View entering={FadeInDown.duration(220)}><BigButton label="Feed another friend" emoji="➡️" onPress={playAgain} /></Animated.View>}
       <Text style={{ color: '#607B89', textAlign: 'center', fontWeight: '700' }}>Grown-up tip: count real snacks together after the game.</Text>
     </Screen>

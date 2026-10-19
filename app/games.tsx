@@ -22,44 +22,52 @@ const optionColors = ['#FFE1BA', '#C6EAF7', '#D9F2CE', '#E6D9FA'];
 const balloonPopAnimation = require('../assets/lottie/balloon-pop.json');
 const bubblePopAnimation = require('../assets/lottie/bubble-pop.json');
 
-const miniGameIntros: Record<MiniGameId, { en: string; ur: string; ko: string }> = {
+const miniGameIntros: Record<MiniGameId, { en: string; ar: string; ur: string; ko: string }> = {
   'balloon-pop': {
     en: 'Let’s pop a balloon! Listen for the letter and find it.',
+    ar: 'هيا نفقع البالون! استمع إلى الحرف وابحث عنه.',
     ur: 'آؤ غبارہ پھوڑیں! حرف سنیں اور اسے تلاش کریں۔',
     ko: '풍선을 터뜨려 봐요! 글자를 듣고 찾아요.',
   },
   'animal-match': {
     en: 'Let’s match animals to their starting letters! Listen and choose.',
+    ar: 'هيا نطابق الحيوانات مع الحروف التي تبدأ بها أسماؤها! استمع واختر.',
     ur: 'آؤ جانوروں کو ان کے پہلے حرف سے ملائیں! سنیں اور چنیں۔',
     ko: '동물과 이름의 첫 글자를 짝지어 봐요! 듣고 골라요.',
   },
   'first-letter': {
     en: 'Let’s find the first letter in each animal’s name!',
+    ar: 'هيا نبحث عن الحرف الأول في اسم كل حيوان!',
     ur: 'آؤ ہر جانور کے نام کا پہلا حرف تلاش کریں!',
     ko: '동물 이름의 첫 글자를 찾아봐요!',
   },
   'color-pop': {
     en: 'Let’s play with colors! Listen and find the right color.',
+    ar: 'هيا نلعب بالألوان! استمع واختر اللون الصحيح.',
     ur: 'آؤ رنگوں سے کھیلیں! سنیں اور صحیح رنگ تلاش کریں۔',
     ko: '색깔 놀이를 해요! 듣고 알맞은 색을 찾아요.',
   },
   'shape-hunt': {
     en: 'Let’s hunt for shapes! Listen and find the right shape.',
+    ar: 'هيا نبحث عن الأشكال! استمع واختر الشكل الصحيح.',
     ur: 'آؤ شکلیں ڈھونڈیں! سنیں اور صحیح شکل تلاش کریں۔',
     ko: '모양을 찾아봐요! 듣고 알맞은 모양을 골라요.',
   },
   'count-stars': {
     en: 'Let’s count the stars together! Listen and choose the number.',
+    ar: 'هيا نعدّ النجوم معًا! استمع واختر العدد.',
     ur: 'آؤ مل کر ستارے گنیں! سنیں اور تعداد چنیں۔',
     ko: '별을 함께 세어 봐요! 듣고 숫자를 골라요.',
   },
   'animal-puzzle': {
     en: 'Let’s solve an animal puzzle! Listen and find the animal.',
+    ar: 'هيا نحلّ أحجية الحيوانات! استمع وابحث عن الحيوان.',
     ur: 'آؤ جانوروں کی پہیلی حل کریں! سنیں اور جانور تلاش کریں۔',
     ko: '동물 퍼즐을 풀어 봐요! 듣고 동물을 찾아요.',
   },
   'letter-bubbles': {
     en: 'Let’s pop letter bubbles! Listen and find the matching letter.',
+    ar: 'هيا نفقع فقاعات الحروف! استمع وابحث عن الحرف المطابق.',
     ur: 'آؤ حروف والے بلبلے پھوڑیں! سنیں اور ملتا ہوا حرف تلاش کریں۔',
     ko: '글자 거품을 터뜨려 봐요! 듣고 같은 글자를 찾아요.',
   },

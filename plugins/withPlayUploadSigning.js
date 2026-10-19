@@ -46,10 +46,10 @@ module.exports = function withPlayUploadSigning(config) {
 
     contents = contents.replace(signingConfigsPattern, (_match, start, body, end) => (
       `${start}${body}\n        release {\n` +
-      `            storeFile file(System.getenv("ABC_PLAY_UPLOAD_KEYSTORE") ?: "debug.keystore")\n` +
-      `            storePassword System.getenv("ABC_PLAY_UPLOAD_STORE_PASSWORD") ?: "android"\n` +
-      `            keyAlias System.getenv("ABC_PLAY_UPLOAD_KEY_ALIAS") ?: "androiddebugkey"\n` +
-      `            keyPassword System.getenv("ABC_PLAY_UPLOAD_KEY_PASSWORD") ?: "android"\n` +
+      `            storeFile file(System.getenv("ABC_PLAY_UPLOAD_KEYSTORE") ?: "upload-key.jks")\n` +
+      `            storePassword System.getenv("ABC_PLAY_UPLOAD_STORE_PASSWORD")\n` +
+      `            keyAlias System.getenv("ABC_PLAY_UPLOAD_KEY_ALIAS")\n` +
+      `            keyPassword System.getenv("ABC_PLAY_UPLOAD_KEY_PASSWORD")\n` +
       `        }${end}`
     ));
 
@@ -64,6 +64,18 @@ module.exports = function withPlayUploadSigning(config) {
       '            signingConfig signingConfigs.release',
     );
     contents = beforeReleaseBuildType + fromReleaseBuildType;
+    contents += `\n\ngradle.taskGraph.whenReady { graph ->\n` +
+      `    if (graph.allTasks.any { it.name == "bundleRelease" }) {\n` +
+      `        def requiredUploadVariables = ["ABC_PLAY_UPLOAD_KEYSTORE", "ABC_PLAY_UPLOAD_STORE_PASSWORD", "ABC_PLAY_UPLOAD_KEY_ALIAS", "ABC_PLAY_UPLOAD_KEY_PASSWORD"]\n` +
+      `        def missingUploadVariables = requiredUploadVariables.findAll { !System.getenv(it) }\n` +
+      `        if (!missingUploadVariables.isEmpty()) {\n` +
+      `            throw new GradleException("Missing Google Play upload signing variables: " + missingUploadVariables.join(", "))\n` +
+      `        }\n` +
+      `        if (!android.signingConfigs.release.storeFile.exists()) {\n` +
+      `            throw new GradleException("Google Play upload keystore was not found: " + android.signingConfigs.release.storeFile)\n` +
+      `        }\n` +
+      `    }\n` +
+      `}\n`;
 
     config.modResults.contents = contents;
     return config;

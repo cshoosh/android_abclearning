@@ -71,8 +71,22 @@ const koreanColorShapeFacts: Record<string, string> = {
   Heart: '사람들은 사랑과 친절을 나타낼 때 하트 모양을 자주 사용해요.',
 };
 
+const arabicColorShapeFacts: Record<string, string> = {
+  Red: 'يُستخدم اللون الأحمر كثيرًا في لافتات التوقف وإشارات المرور لجذب الانتباه.',
+  Blue: 'قد تبدو السماء زرقاء لأن ضوء الشمس ينتشر في الهواء.',
+  Yellow: 'تتجه أزهار دوّار الشمس الصغيرة نحو الشمس أثناء نموها.',
+  Green: 'يساعد الكلوروفيل أوراق النباتات على اكتساب اللون الأخضر وصنع غذائها من ضوء الشمس.',
+  Orange: 'يقع اللون البرتقالي بين الأحمر والأصفر في كثير من دوائر الألوان.',
+  Purple: 'اخلط اللونين الأحمر والأزرق لتحصل على اللون البنفسجي.',
+  Pink: 'أضف اللون الأبيض إلى الأحمر لتحصل على درجة وردية أفتح.',
+  Circle: 'ليس للدائرة زوايا.', Square: 'للمربع أربعة أضلاع متساوية وأربع زوايا.',
+  Triangle: 'للمثلث ثلاثة أضلاع مستقيمة وثلاث زوايا.', Star: 'للنجمة الخماسية خمسة رؤوس.',
+  Rectangle: 'للمستطيل أربع زوايا وزوجان من الأضلاع المتساوية.', Heart: 'يستخدم الناس شكل القلب كثيرًا للتعبير عن الحب واللطف.',
+};
+
 export function getColorShapeFact(name: string, language: AppLanguage): string {
   const fact = colorShapeFacts[name];
+  if (language === 'ar') return arabicColorShapeFacts[name] ?? fact?.en ?? '';
   if (language === 'ko') return koreanColorShapeFacts[name] ?? fact?.en ?? '';
   return fact ? (language === 'ur' ? fact.ur : fact.en) : '';
 }

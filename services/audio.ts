@@ -2,7 +2,6 @@ import * as Speech from 'expo-speech';
 import { AppLanguage, speechLocale, translateText } from '../localization';
 let latestSpeechRequest = 0;
 let availableVoices: Promise<Speech.Voice[]> | undefined;
-let cachedUrduVoice: string | undefined;
 
 type SpeechStyle = 'default' | 'encouraging';
 
@@ -19,10 +18,8 @@ async function getUrduVoice(): Promise<string | undefined> {
 }
 
 export function prepareSpeechVoice(language: AppLanguage) {
-  if (language !== 'ur' || cachedUrduVoice) return;
-  void getUrduVoice().then(voice => {
-    cachedUrduVoice = voice;
-  }).catch(() => undefined);
+  if (language !== 'ur') return;
+  void getUrduVoice().catch(() => undefined);
 }
 
 export function speak(text: string, enabled = true, language: AppLanguage = 'en', style: SpeechStyle = 'default') {
@@ -38,13 +35,19 @@ export function speak(text: string, enabled = true, language: AppLanguage = 'en'
     useApplicationAudioSession: false,
   };
 
-  // Stop any previous utterance, but do not wait for the native stop or Urdu voice
-  // lookup before starting this one. Both waits made taps feel sluggish.
+  // Stop the old utterance immediately. Urdu must wait for voice discovery before
+  // speaking: otherwise the first intro can start on the engine's English default.
   void Speech.stop().catch(() => undefined);
-  if (isUrdu && !cachedUrduVoice) prepareSpeechVoice(language);
-  if (requestId === latestSpeechRequest) {
-    Speech.speak(phrase, { ...options, ...(language === 'ur' && cachedUrduVoice ? { voice: cachedUrduVoice } : {}) });
+  if (isUrdu) {
+    void getUrduVoice().then(voice => {
+      if (requestId !== latestSpeechRequest) return;
+      // Never let Android silently speak Urdu copy with its English default voice.
+      if (!voice) return;
+      Speech.speak(phrase, { ...options, voice });
+    }).catch(() => undefined);
+    return;
   }
+  if (requestId === latestSpeechRequest) Speech.speak(phrase, options);
 }
 
 export type SpeechCheckResult = 'available' | 'unavailable' | 'unknown';
@@ -62,17 +65,29 @@ export function testSpeechVoice(language: AppLanguage): Promise<SpeechCheckResul
     const timeout = setTimeout(() => finish('unknown'), 7000);
     const requestId = ++latestSpeechRequest;
     void Speech.stop().catch(() => undefined);
-    try {
-      Speech.speak(translateText('Hello! Let’s learn together.', language), {
+    const playSample = (voice?: string) => {
+      if (requestId !== latestSpeechRequest) {
+        finish('unknown');
+        return;
+      }
+      if (language === 'ur' && !voice) {
+        finish('unavailable');
+        return;
+      }
+      try {
+        Speech.speak(translateText('Hello! Let’s learn together.', language), {
         language: speechLocale(language),
         rate: 0.85,
         pitch: 1.1,
+        ...(voice ? { voice } : {}),
         onDone: () => finish('available'),
         onError: () => finish('unavailable'),
-      });
-    } catch {
-      finish('unavailable');
-    }
-    if (requestId !== latestSpeechRequest) finish('unknown');
+        });
+      } catch {
+        finish('unavailable');
+      }
+    };
+    if (language === 'ur') void getUrduVoice().then(playSample).catch(() => finish('unavailable'));
+    else playSample();
   });
 }

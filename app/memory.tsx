@@ -84,7 +84,7 @@ export default function Memory() {
       <Text style={{ fontSize: 17, fontWeight: '900', color: '#5A7483', textAlign: 'center' }}>Find two of the same animal!</Text>
       <View style={{ width: '100%', padding: 13, borderRadius: 22, backgroundColor: '#FFF0C8', flexDirection: 'row', justifyContent: 'space-between' }}>
         <Text style={{ fontWeight: '900', color: '#244968' }}>Animal pairs</Text>
-        <Text style={{ fontWeight: '900', color: '#244968' }}>✨ {matched.length / 2} of {deck.length / 2}</Text>
+        <Text style={{ fontWeight: '900', color: '#244968' }}>✨ {translateText(`${matched.length / 2} of ${deck.length / 2}`, state.language)}</Text>
       </View>
       <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
         {deck.map((card, cardIndex) => {

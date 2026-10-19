@@ -1,5 +1,6 @@
 export const languageMetadata = {
   en: { label: 'English', nativeLabel: 'English', direction: 'ltr', speechLocale: 'en-US' },
+  ar: { label: 'Arabic', nativeLabel: 'العربية', direction: 'rtl', speechLocale: 'ar-SA' },
   ur: { label: 'Urdu', nativeLabel: 'اردو', direction: 'rtl', speechLocale: 'ur-PK' },
   ko: { label: 'Korean', nativeLabel: '한국어', direction: 'ltr', speechLocale: 'ko-KR' },
 } as const;
@@ -11,7 +12,7 @@ export function getLanguageOptions(regionCode?: string | null): Array<{ code: Ap
   return getSupportedLanguages(regionCode).map(code => ({ code, ...languageMetadata[code] }));
 }
 export function normalizeAppLanguage(language: unknown): AppLanguage {
-  return language === 'ur' || language === 'ko' ? language : 'en';
+  return language === 'ar' || language === 'ur' || language === 'ko' ? language : 'en';
 }
 
 const korean: Record<string, string> = Object.assign({
@@ -183,7 +184,7 @@ const korean: Record<string, string> = Object.assign({
   'Google Play reviewer access code': 'Google Play 검토자 코드', 'Reviewer access code': '검토자 이용 코드',
   'Google Play could not check your purchases right now.': '지금은 Google Play에서 구매 내역을 확인할 수 없어요.',
   'Google Play could not complete this purchase. Premium was not unlocked.': 'Google Play에서 구매를 완료하지 못했어요. 프리미엄이 열리지 않았어요.',
-  'Google Play handles payment. RevenueCat verifies Premium access. Restore purchases to recover access on this account.': '결제는 Google Play에서 처리하고 RevenueCat이 프리미엄 이용 권한을 확인해요. 구매 복원으로 이 계정의 이용 권한을 되찾을 수 있어요.',
+  "Google Play securely processes your purchase. If Premium isn't showing, restore purchases for this account.": 'Google Play에서 안전하게 구매를 처리해요. 프리미엄이 표시되지 않으면 이 계정의 구매를 복원해 주세요.',
   'Enter the reviewer code supplied in the Play Console review instructions.': 'Play Console 검토 안내에 제공된 검토자 코드를 입력하세요.',
   'Opens the ABC Friends listing on Google Play': 'Google Play의 ABC Friends 페이지 열기', 'Open ABC Friends in your browser': '브라우저에서 ABC Friends 열기',
   'Play ABC Friends': 'ABC Friends 플레이', 'Play ABC Friends in your browser': '브라우저에서 ABC Friends 플레이', 'Play now': '지금 플레이',
@@ -234,6 +235,28 @@ const koreanWords: Record<string, string> = {
 const koreanColorShapeNames: Record<string, string> = {
   Red: '빨간색', Blue: '파란색', Yellow: '노란색', Green: '초록색', Orange: '주황색', Purple: '보라색', Pink: '분홍색',
   Circle: '원', Square: '정사각형', Triangle: '삼각형', Star: '별', Rectangle: '직사각형', Heart: '하트',
+};
+
+const arabicWords: Record<string, string> = {
+  Apple: 'تفاحة', Ball: 'كرة', Cookie: 'بسكويت', Drum: 'طبل', Egg: 'بيضة', Flower: 'زهرة', Grapes: 'عنب', House: 'منزل',
+  'Ice cream': 'مثلجات', Jellyfish: 'قنديل البحر', Kite: 'طائرة ورقية', Leaf: 'ورقة شجر', Moon: 'قمر', Nest: 'عش', Orange: 'برتقالة',
+  Pizza: 'بيتزا', Queen: 'ملكة', Rose: 'وردة', Sun: 'شمس', Train: 'قطار', Umbrella: 'مظلّة', Violin: 'كمان', Water: 'ماء', Whale: 'حوت',
+  Xylophone: 'إكسيليفون', 'Yo-yo': 'يويو', Yak: 'ياك', Zoo: 'حديقة الحيوانات', Alligator: 'تمساح', Bear: 'دب', Cat: 'قطة', Dog: 'كلب',
+  Elephant: 'فيل', Frog: 'ضفدع', Giraffe: 'زرافة', Hippo: 'فرس النهر', Iguana: 'إغوانا', Jaguar: 'يغور', Koala: 'كوالا', Lion: 'أسد',
+  Monkey: 'قرد', Newt: 'سمندل', Owl: 'بومة', Panda: 'باندا', Quail: 'سمّان', Rabbit: 'أرنب', Snake: 'ثعبان', Turtle: 'سلحفاة',
+  Unicorn: 'وحيد القرن الخرافي', Vulture: 'نسر', Zebra: 'حمار وحشي', 'X-ray fish': 'سمكة الأشعة', Penguin: 'بطريق',
+  Red: 'أحمر', Blue: 'أزرق', Yellow: 'أصفر', Green: 'أخضر', Purple: 'بنفسجي', Pink: 'وردي',
+  Circle: 'دائرة', Square: 'مربع', Triangle: 'مثلث', Star: 'نجمة', Rectangle: 'مستطيل', Heart: 'قلب',
+  Jungle: 'الغابة', Ocean: 'المحيط', Farm: 'المزرعة', Home: 'المنزل', Forest: 'الغابة', Pond: 'البركة', Savanna: 'السافانا',
+  Grassland: 'الأراضي العشبية', Mountains: 'الجبال', fish: 'سمك', berries: 'توت', bones: 'عظام', leaves: 'أوراق الشجر', bugs: 'حشرات',
+  grass: 'عشب', 'leafy greens': 'خضروات ورقية', 'pieces of meat': 'قطع لحم', 'eucalyptus leaves': 'أوراق الكافور', bananas: 'موز',
+  worms: 'ديدان', mice: 'فئران', bamboo: 'خيزران', seeds: 'بذور', carrots: 'جزر', 'magic apples': 'تفاحات سحرية', krill: 'كريل',
+  'fish flakes': 'رقائق طعام السمك',
+};
+
+const arabicColorShapeNames: Record<string, string> = {
+  Red: 'الأحمر', Blue: 'الأزرق', Yellow: 'الأصفر', Green: 'الأخضر', Orange: 'البرتقالي', Purple: 'البنفسجي', Pink: 'الوردي',
+  Circle: 'الدائرة', Square: 'المربع', Triangle: 'المثلث', Star: 'النجمة', Rectangle: 'المستطيل', Heart: 'القلب',
 };
 
 const urdu: Record<string, string> = Object.assign({
@@ -615,7 +638,7 @@ const urdu: Record<string, string> = Object.assign({
   'Google Play reviewer access code': 'Google Play جائزہ کار کا کوڈ', 'Reviewer access code': 'جائزہ کار کا کوڈ',
   'Google Play could not check your purchases right now.': 'Google Play ابھی آپ کی خریداری چیک نہیں کر سکا۔',
   'Google Play could not complete this purchase. Premium was not unlocked.': 'Google Play خریداری مکمل نہیں کر سکا۔ پریمیم نہیں کھلا۔',
-  'Google Play handles payment. RevenueCat verifies Premium access. Restore purchases to recover access on this account.': 'ادائیگی Google Play سنبھالتا ہے اور RevenueCat پریمیم رسائی کی تصدیق کرتا ہے۔ اس اکاؤنٹ کی رسائی واپس پانے کے لیے خریداری بحال کریں۔',
+  "Google Play securely processes your purchase. If Premium isn't showing, restore purchases for this account.": 'آپ کی خریداری Google Play کے ذریعے محفوظ طریقے سے ہوتی ہے۔ اگر پریمیم نظر نہ آئے تو اس اکاؤنٹ کی خریداری بحال کریں۔',
   'Enter the reviewer code supplied in the Play Console review instructions.': 'Play Console کے جائزے کی ہدایات میں دیا گیا جائزہ کار کا کوڈ درج کریں۔',
   'Opens the ABC Friends listing on Google Play': 'Google Play پر ABC Friends کی فہرست کھولتا ہے', 'Open ABC Friends in your browser': 'براؤزر میں ABC Friends کھولیں',
   'Play ABC Friends': 'ABC Friends کھیلیں', 'Play ABC Friends in your browser': 'براؤزر میں ABC Friends کھیلیں', 'Play now': 'ابھی کھیلیں',
@@ -675,8 +698,313 @@ const naturalUrduTranslations: Record<string, string> = {
   'Grown-up tip': 'والدین کے لیے مشورہ',
 };
 
-export function translateText(value: string, language: AppLanguage): string {
+const arabic: Record<string, string> = {
+  'HELLO, LITTLE EXPLORER': 'مرحبًا أيها المستكشف الصغير!',
+  'Welcome to ABC Friends!': 'مرحبًا بك في أصدقاء الأبجدية!',
+  'Let’s Learn!': 'هيا نتعلّم!', 'A happy little world of letters and animals.': 'عالم صغير مليء بالحروف والحيوانات الممتعة.',
+  'Choose a friend': 'اختر صديقًا', 'Pick an animal to be your little buddy.': 'اختر حيوانًا ليكون صديقك الصغير.',
+  'Sound on?': 'هل تريد تشغيل الصوت؟', 'You can change this later with a grown-up.': 'يمكنك تغيير ذلك لاحقًا بمساعدة أحد الكبار.',
+  'Next': 'التالي', 'Let’s play!': 'هيا نلعب!', 'Sound on': 'تشغيل الصوت', 'Sound off': 'إيقاف الصوت',
+  'Welcome': 'مرحبًا', 'Pick a game to play': 'اختر لعبة', 'Tap a picture and let’s play.': 'اضغط على صورة لنبدأ اللعب.',
+  'Animal Homes': 'بيوت الحيوانات', 'Which letter starts this word?': 'بأي حرف تبدأ هذه الكلمة؟',
+  'Which letter starts this animal’s name?': 'بأي حرف يبدأ اسم هذا الحيوان؟',
+  'Which animal starts with this letter?': 'أي حيوان يبدأ بهذا الحرف؟', 'Hear the letter and animal': 'استمع إلى الحرف واسم الحيوان',
+  'Tap the matching animal': 'اضغط على الحيوان المطابق', 'Trace the big letter with your finger to earn a star!': 'تتبّع الحرف الكبير بإصبعك لتحصل على نجمة!',
+  'You earned a star! Trace the next letter.': 'حصلت على نجمة! تتبّع الحرف التالي.', 'Follow the letter shape. Little lines are okay!': 'اتبع شكل الحرف. لا بأس إن لم تكن الخطوط مستقيمة تمامًا!',
+  'Pick the name of this color': 'اختر اسم هذا اللون', 'Pick the name of this shape': 'اختر اسم هذا الشكل',
+  'How many stars?': 'كم عدد النجوم؟', 'Getting our jungle ready…': 'نجهّز غابتنا…',
+  'Finish an activity to earn a star and a sticker reward.': 'أكمل نشاطًا لتحصل على نجمة وملصق.', 'COLLECTED ✓': 'تم الجمع ✓',
+  'Learn ABC': 'تعلّم الحروف الإنجليزية', 'Letters & words': 'الحروف والكلمات', 'Trace Letters': 'تتبّع الحروف',
+  'Draw with a finger': 'ارسم بإصبعك', 'Animal Sounds': 'أصوات الحيوانات', 'Meet animal friends': 'تعرّف على أصدقاء الحيوانات',
+  'Meet A to Z animal friends': 'تعرّف على حيوانات من A إلى Z', 'Listen and tap': 'استمع واضغط', 'Match Game': 'لعبة المطابقة',
+  'Pair letters & animals': 'طابق الحروف مع الحيوانات', 'Colors & Shapes': 'الألوان والأشكال', 'See, say and play': 'شاهد وقل والعب',
+  'Mini Games': 'ألعاب قصيرة', 'Eight changing mini-games': 'ثماني ألعاب قصيرة ومتجددة', 'Sticker Book': 'دفتر الملصقات',
+  'Your animal friends': 'أصدقاؤك من الحيوانات', 'Feed a hungry friend': 'أطعم صديقًا جائعًا', 'Find where friends live': 'اكتشف أين يعيش أصدقاؤك',
+  'Find the animal twins': 'اعثر على الحيوانين المتشابهين', 'Parent': 'للوالدين', 'Grown-ups only area': 'منطقة خاصة بالكبار',
+  'Parent Dashboard': 'لوحة الوالدين', 'Family controls': 'إعدادات العائلة', 'Premium': 'بريميوم',
+  'Unlock every activity': 'افتح جميع الأنشطة', 'Progress': 'التقدّم', 'See activities and stars': 'عرض الأنشطة والنجوم',
+  'Settings': 'الإعدادات', 'Sound, profile and reset': 'الصوت والملف الشخصي وإعادة الضبط', 'Privacy & help': 'الخصوصية والمساعدة',
+  'Privacy, terms and support': 'الخصوصية والشروط والدعم', 'Done ✕': 'تم ✕', 'Little explorer': 'المستكشف الصغير',
+  'activities': 'أنشطة', 'Child Progress': 'تقدّم الطفل', 'Letters explored': 'الحروف التي تعرّف إليها', 'Letters traced': 'الحروف التي تتبّعها',
+  'Activities played': 'الأنشطة التي لعبها', 'Stars earned': 'النجوم التي حصل عليها', 'This week': 'هذا الأسبوع',
+  'No activities completed in the last 7 days.': 'لم يكتمل أي نشاط خلال الأيام السبعة الماضية.', 'Practice suggestion': 'اقتراح للتدريب',
+  'Trace this letter together:': 'تتبّعا هذا الحرف معًا:', 'Grown-up tip': 'نصيحة للكبار',
+  'Trace the letter in the air together, then find something that begins with it.': 'ارسما الحرف في الهواء معًا، ثم ابحثا عن شيء يبدأ به.',
+  'All letters explored': 'تعرّفت إلى جميع الحروف', "Today's 5-minute adventure": 'مغامرة اليوم في خمس دقائق',
+  'A little learning journey for today.': 'رحلة تعلّم صغيرة لهذا اليوم.', "Today's letter": 'حرف اليوم', 'Meet the letter': 'تعرّف على الحرف',
+  'Listen & say': 'استمع وكرّر', 'Trace the letter': 'تتبّع الحرف', 'Trace this letter with your finger. Take your time!': 'تتبّع هذا الحرف بإصبعك. خذ وقتك!',
+  'Start tracing': 'ابدأ التتبّع', 'Try it together': 'جرّبا معًا', 'We found it!': 'وجدناه!', 'Adventure complete!': 'اكتملت المغامرة!',
+  'Step complete': 'اكتملت الخطوة', 'Ready when you are': 'ابدأ عندما تكون مستعدًا', 'Back to adventure': 'العودة إلى المغامرة',
+  'App language': 'لغة التطبيق', 'Language': 'اللغة', 'Close': 'إغلاق', 'Opens language choices': 'فتح خيارات اللغة',
+  'Choose app language': 'اختر لغة التطبيق', 'Choose the language for this app.': 'اختر اللغة التي تريد استخدامها في التطبيق.',
+  'Voice needs a grown-up': 'نحتاج إلى مساعدة أحد الكبار للصوت',
+  'This device could not start speech in this language. Your app language is saved. Ask a grown-up to install its voice in Android text-to-speech settings.': 'تعذّر تشغيل النطق بهذه اللغة على هذا الجهاز. تم حفظ لغة التطبيق. اطلب من أحد الكبار تثبيت الصوت من إعدادات تحويل النص إلى كلام في Android.',
+  'Later': 'لاحقًا', 'Speech setup': 'إعداد الصوت',
+  'If a voice is missing, a grown-up can choose the speech engine and install Urdu or Korean voice data here. Return to the app and test the voice.': 'إذا لم يتوفر الصوت، يمكن لأحد الكبار اختيار محرك النطق وتثبيت بيانات الصوت العربية أو الأردية أو الكورية هنا. عُد إلى التطبيق واختبر الصوت.',
+  'Open Android voice settings': 'فتح إعدادات الصوت في Android', 'Test selected voice': 'اختبار الصوت المحدد',
+  'Open your device accessibility or speech settings to manage voices.': 'افتح إعدادات تسهيل الاستخدام أو النطق لإدارة الأصوات على جهازك.',
+  'Settings could not open': 'تعذّر فتح الإعدادات', 'Open Android Settings, then search for Text-to-speech output and install the selected language voice.': 'افتح إعدادات Android، وابحث عن تحويل النص إلى كلام، ثم ثبّت صوت اللغة المحددة.',
+  'Voice test': 'اختبار الصوت', 'Speech started. If you need offline speech, check that this language voice is downloaded.': 'بدأ النطق. إذا أردت استخدامه دون إنترنت، فتأكد من تنزيل صوت هذه اللغة.',
+  'Speech could not start. Open voice settings and install this language voice, then try again.': 'تعذّر بدء النطق. افتح إعدادات الصوت وثبّت صوت هذه اللغة، ثم حاول مرة أخرى.',
+  'No clear result came back. Listen for the sample; if it is silent, install the language voice in settings.': 'لم نتلقَّ نتيجة واضحة. استمع إلى العينة؛ وإذا لم تسمع شيئًا، فثبّت صوت اللغة من الإعدادات.',
+  'English': 'الإنجليزية', 'Arabic': 'العربية', 'Urdu': 'الأردية', 'Korean': 'الكورية', 'Child profile': 'ملف الطفل', 'Optional nickname': 'اسم مستعار (اختياري)',
+  'Version': 'الإصدار', 'Checking code…': 'جارٍ التحقق من الرمز…', 'Verify reviewer code': 'التحقق من رمز المراجع',
+  'Restore purchases': 'استعادة المشتريات', 'Tap to feed!': 'اضغط لإطعامه!', 'Hear it': 'استمع', 'FRIEND': 'الصديق', 'NOT YET': 'ليس بعد',
+  'Interesting facts': 'معلومات ممتعة', 'Collect sticker to unlock': 'اجمع ملصقًا لفتح المحتوى', 'Yum yum! ⭐': 'لذيذ! ⭐',
+  'Balloons': 'البالونات', 'Animal Match': 'مطابقة الحيوانات', 'First Letter': 'الحرف الأول', 'Colors': 'الألوان', 'Shapes': 'الأشكال',
+  'Count': 'العدّ', 'Puzzle': 'الأحجية', 'Bubbles': 'الفقاعات', 'Optional child nickname': 'اسم الطفل المستعار (اختياري)',
+  'Sound controls': 'إعدادات الصوت', 'Voice': 'الصوت', 'Music': 'الموسيقى', 'Sound effects': 'المؤثرات الصوتية',
+  'ON': 'تشغيل', 'OFF': 'إيقاف', 'Turn voice off': 'إيقاف الصوت المنطوق', 'Turn voice on': 'تشغيل الصوت المنطوق',
+  'Turn music off': 'إيقاف الموسيقى', 'Turn music on': 'تشغيل الموسيقى', 'Reset all progress': 'إعادة ضبط كل التقدّم',
+  'Reset this device?': 'هل تريد إعادة ضبط هذا الجهاز؟', 'Cancel': 'إلغاء', 'Reset progress': 'إعادة ضبط التقدّم',
+  'Please wait…': 'يرجى الانتظار…', 'Grown-ups': 'للكبار', 'Parent Gate': 'تحقّق الوالدين', 'Hold…': 'استمر بالضغط…',
+  'Hold here': 'اضغط هنا باستمرار', 'Opening parent area…': 'جارٍ فتح منطقة الوالدين…',
+  'Children can keep enjoying the activities.': 'يمكن للأطفال مواصلة الاستمتاع بالأنشطة.', 'Privacy & Help': 'الخصوصية والمساعدة',
+  'Privacy-first by design': 'الخصوصية أولويتنا', 'Read Privacy Policy': 'اقرأ سياسة الخصوصية', 'Terms of use': 'شروط الاستخدام',
+  'Find the Letter': 'ابحث عن الحرف', 'Match the Friend': 'طابق الصديق', 'Animal Friends': 'أصدقاء الحيوانات', 'Count & Feed': 'عُد وأطعم',
+  'Memory Match': 'لعبة الذاكرة والمطابقة', 'Back': 'رجوع', 'Next friend': 'الصديق التالي',
+  'Next match': 'المطابقة التالية', 'Listen to the question': 'استمع إلى السؤال', 'Listen to the letter': 'استمع إلى الحرف',
+  'Wonderful tracing!': 'أحسنت تتبّع الحرف!', 'You found every animal pair!': 'وجدت جميع أزواج الحيوانات!',
+  'You found every friend! ⭐': 'وجدت جميع الأصدقاء! ⭐', 'You found it! ⭐ 🎉': 'وجدته! ⭐ 🎉', 'A perfect match!': 'تطابق رائع!',
+  'Hooray! You did it!': 'رائع! لقد نجحت!', 'Try another letter!': 'جرّب حرفًا آخر!', 'Please try again': 'حاول مرة أخرى',
+  'Privacy policy': 'سياسة الخصوصية', 'No ads in ABC Friends': 'لا إعلانات في أصدقاء الأبجدية',
+  'This Google Play account has access to the full learning library.': 'يتيح حساب Google Play هذا الوصول إلى مكتبة التعلّم كاملة.',
+  'No child account is required': 'لا حاجة إلى إنشاء حساب للطفل', 'Tap for a surprise!': 'اضغط لتكتشف المفاجأة!',
+  'Tap for a confetti party!': 'اضغط لتبدأ حفلة قصاصات الورق!',
+};
+
+Object.assign(arabic, {
+  'That’s Red! 🌈': 'إنه اللون الأحمر! 🌈', '🔊 Tap me to hear a hello!': '🔊 اضغط عليّ لسماع التحية!',
+  'Hi,': 'مرحبًا،', '⭐ Premium active': '⭐ بريميوم مفعّل', 'activities completed': 'أنشطة مكتملة', 'days played': 'أيام من اللعب',
+  'Let’s pop a balloon! Listen for the letter and find it.': 'هيا نفرّقع بالونًا! استمع إلى الحرف ثم اعثر عليه.',
+  'Let’s match animals to their starting letters! Listen and choose.': 'هيا نطابق الحيوانات مع الحروف التي تبدأ بها أسماؤها! استمع واختر.',
+  'Let’s find the first letter in each animal’s name!': 'هيا نعثر على الحرف الأول من اسم كل حيوان!',
+  'Let’s play with colors! Listen and find the right color.': 'هيا نلعب بالألوان! استمع واختر اللون الصحيح.',
+  'Let’s hunt for shapes! Listen and find the right shape.': 'هيا نبحث عن الأشكال! استمع واختر الشكل الصحيح.',
+  'Let’s count the stars together! Listen and choose the number.': 'هيا نعدّ النجوم معًا! استمع واختر العدد.',
+  'Let’s solve an animal puzzle! Listen and find the animal.': 'هيا نحلّ أحجية الحيوانات! استمع واعثر على الحيوان.',
+  'Let’s pop letter bubbles! Listen and find the matching letter.': 'هيا نفرّقع فقاعات الحروف! استمع واعثر على الحرف المطابق.',
+  'Tap a color to find out something fun!': 'اضغط على لون لتكتشف معلومة ممتعة!', 'Tap a shape to find out something fun!': 'اضغط على شكل لتكتشف معلومة ممتعة!',
+  'Did you know?': 'هل تعلم؟', 'Can you find...': 'هل يمكنك العثور على…',
+  'Email privacy support': 'راسل فريق دعم الخصوصية', 'Hear the counting prompt': 'استمع إلى سؤال العدّ', 'Choose buddy': 'اختر صديقك',
+  'Your purchase could not be completed right now.': 'تعذّر إكمال عملية الشراء الآن.', 'Email address': 'عنوان البريد الإلكتروني',
+  'Hello': 'مرحبًا', 'friend': 'يا صديقي', 'Yes!': 'أحسنت!', 'Yummy!': 'لذيذ!', 'Let’s learn and play together.': 'هيا نتعلّم ونلعب معًا.',
+  'Find the letter A': 'ابحث عن الحرف A', 'All friends found a home! ⭐': 'وجد جميع الأصدقاء بيوتهم! ⭐', 'Animal pairs': 'أزواج الحيوانات',
+  'Ask a grown-up': 'اطلب مساعدة أحد الكبار', 'Ask a grown-up to open the Parent area.': 'اطلب من أحد الكبار فتح منطقة الوالدين.',
+  'Back to parent area': 'العودة إلى منطقة الوالدين', 'Can you feed': 'هل يمكنك إطعام', 'Clear': 'مسح', 'Contact': 'تواصل معنا',
+  'Feed another friend': 'أطعم صديقًا آخر', 'Find something nearby that starts with this letter.': 'ابحث حولك عن شيء يبدأ بهذا الحرف.',
+  'Find two of the same animal!': 'اعثر على حيوانين متطابقين!', 'Finish the step above first.': 'أكمل الخطوة السابقة أولًا.',
+  'For a grown-up: press and hold the button for 3 seconds.': 'للكبار: اضغط باستمرار على الزر لمدة 3 ثوانٍ.',
+  'For grown-ups': 'للكبار', 'Grown-up tip: count real snacks together after the game.': 'نصيحة للكبار: عُدّوا الوجبات الخفيفة الحقيقية معًا بعد اللعب.',
+  'Hear this letter and word again': 'استمع إلى هذا الحرف والكلمة مرة أخرى', 'Invite a friend': 'ادعُ صديقًا', 'Loading one-time purchase': 'جارٍ تحميل خيار الشراء لمرة واحدة',
+  'Meet new animals': 'تعرّف على حيوانات جديدة', 'More animal stickers are waiting for a grown-up to unlock.': 'هناك ملصقات حيوانات أخرى بانتظار أحد الكبار لفتحها.',
+  'More letters are waiting!': 'هناك حروف أخرى بانتظارك!', 'Open the whole jungle': 'افتح الغابة بأكملها', 'Play again': 'العب مرة أخرى',
+  'Press and hold to enter parent area': 'اضغط باستمرار للدخول إلى منطقة الوالدين', 'Premium is unlocked ⭐': 'تم فتح بريميوم ⭐',
+  'Resetting progress does not refund or remove a Google Play purchase.': 'إعادة ضبط التقدّم لا تلغي عملية شراء Google Play ولا تستردّ ثمنها.',
+  'Sticker collected!': 'تم جمع الملصق!', 'Stickers collected': 'الملصقات التي جُمعت', 'Tap a letter, picture or animal friend': 'اضغط على حرف أو صورة أو صديق من الحيوانات',
+  'Tap an animal with 🔊 to hear its sound!': 'اضغط على حيوان يحمل 🔊 للاستماع إلى صوته!', 'Trace a Letter': 'تتبّع حرفًا', 'Trace progress': 'تقدّم التتبّع',
+  'Trace the letter to fill it in!': 'تتبّع الحرف لملئه!', 'Where does this friend live?': 'أين يعيش هذا الصديق؟', 'Your little collection': 'مجموعتك الصغيرة',
+  'A LITTLE LEARNING, A LOT OF JOY': 'تعلّم قليل، وفرح كثير', 'A LITTLE PEACE OF MIND': 'راحة بال للكبار',
+  'A playful place for little learners to explore the alphabet, trace letters and meet animal friends—at their own pace.': 'مساحة مرحة يتعرّف فيها الصغار على الأبجدية ويتتبّعون الحروف ويلتقون أصدقاء الحيوانات، كلٌّ حسب وتيرته.',
+  'Every tap makes a brand-new confetti explosion! 🎊': 'كل ضغطة تصنع انفجارًا جديدًا من قصاصات الورق! 🎊',
+  'Explore letters, trace the alphabet and play animal learning games with ABC Friends. A joyful, offline-first learning app for young children.': 'اكتشف الحروف وتتبع الأبجدية والعب ألعاب التعلّم مع الحيوانات في ABC Friends. تطبيق تعليمي ممتع للأطفال الصغار يعمل دون إنترنت.',
+  'Learn • Trace • Play': 'تعلّم • تتبّع • العب', 'Letters, animals & happy little games': 'حروف وحيوانات وألعاب صغيرة ممتعة',
+  'Little activities. Big discoveries.': 'أنشطة صغيرة واكتشافات كبيرة.', 'Little learners, happy discoveries.': 'متعلّمون صغار واكتشافات سعيدة.',
+  'Made for little hands': 'مصمّم للأيدي الصغيرة', 'No child account is required. A child’s optional nickname, avatar, settings, and learning progress stay on this device.': 'لا حاجة إلى حساب للطفل. يبقى الاسم المستعار والصورة الرمزية والإعدادات وتقدّم التعلّم الاختيارية على هذا الجهاز.',
+  'Offline-friendly play': 'اللعب متاح دون إنترنت', 'One secure payment through Google Play. No subscription or renewal.': 'دفعة واحدة آمنة عبر Google Play، بلا اشتراك أو تجديد.',
+  'Pay once · Keep it forever': 'ادفع مرة واحدة · واحتفظ به دائمًا', 'Pick a party, then tap anywhere to send confetti flying!': 'اختر حفلة، ثم اضغط في أي مكان لتطير قصاصات الورق!',
+  'Ready for a little learning adventure?': 'هل أنت مستعد لمغامرة تعلّم صغيرة؟', 'Start exploring ABC Friends': 'ابدأ استكشاف ABC Friends',
+  'Tap below to learn something fun!': 'اضغط أدناه لتتعلّم شيئًا ممتعًا!', 'Birthday': 'عيد الميلاد', 'Friends': 'الأصدقاء',
+  'Great job': 'أحسنت!', 'Animal facts': 'معلومات عن الحيوانات', 'Oopsie! That’s okay! Let’s try again!': 'أوه! لا بأس، هيا نحاول مرة أخرى!',
+  'Birthday party!': 'حفلة عيد الميلاد!', 'Make a wish and celebrate together!': 'تمنَّ أمنية واحتفلوا معًا!', 'Happy birthday! Make a wish!': 'عيد ميلاد سعيد! تمنَّ أمنية!',
+  'Friends forever!': 'أصدقاء إلى الأبد!', 'Every day is better with friends.': 'كل يوم أجمل مع الأصدقاء.', 'Yay for wonderful friends!': 'مرحى للأصدقاء الرائعين!',
+  'You did amazing!': 'لقد أبدعت!', 'Let’s cheer for our little star!': 'هيا نشجّع نجمنا الصغير!',
+  'A DAY TO CELEBRATE': 'يوم للاحتفال', 'SIDE BY SIDE': 'جنبًا إلى جنب', 'YOU ARE A STAR': 'أنت نجم',
+  'Listen': 'استمع', 'Listen again': 'استمع مرة أخرى', 'You found it! Great job!': 'لقد وجدته! أحسنت!', 'It is not that letter. Try again!': 'هذا ليس الحرف المطلوب. حاول مرة أخرى!',
+  'Activities': 'الأنشطة', 'Advertisement': 'إعلان', 'Celebrate with friends': 'احتفل مع الأصدقاء', 'For parents': 'للوالدين', 'Google Play checkout': 'الدفع عبر Google Play',
+  'Launch offer': 'عرض الإطلاق', 'Lifetime Premium': 'بريميوم مدى الحياة', 'All 26 letters and tracing': 'الحروف الـ26 وأنشطة التتبّع',
+  '26 animal friends': '26 صديقًا من الحيوانات', 'All games, colors and shapes': 'جميع الألعاب والألوان والأشكال', 'Every sticker': 'جميع الملصقات',
+  'Purchase restored': 'تمت استعادة عملية الشراء', 'No purchase found': 'لم يتم العثور على عملية شراء', 'Premium unlocked': 'تم فتح بريميوم',
+  'Not completed': 'لم يكتمل', 'The store did not confirm the purchase yet.': 'لم يؤكد المتجر عملية الشراء بعد.',
+  'Your ABC Friends purchase has been restored.': 'تمت استعادة عملية شرائك لتطبيق ABC Friends.',
+  'No ABC Friends purchase was found for this Google Play account.': 'لم نعثر على عملية شراء ABC Friends لهذا الحساب على Google Play.',
+  'Purchase canceled.': 'تم إلغاء عملية الشراء.', 'Premium is unlocked for your Google Play account. Enjoy the full learning library!': 'تم فتح بريميوم لحسابك على Google Play. استمتع بمكتبة التعلّم كاملة!',
+  'Progress is stored on this device. It is a play summary, not an educational assessment.': 'يُحفظ التقدّم على هذا الجهاز. وهو ملخّص للعب وليس تقييمًا تعليميًا.',
+  'Sticker collection progress': 'تقدّم جمع الملصقات', 'Tap': 'اضغط', 'This adventure works offline and progress stays on this device.': 'تعمل هذه المغامرة دون إنترنت ويبقى التقدّم على هذا الجهاز.',
+  'This clears stars, stickers and activity progress. Your profile and Premium access will stay.': 'سيؤدي هذا إلى مسح النجوم والملصقات وتقدّم الأنشطة. سيبقى ملفك الشخصي وإمكانية الوصول إلى بريميوم.',
+  'A–Z animal friends 🐾': 'أصدقاء الحيوانات من A إلى Z 🐾', 'Reviewer access code': 'رمز دخول المراجع',
+  'Google Play could not check your purchases right now.': 'تعذّر على Google Play التحقق من مشترياتك الآن.',
+  'Google Play could not complete this purchase. Premium was not unlocked.': 'تعذّر على Google Play إكمال عملية الشراء. لم يتم فتح بريميوم.',
+  'Contact support': 'تواصل مع الدعم', 'Try another one!': 'جرّب خيارًا آخر!', 'Keep looking!': 'واصل البحث!',
+  'Tap the animal whose name starts with this letter': 'اضغط على الحيوان الذي يبدأ اسمه بهذا الحرف', 'Keep playing to earn animal stickers! 🐾': 'واصل اللعب لتحصل على ملصقات الحيوانات! 🐾',
+  'More to explore': 'المزيد لاستكشافه', 'Locked': 'مقفل', 'More friends': 'المزيد من الأصدقاء', 'Look for the animal!': 'ابحث عن الحيوان!',
+  'Keep trying!': 'واصل المحاولة!', 'Super play! ⭐': 'لعب رائع! ⭐', 'No advertising': 'بلا إعلانات', 'Try Premium': 'جرّب بريميوم',
+  'All set!': 'كل شيء جاهز!', 'Not available': 'غير متاح', 'Play letter challenge': 'العب تحدّي الحروف', 'Play Count & Feed': 'العب العدّ والإطعام',
+  'Purchases are not configured yet.': 'لم يتم إعداد عمليات الشراء بعد.', 'Premium is ready on this device.': 'بريميوم جاهز على هذا الجهاز.',
+  'letters': 'حروف', 'Give': 'أعطِ', 'Let’s try another home.': 'هيا نجرّب منزلًا آخر.',
+  'OF': 'من', 'Could not check the code. Connect to the internet and try again.': 'تعذّر التحقق من الرمز. اتصل بالإنترنت ثم حاول مرة أخرى.',
+  'Letters, tracing, animal sounds and happy little games for young learners.': 'حروف وتتبع وأصوات حيوانات وألعاب ممتعة للمتعلمين الصغار.',
+  'Made for curious kids. Considered for parents.': 'مصمّم للأطفال الفضوليين، مع مراعاة احتياجات الوالدين.',
+  'Short, joyful ways to build early letter and learning skills.': 'طرق قصيرة وممتعة لتنمية مهارات الحروف والتعلّم المبكر.',
+  'Oopsie! That\'s okay! Let\'s try again!': 'أوه! لا بأس، هيا نحاول مرة أخرى!',
+  'Test ad failed:': 'تعذّر تحميل الإعلان التجريبي:',
+  'Test ad request unavailable. Check consent and network, then reopen this page.': 'طلب الإعلان التجريبي غير متاح. تحقّق من الموافقة والاتصال بالإنترنت، ثم أعد فتح هذه الصفحة.',
+  'That reviewer code could not be verified. Check the code and try again.': 'تعذّر التحقق من رمز المراجع. تحقّق من الرمز وحاول مرة أخرى.',
+  'The one-time Premium purchase is not set up for this build yet.': 'لم يتم إعداد شراء بريميوم لمرة واحدة في هذا الإصدار بعد.',
+  'The purchase price could not be loaded. Check your connection and try again.': 'تعذّر تحميل سعر الشراء. تحقّق من اتصالك وحاول مرة أخرى.',
+  'You earned a star. Come back tomorrow for another little adventure.': 'حصلت على نجمة. عُد غدًا لخوض مغامرة صغيرة أخرى.',
+  'Your free 3-day Premium preview is active ⭐': 'الفترة التجريبية المجانية لبريميوم لمدة 3 أيام مفعّلة ⭐',
+  'hours left. No payment is taken and it will not renew automatically. After the preview, choose whether to buy Lifetime Premium.': 'ساعات متبقية. لن يتم تحصيل أي مبلغ ولن يتجدد العرض تلقائيًا. بعد انتهاء الفترة التجريبية، اختر ما إذا كنت تريد شراء بريميوم مدى الحياة.',
+  '© 2026 ABC Friends': '© 2026 أصدقاء الأبجدية', 'A friendly lion mascot': 'تميمة أسد ودود', 'ABC Friends Premium': 'بريميوم أصدقاء الأبجدية',
+  'Listen to the letter and word, then say them together.': 'استمع إلى الحرف والكلمة، ثم قلْهما معًا.',
+  'One payment through Google Play unlocks Premium for this account. No renewal or recurring charge. The store shows the final price before you confirm.': 'دفعة واحدة عبر Google Play تفتح بريميوم لهذا الحساب. لا تجديد ولا رسوم متكررة. يعرض المتجر السعر النهائي قبل التأكيد.',
+  'Reviewer access is verified for this device.': 'تم التحقق من صلاحية دخول المراجع على هذا الجهاز.',
+  'The one-time purchase is not available in this build yet.': 'الشراء لمرة واحدة غير متاح في هذا الإصدار بعد.',
+  'Purchases are not available in this build yet.': 'عمليات الشراء غير متاحة في هذا الإصدار بعد.',
+  'Take turns with a grown-up: “What do you think is under this card?”': 'تبادلوا الأدوار مع أحد الكبار: «ما الذي تظن أنه مخفي تحت هذه البطاقة؟»',
+  'You have tried every available letter. Revisit a favorite together!': 'لقد جرّبت كل الحروف المتاحة. عُد إلى حرفك المفضّل مع أحد الكبار!',
+  'Google Play reviewer access': 'صلاحية المراجع على Google Play', 'Google Play reviewer access code': 'رمز صلاحية المراجع على Google Play',
+  "Google Play securely processes your purchase. If Premium isn't showing, restore purchases for this account.": 'يتولى Google Play معالجة عملية الشراء بأمان. إذا لم يظهر بريميوم، فاستعد المشتريات لهذا الحساب.',
+  'Enter the reviewer code supplied in the Play Console review instructions.': 'أدخل رمز المراجع الوارد في تعليمات المراجعة في Play Console.',
+  'Opens the ABC Friends listing on Google Play': 'يفتح صفحة أصدقاء الأبجدية على Google Play', 'Open ABC Friends in your browser': 'افتح أصدقاء الأبجدية في المتصفح',
+  'Play ABC Friends': 'العب أصدقاء الأبجدية', 'Play ABC Friends in your browser': 'العب أصدقاء الأبجدية في المتصفح', 'Play now': 'العب الآن',
+  'Open ABC Friends and explore together.': 'افتح أصدقاء الأبجدية واستكشفوا معًا.', 'Get ABC Friends on Google Play': 'احصل على أصدقاء الأبجدية من Google Play',
+  'Download ABC Friends from Google Play': 'نزّل أصدقاء الأبجدية من Google Play', 'Wallet and lock payment illustration': 'رسم توضيحي لمحفظة وقفل الدفع',
+  '⭐ Well matched! ⭐': '⭐ تطابق رائع! ⭐', '👨‍👩‍👧 Parent': '👨‍👩‍👧 الوالد', '💡 Did you know?': '💡 هل تعلم؟', '🔊 Hear it': '🔊 استمع إليه', '🔊 Listen': '🔊 استمع',
+  '🔊 Listen again': '🔊 استمع مرة أخرى', 'ABC': 'الأبجدية', 'abc': 'الأبجدية', 'Start at the little star ⭐': 'ابدأ من النجمة الصغيرة ⭐',
+  'Trace anywhere on the big letter. Little lines are okay!': 'تتبّع أي جزء من الحرف الكبير. لا بأس إن لم تكن الخطوط مستقيمة تمامًا!',
+  'Trace the whole letter to fill it in!': 'تتبّع الحرف كاملًا لملئه!', 'Tap a friend to hear their sound!': 'اضغط على صديق لسماع صوته!',
+  'Tap each one and say it together!': 'اضغط على كل واحد وكرّروا اسمه معًا!', 'That’s': 'إنه اللون', 'Fox': 'ثعلب', 'Dolphin': 'دلفين',
+  'Cow': 'بقرة', 'Sheep': 'خروف', 'Goat': 'ماعز', 'Butterfly': 'فراشة', 'Bird': 'طائر', 'Parrot': 'ببغاء', 'Fish': 'سمكة', 'Horse': 'حصان',
+  'apples': 'تفاح', 'Add one piece of meat': 'أضف قطعة لحم واحدة', 'Add one banana': 'أضف موزة واحدة', 'Add bamboo': 'أضف الخيزران', 'Add one carrot': 'أضف جزرة واحدة',
+  'Hear': 'استمع', ' of ': ' من ', 'Turn over animal card': 'اقلب بطاقة الحيوان', 'You found the': 'لقد وجدت', 'twins!': 'التوأمين!',
+  'Two different friends. Try again!': 'الصديقان مختلفان. حاول مرة أخرى!', 'More animal names': 'المزيد من أسماء الحيوانات', 'stars': 'نجوم', 'sticker book': 'دفتر الملصقات',
+  'Find the letter ': 'ابحث عن الحرف ', 'Hear the letter ': 'استمع إلى الحرف ', 'Hear the letter and word again': 'استمع إلى الحرف والكلمة مرة أخرى',
+  'Pop the balloon with...': 'افرّقع البالون الذي يحمل…', 'Put the animal puzzle together!': 'ركّب أحجية الحيوان!', 'Tap the bubble with...': 'اضغط على الفقاعة التي تحمل…',
+  'Balloon Pop': 'فرقعة البالونات', 'Color Pop': 'لعبة الألوان', 'Shape Hunt': 'البحث عن الأشكال', 'Count the Stars': 'عدّ النجوم', 'Animal Puzzle': 'أحجية الحيوانات', 'Letter Bubbles': 'فقاعات الحروف',
+  '16 animal friends': '16 صديقًا من الحيوانات', 'A one-time purchase · local development mock': 'شراء لمرة واحدة · نسخة تجريبية محلية',
+  'Premium is active on this device ⭐': 'بريميوم مفعّل على هذا الجهاز ⭐', 'Development preview: real store purchases need a verified Google Play Billing setup before release.': 'معاينة تطويرية: تتطلب مشتريات المتجر الفعلية إعدادًا موثوقًا لفوترة Google Play قبل الإصدار.',
+  'Premium animal': 'حيوان بريميوم', 'More to explore, locked': 'المزيد للاستكشاف، مقفل', 'Animal puzzle piece': 'قطعة من أحجية الحيوان',
+  'Your development purchase was restored.': 'تمت استعادة عملية الشراء التجريبية.', 'No verified purchase was found.': 'لم يتم العثور على عملية شراء مؤكدة.',
+  'No child account is needed. Learning progress stays on the device, and parent settings sit behind a parent gate. Children can play learning activities without ads.': 'لا حاجة إلى حساب للطفل. يبقى تقدّم التعلّم على الجهاز، وتحمي بوابة الوالدين الإعدادات. ويمكن للأطفال استخدام الأنشطة التعليمية دون إعلانات.',
+  'Music and sound effects generated with Stable Audio 3.0 · Powered by Stability AI': 'الموسيقى والمؤثرات الصوتية من إنتاج Stable Audio 3.0 · بدعم من Stability AI',
+  'ABC Friends Privacy Policy': 'سياسة خصوصية أصدقاء الأبجدية', 'Last updated: October 13, 2026': 'آخر تحديث: 13 أكتوبر 2026',
+  'ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.': 'أصدقاء الأبجدية تطبيق تعليمي للأطفال والعائلات. يمكن للأطفال اللعب دون إنشاء حساب. يبقى على الجهاز الاسم المستعار والصورة الرمزية والإعدادات وتقدّم التعلّم الاختيارية للطفل. على Android، قد يظهر إعلان غير مخصّص في منطقة الوالدين فقط عندما لا تكون ميزة بريميوم مفعّلة. ويمكن لشخص بالغ شراء بريميوم مرة واحدة. وقد تحصل بعض العائلات المؤهلة في باكستان على فترة تجريبية لمدة ثلاثة أيام ضمن عرض محدود؛ وتنتهي تلقائيًا ولا تتجدد.',
+  '1. About this policy': '1. نبذة عن هذه السياسة',
+  'This policy explains what ABC Friends keeps on a device, what limited information may be handled by service providers, and how parents can manage or delete information.': 'توضّح هذه السياسة المعلومات التي يحتفظ بها تطبيق أصدقاء الأبجدية على الجهاز، والمعلومات المحدودة التي قد تعالجها الجهات المقدّمة للخدمات، وكيف يستطيع الوالدان إدارة المعلومات أو حذفها.',
+  '2. Information kept on the device': '2. المعلومات المحفوظة على الجهاز',
+  'A parent may choose a short nickname and an animal avatar for a child. The app also saves the selected language and sound settings, letters viewed or traced, activities played, stars, and stickers. This information stays on the device. ABC Friends does not receive the child’s nickname, avatar, or learning progress.': 'يمكن لأحد الوالدين اختيار اسم مستعار قصير وصورة حيوان للطفل. ويحفظ التطبيق أيضًا اللغة المحددة وإعدادات الصوت والحروف التي شاهدها الطفل أو تتبّعها والأنشطة التي لعبها والنجوم والملصقات. تبقى هذه المعلومات على الجهاز، ولا يتلقى تطبيق أصدقاء الأبجدية اسم الطفل المستعار أو صورته الرمزية أو تقدّمه التعليمي.',
+  'Please avoid nicknames that include a child’s full name, school, address, phone number, or other private details. A device backup may keep a copy according to the family’s device settings; that backup is managed by the device provider.': 'يرجى تجنّب الأسماء المستعارة التي تتضمن الاسم الكامل للطفل أو مدرسته أو عنوانه أو رقم هاتفه أو أي تفاصيل خاصة أخرى. قد تحتفظ نسخة احتياطية من الجهاز بنسخة من المعلومات وفق إعدادات العائلة؛ ويتولى مزوّد الجهاز إدارة تلك النسخة الاحتياطية.',
+  '3. Voice and sounds': '3. الصوت والمؤثرات',
+  'When voice is on, the device can speak letters and words aloud. ABC Friends does not record a child’s voice or recognize spoken speech. The device’s voice feature may handle the text according to its own settings and privacy terms. Animal sounds included in the app play on the device and are not uploaded by ABC Friends.': 'عند تفعيل الصوت، يستطيع الجهاز نطق الحروف والكلمات. لا يسجّل تطبيق أصدقاء الأبجدية صوت الطفل ولا يتعرّف على الكلام المنطوق. وقد تعالج ميزة الصوت في الجهاز النص وفق إعداداتها وشروط الخصوصية الخاصة بها. تُشغّل أصوات الحيوانات المضمّنة في التطبيق على الجهاز، ولا يرفعها تطبيق أصدقاء الأبجدية إلى أي جهة.',
+  '4. Service providers and sharing': '4. الجهات المقدّمة للخدمات ومشاركة المعلومات',
+  'ABC Friends does not sell children’s information or share a child’s nickname, avatar, or learning progress. To provide app features, process adult purchases, and keep services safe and reliable, service providers may handle limited information about the app and device, approximate location, ad interactions, or errors. ABC Friends does not link this information to a child’s profile or progress.': 'لا يبيع تطبيق أصدقاء الأبجدية معلومات الأطفال ولا يشارك الاسم المستعار للطفل أو صورته الرمزية أو تقدّمه التعليمي. ولتوفير ميزات التطبيق ومعالجة مشتريات البالغين والحفاظ على أمان الخدمات وموثوقيتها، قد تعالج الجهات المقدّمة للخدمات معلومات محدودة عن التطبيق والجهاز والموقع التقريبي والتفاعل مع الإعلانات أو الأخطاء. ولا يربط التطبيق هذه المعلومات بملف الطفل الشخصي أو تقدّمه.',
+  'If a parent contacts us, we receive the email address and message so we can reply. We may share information when required by law or when necessary to protect someone’s safety, the app, or our legal rights. App stores and device providers may separately process information under their own privacy policies.': 'إذا تواصل معنا أحد الوالدين، نتلقى عنوان البريد الإلكتروني والرسالة لنتمكن من الرد. وقد نشارك المعلومات إذا ألزمنا القانون بذلك أو إذا كان الأمر ضروريًا لحماية سلامة شخص ما أو التطبيق أو حقوقنا القانونية. وقد تعالج متاجر التطبيقات ومزوّدو الأجهزة المعلومات بشكل منفصل وفق سياسات الخصوصية الخاصة بهم.',
+  '5. Purchases and advertising': '5. المشتريات والإعلانات',
+  'An adult may make a one-time Premium purchase through the app store. The store handles payment details and shares purchase status so Premium can be unlocked or restored. ABC Friends does not receive card or bank details. The purchase does not renew automatically. Existing subscribers may keep Premium through any period they have already paid for; the store manages any related renewal or cancellation. During a limited launch offer, eligible users in Pakistan may receive a three-day Premium preview. It ends automatically, takes no payment, and does not renew.': 'يمكن لشخص بالغ شراء بريميوم مرة واحدة عبر متجر التطبيقات. يتولى المتجر معالجة تفاصيل الدفع ومشاركة حالة الشراء حتى يمكن تفعيل بريميوم أو استعادته. لا يتلقى تطبيق أصدقاء الأبجدية تفاصيل البطاقة أو الحساب المصرفي. ولا يتجدد الشراء تلقائيًا. وقد يستمر المشتركون الحاليون في استخدام بريميوم طوال المدة التي دفعوا قيمتها؛ ويتولى المتجر أي تجديد أو إلغاء مرتبط بذلك. وخلال عرض إطلاق محدود، قد يحصل المستخدمون المؤهلون في باكستان على فترة تجريبية لبريميوم لمدة ثلاثة أيام. تنتهي الفترة تلقائيًا، ولا يُحصّل أي مبلغ، ولا تتجدد.',
+  'On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. It does not appear in children’s activities and does not offer a reward for watching. The advertising provider may handle limited information, such as approximate location, ad interactions, or service errors, to show and protect ads.': 'على Android، قد يظهر إعلان غير مخصّص في منطقة الوالدين فقط عند عدم تفعيل بريميوم. ولا تظهر الإعلانات ضمن أنشطة الأطفال، ولا يحصل الطفل على مكافأة مقابل مشاهدتها. وقد يعالج مزوّد الإعلانات معلومات محدودة، مثل الموقع التقريبي والتفاعل مع الإعلانات أو أخطاء الخدمة، لعرض الإعلانات وحمايتها.',
+  '6. Keeping and deleting information': '6. الاحتفاظ بالمعلومات وحذفها',
+  'Information saved on the device remains there until a parent resets the relevant app data, clears ABC Friends from the device, or uninstalls the app. “Reset all progress” clears learning activity, stars, and stickers; the child’s nickname, avatar, and preferences remain. To remove all app data, use the device’s app-storage settings or uninstall ABC Friends. A device backup may keep a copy according to the device provider’s settings.': 'تبقى المعلومات المحفوظة على الجهاز إلى أن يعيد أحد الوالدين ضبط بيانات التطبيق المعنية أو يمسح بيانات أصدقاء الأبجدية من الجهاز أو يزيل التطبيق. يمسح خيار «إعادة ضبط كل التقدّم» الأنشطة التعليمية والنجوم والملصقات، بينما يبقي الاسم المستعار للطفل وصورته الرمزية وتفضيلاته. لحذف جميع بيانات التطبيق، استخدم إعدادات مساحة التطبيقات في الجهاز أو أزل تطبيق أصدقاء الأبجدية. وقد تحتفظ نسخة احتياطية من الجهاز بنسخة وفق إعدادات مزوّد الجهاز.',
+  'You can ask us to delete a support email or other information we control by writing to info@021labs.online. We keep support emails only as long as needed to respond and follow up, or to meet legal and security obligations.': 'يمكنك طلب حذف رسالة بريد إلكتروني أُرسلت إلى الدعم أو أي معلومات أخرى نتحكم بها، عبر مراسلتنا على info@021labs.online. ونحتفظ برسائل الدعم للمدة اللازمة للرد والمتابعة فقط، أو للوفاء بالالتزامات القانونية والأمنية.',
+  '7. Children and parents’ choices': '7. خيارات الأطفال والوالدين',
+  'Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.': 'يمكن للأطفال استخدام الأنشطة التعليمية دون مشاركة معلومات شخصية أو إنشاء حساب عبر الإنترنت. لا يجمع تطبيق أصدقاء الأبجدية عن علم معلومات شخصية عن الطفل عبر الإنترنت من خلال التطبيق الحالي. ويمكن للوالدين إيقاف الصوت من إعدادات التطبيق وإعادة ضبط تقدّم الطفل التعليمي في أي وقت. إذا اعتقدت أن طفلًا أرسل إلينا معلومات شخصية، فتواصل معنا وسنراجع الطلب ونحذف المعلومات عند الاقتضاء. قد تختلف حقوق الخصوصية حسب الموقع، وقد تشمل الوصول إلى المعلومات أو تصحيحها أو حذفها أو تقديم شكوى إلى جهة تنظيم الخصوصية.',
+  '8. Security and changes': '8. الأمان والتغييرات',
+  'We limit the information the app needs and use reasonable safeguards to protect it. A child’s profile and learning information stay on the device. Parents should keep the device up to date and use its screen lock. If a future feature needs to collect or share a child’s personal information, we will update this policy and seek parental permission where required before enabling it. We will update the date above when this policy changes and provide an in-app notice for important changes.': 'نحدّ من المعلومات التي يحتاج إليها التطبيق ونستخدم تدابير حماية معقولة لصونها. يبقى الملف الشخصي للطفل ومعلومات تعلّمه على الجهاز. ينبغي للوالدين تحديث الجهاز واستخدام قفل الشاشة. إذا احتاجت ميزة مستقبلية إلى جمع معلومات شخصية عن الطفل أو مشاركتها، فسنحدّث هذه السياسة ونطلب إذن الوالدين عند الحاجة قبل تفعيلها. وسنحدّث التاريخ أعلاه عند تغيير السياسة، ونقدّم إشعارًا داخل التطبيق بالتغييرات المهمة.',
+  'Privacy questions or requests': 'استفسارات أو طلبات الخصوصية', 'A parent or guardian can contact ABC Friends at:': 'يمكن للوالد أو الوصي التواصل مع أصدقاء الأبجدية عبر:',
+  'stars ·': 'نجوم ·', 'ABC Friends · Version 1.0.0': 'أصدقاء الأبجدية · الإصدار 1.0.0',
+  'You have explored every letter. Revisit a favorite together!': 'لقد استكشفت جميع الحروف. عُد إلى حرفك المفضّل مع أحد الكبار!',
+  'Resetting progress does not cancel a store subscription or purchase.': 'إعادة ضبط التقدّم لا تلغي اشتراكًا أو عملية شراء من المتجر.',
+  'Child profile and activity stay on this device.': 'يبقى ملف الطفل الشخصي ونشاطه على هذا الجهاز.',
+  'No child account, precise location, contacts, recordings, camera access, behavioral ads or chat. Learning and progress work offline. Purchases and family settings are behind the Parent Gate.': 'لا يوجد حساب للطفل أو تحديد دقيق للموقع أو وصول إلى جهات الاتصال أو تسجيلات أو كاميرا، ولا إعلانات سلوكية أو محادثات. تعمل الأنشطة التعليمية وحفظ التقدّم دون إنترنت. وتتطلب المشتريات وإعدادات العائلة اجتياز بوابة الوالدين.',
+});
+
+/**
+ * Shared source-copy catalog for all currently translated UI. Keep this as the
+ * single coverage baseline when adding copy or a locale. Locale maps can still
+ * contain language-specific variants, but every source string in this catalog
+ * should have an entry in each supported locale.
+ */
+export const translationCatalog: readonly string[] = Array.from(new Set([
+  ...Object.keys(korean),
+  ...Object.keys(koreanWords),
+  ...Object.keys(koreanColorShapeNames),
+  ...Object.keys(urdu),
+  ...Object.keys(naturalUrduTranslations),
+  ...Object.keys(wordTranslations),
+  ...Object.keys(arabicWords),
+  ...Object.keys(arabicColorShapeNames),
+]));
+
+const localeTranslations: Record<Exclude<AppLanguage, 'en'>, Record<string, string>> = {
+  ar: { ...arabic, ...arabicWords, ...arabicColorShapeNames },
+  ur: { ...urdu, ...naturalUrduTranslations, ...wordTranslations },
+  ko: { ...korean, ...koreanWords, ...koreanColorShapeNames },
+};
+
+export function getMissingTranslationKeys(language: AppLanguage): string[] {
+  if (language === 'en') return [];
+  const translations = localeTranslations[language];
+  return translationCatalog.filter(key => !translations[key]);
+}
+
+export function getTranslationCoverage(language: AppLanguage): { translated: number; total: number; percent: number; missing: string[] } {
+  const missing = getMissingTranslationKeys(language);
+  const total = translationCatalog.length;
+  return { translated: total - missing.length, total, percent: total ? Math.round(((total - missing.length) / total) * 100) : 100, missing };
+}
+
+function translateTextValue(value: string, language: AppLanguage): string {
   if (language === 'en') return value;
+  if (language === 'ar') {
+    const leading = value.match(/^\s*/)?.[0] ?? '';
+    const trailing = value.match(/\s*$/)?.[0] ?? '';
+    const key = value.trim();
+    const arabicDigits = (number: string) => number.replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+    const exact = arabic[key] ?? arabicWords[key] ?? arabicColorShapeNames[key];
+    if (exact) return `${leading}${exact}${trailing}`;
+    const factsTitle = key.match(/^(?:Fun|Interesting) facts about (.+)$/);
+    if (factsTitle) return `${leading}حقائق ممتعة عن ${arabicWords[factsTitle[1]] ?? arabic[factsTitle[1]] ?? factsTitle[1]}${trailing}`;
+    const letter = key.match(/^Letter ([A-Z])$/);
+    if (letter) return `الحرف ${letter[1]}`;
+    const hear = key.match(/^Hear (.+)$/);
+    if (hear) return `استمع إلى ${arabic[hear[1]] ?? hear[1]}`;
+    const find = key.match(/^Find the letter ([A-Z])$/);
+    if (find) return `ابحث عن الحرف ${find[1]}`;
+    const canFind = key.match(/^Can you find the letter ([A-Z])\?$/);
+    if (canFind) return `هل يمكنك العثور على الحرف ${canFind[1]}؟`;
+    const balloon = key.match(/^Pop the balloon with the letter ([A-Z])$/);
+    if (balloon) return `افقع البالون الذي يحمل الحرف ${balloon[1]}`;
+    const namedAnimal = key.match(/^Tap the animal called (.+)$/);
+    if (namedAnimal) return `اضغط على ${arabicWords[namedAnimal[1]] ?? namedAnimal[1]}`;
+    const animalSound = key.match(/^Hear the sound of (.+)$/);
+    if (animalSound) return `استمع إلى صوت ${arabicWords[animalSound[1]] ?? animalSound[1]}`;
+    const feed = key.match(/^Can you feed (.+)\?$/);
+    if (feed) return `هل تستطيع إطعام ${arabicWords[feed[1]] ?? feed[1]}؟`;
+    const tapFeed = key.match(/^Tap (\d+) (.+)!$/);
+    if (tapFeed) return `اضغط لإطعامه ${tapFeed[1]} من ${arabicWords[tapFeed[2]] ?? tapFeed[2]}!`;
+    const homeQuestion = key.match(/^Where does (.+) live\?$/);
+    if (homeQuestion) return `أين يعيش ${arabicWords[homeQuestion[1]] ?? homeQuestion[1]}؟`;
+    const homeAnswer = key.match(/^Yes! The (.+) lives in the (.+)\.$/);
+    if (homeAnswer) return `أحسنت! يعيش ${arabicWords[homeAnswer[1]] ?? homeAnswer[1]} في ${arabicWords[homeAnswer[2]] ?? homeAnswer[2]}.`;
+    const fullAnimal = key.match(/^Hooray! (.+) is full!$/);
+    if (fullAnimal) return `رائع! شبع ${arabicWords[fullAnimal[1]] ?? fullAnimal[1]}!`;
+    const colorAnnouncement = key.match(/^That’s (.+)! (🌈|✨)$/);
+    if (colorAnnouncement) return `هذا هو اللون ${arabicWords[colorAnnouncement[1]] ?? colorAnnouncement[1]}! ${colorAnnouncement[2]}`;
+    const friendProgress = key.match(/^FRIEND (\d+) OF (\d+)$/);
+    if (friendProgress) return `الصديق ${arabicDigits(friendProgress[1])} من ${arabicDigits(friendProgress[2])}`;
+    const plate = key.match(/^Plate: (\d+) of (\d+)$/);
+    if (plate) return `الطبق: ${arabicDigits(plate[1])} من ${arabicDigits(plate[2])}`;
+    const count = key.match(/^(\d+) of (\d+)$/);
+    if (count) return `${arabicDigits(count[1])} من ${arabicDigits(count[2])}`;
+    const stars = key.match(/^(\d+) stars$/);
+    if (stars) {
+      const amount = Number(stars[1]);
+      const remainder = amount % 100;
+      const noun = amount === 0 ? 'نجوم' : remainder === 1 ? 'نجمة واحدة' : remainder === 2 ? 'نجمتان' : remainder >= 3 && remainder <= 10 ? 'نجوم' : 'نجمة';
+      return `${arabicDigits(stars[1])} ${noun}`;
+    }
+    return value;
+  }
   if (language === 'ko') {
     const leading = value.match(/^\s*/)?.[0] ?? '';
     const trailing = value.match(/\s*$/)?.[0] ?? '';
@@ -871,8 +1199,16 @@ export function translateText(value: string, language: AppLanguage): string {
   return value;
 }
 
+export function localizeDigits(value: string, language: AppLanguage): string {
+  return language === 'ar' ? value.replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]) : value;
+}
+
+export function translateText(value: string, language: AppLanguage): string {
+  return localizeDigits(translateTextValue(value, language), language);
+}
+
 export function isRTL(language: AppLanguage): boolean {
-  return languageMetadata[language].direction === 'rtl';
+  return language === 'ar' || languageMetadata[language].direction === 'rtl';
 }
 
 export function speechLocale(language: AppLanguage): string {
@@ -880,11 +1216,13 @@ export function speechLocale(language: AppLanguage): string {
 }
 
 export function translateLearningWord(value: string, language: AppLanguage): string {
+  if (language === 'ar') return arabicWords[value] ?? value;
   if (language === 'ko') return koreanWords[value] ?? value;
   return language === 'ur' ? wordTranslations[value] ?? urdu[value] ?? value : value;
 }
 
 export function translateColorShapeName(value: string, language: AppLanguage): string {
+  if (language === 'ar') return arabicColorShapeNames[value] ?? translateText(value, language);
   if (language === 'ko') return koreanColorShapeNames[value] ?? value;
   return translateText(value, language);
 }

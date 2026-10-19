@@ -63,7 +63,7 @@ export default function AnimalHomes() {
       <Text style={{ fontSize: 17, fontWeight: '900', color: '#5A7483' }}>Where does this friend live?</Text>
       <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', alignItems: 'stretch', justifyContent: 'space-between', gap: 14 }}>
       <View style={{ width: landscape ? '30%' : '100%', padding: 14, borderRadius: 30, backgroundColor: '#DDF4E8', alignItems: 'center', justifyContent: 'center', gap: landscape ? 5 : 10 }}>
-        <Text style={{ fontSize: 13, fontWeight: '900', color: '#577666' }}>FRIEND {index + 1} OF {rounds.length}</Text>
+        <Text style={{ fontSize: 13, fontWeight: '900', color: '#577666' }}>{translateText(`FRIEND ${index + 1} OF ${rounds.length}`, state.language)}</Text>
         <View accessible accessibilityLabel={translateText(round.animal, state.language)} style={{ height: landscape ? 84 : 116, alignItems: 'center', justifyContent: 'center' }}>
           <AnimalIllustration name={round.animal} emoji={round.emoji} size={landscape ? 70 : 96} />
         </View>
