@@ -48,10 +48,17 @@ export default function Home() {
           </View>
           <Text style={{ fontSize: 34 }}>➡️</Text>
         </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/teach-lion')} style={({ pressed }) => ({ width: '100%', minHeight: 78, backgroundColor: '#DDF4FF', borderRadius: 25, padding: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, transform: [{ scale: pressed ? 0.98 : 1 }] })}>
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={{ fontSize: 17, fontWeight: '900', color: colors.ink }}>Teach the Lion!</Text>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#42667A' }}>He makes silly mistakes. Can you help?</Text>
+          </View>
+          <Text translate={false} style={{ fontSize: 31 }}>🦁 🎓</Text>
+        </Pressable>
         <GooglePlayDownloadButton />
       </View>
       <View style={{ width: landscape ? '60%' : '100%' }}>
-        <SectionTitle>Pick a game to play</SectionTitle><View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{activities.map((item, index) => <ActivityTile key={item.id} index={index} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
+        <SectionTitle>Choose an activity</SectionTitle><View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{activities.map((item, index) => <ActivityTile key={item.id} index={index} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
         <View style={{ flexDirection: 'row', width: '100%', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}><Text style={{ fontSize: 12, color: colors.muted, fontWeight: '700' }}>Grown-ups only area</Text><Pressable onPress={() => router.push('/parent-gate')} style={{ padding: 13, backgroundColor: '#fff', borderRadius: 17 }}><Text style={{ fontSize: 15, fontWeight: '900', color: colors.ink }}>👨‍👩‍👧 Parent</Text></Pressable></View>
       </View>
     </View>
