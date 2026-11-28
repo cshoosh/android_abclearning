@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { router } from 'expo-router';
 import { Text } from '../components/AppText';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
@@ -27,13 +28,13 @@ const lessonPacks = [
 ] as const;
 
 export default function TeachTheLion() {
-  const { voice, language, reward } = useAppStore();
+  const { voice, language, reward, premium } = useAppStore();
   const [round, setRound] = useState(0);
   const [runNumber, setRunNumber] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
   const [soundFriend, setSoundFriend] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
-  const lessons = lessonPacks[runNumber % lessonPacks.length];
+  const lessons = lessonPacks[premium ? runNumber % lessonPacks.length : 0];
   const question = lessons[round];
 
   const choose = (animal: string) => {
@@ -62,8 +63,9 @@ export default function TeachTheLion() {
         <View style={{ width: '100%', maxWidth: 620, flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, borderRadius: 34, backgroundColor: storybook.leaf, borderWidth: 3, borderColor: storybook.outline, gap: 15 }}>
           <AnimalIllustration name="Lion" emoji="🦁" size={148} />
           <View style={{ paddingHorizontal: 19, paddingVertical: 12, borderRadius: 24, backgroundColor: storybook.paper, borderWidth: 3, borderColor: storybook.outline }}><Text style={{ fontSize: 27, fontWeight: '900', color: storybook.ink, textAlign: 'center' }}>You taught Lion!</Text></View>
-          <Text style={{ fontSize: 16, lineHeight: 23, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>Lion learned three letters because you helped. Your new friend is waiting for another lesson!</Text>
-          <BigButton label="Teach again" emoji="🧑‍🏫" color="#FFD34F" onPress={() => { setRound(0); setAnswer(null); setRunNumber(value => value + 1); setFinished(false); }} />
+          <Text style={{ fontSize: 16, lineHeight: 23, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>Lion learned three letters because you helped. {premium ? 'A new lesson pack is ready!' : 'You can play these free lessons again.'}</Text>
+          <BigButton label={premium ? 'Try another lesson pack' : 'Play free lessons again'} emoji="🧑‍🏫" color="#FFD34F" onPress={() => { setRound(0); setAnswer(null); if (premium) setRunNumber(value => value + 1); setFinished(false); }} />
+          {!premium && <BigButton label="Unlock 6 more lessons" emoji="🔒" color={storybook.paper} onPress={() => router.push('/parent-gate?next=premium')} />}
         </View>
       ) : (
         <>

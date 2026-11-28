@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { router } from 'expo-router';
 import { Text } from '../components/AppText';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { BigButton, Header, Screen } from '../components/ui';
@@ -21,7 +22,7 @@ const treasures = [
 ] as const;
 
 export default function StoryMaker() {
-  const { voice, language, reward } = useAppStore();
+  const { voice, language, reward, premium } = useAppStore();
   const [friend, setFriend] = useState<string | null>(null);
   const [place, setPlace] = useState<typeof places[number] | null>(null);
   const [treasure, setTreasure] = useState<typeof treasures[number] | null>(null);
@@ -48,14 +49,21 @@ export default function StoryMaker() {
         {step === 0 && <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 9 }}>
           {friends.map(name => {
             const animal = animals.find(item => item.name === name)!;
-            return <ChoiceCard key={name} label={name} emoji={animal.emoji} onPress={() => setFriend(name)} />;
+            const locked = !premium && friends.indexOf(name) >= 3;
+            return <ChoiceCard key={name} label={name} emoji={animal.emoji} locked={locked} onPress={() => locked ? router.push('/parent-gate?next=premium') : setFriend(name)} />;
           })}
         </View>}
         {step === 1 && <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 9 }}>
-          {places.map(item => <ChoiceCard key={item.name} label={item.name.replace('the ', '')} emoji={item.emoji} onPress={() => setPlace(item)} />)}
+          {places.map((item, index) => {
+            const locked = !premium && index > 0;
+            return <ChoiceCard key={item.name} label={item.name.replace('the ', '')} emoji={item.emoji} locked={locked} onPress={() => locked ? router.push('/parent-gate?next=premium') : setPlace(item)} />;
+          })}
         </View>}
         {step === 2 && <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 9 }}>
-          {treasures.map(item => <ChoiceCard key={item.name} label={item.name} emoji={item.emoji} onPress={() => setTreasure(item)} />)}
+          {treasures.map((item, index) => {
+            const locked = !premium && index > 0;
+            return <ChoiceCard key={item.name} label={item.name} emoji={item.emoji} locked={locked} onPress={() => locked ? router.push('/parent-gate?next=premium') : setTreasure(item)} />;
+          })}
         </View>}
 
         {step === 3 && friend && place && treasure && (
@@ -77,9 +85,10 @@ export default function StoryMaker() {
   );
 }
 
-function ChoiceCard({ label, emoji, onPress }: { label: string; emoji: string; onPress: () => void }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={({ pressed }) => ({ width: '47%', minHeight: 116, padding: 10, borderRadius: 25, borderWidth: 3, borderColor: storybook.outline, backgroundColor: storybook.paper, alignItems: 'center', justifyContent: 'center', gap: 5, transform: [{ scale: pressed ? 0.95 : 1 }], shadowColor: storybook.outline, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.18, shadowRadius: 0, elevation: 3 })}>
-    {animals.some(item => item.name === label) ? <AnimalIllustration name={label} emoji={emoji} size={60} /> : <Text translate={false} style={{ fontSize: 42 }}>{emoji}</Text>}
+function ChoiceCard({ label, emoji, locked = false, onPress }: { label: string; emoji: string; locked?: boolean; onPress: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={locked ? `${label}, Premium choice. Ask a grown-up to unlock.` : label} onPress={onPress} style={({ pressed }) => ({ width: '47%', minHeight: 116, padding: 10, borderRadius: 25, borderWidth: 3, borderColor: storybook.outline, backgroundColor: storybook.paper, alignItems: 'center', justifyContent: 'center', gap: 5, transform: [{ scale: pressed ? 0.95 : 1 }], shadowColor: storybook.outline, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.18, shadowRadius: 0, elevation: 3 })}>
+    {locked ? <Text translate={false} style={{ fontSize: 42 }}>🔒</Text> : animals.some(item => item.name === label) ? <AnimalIllustration name={label} emoji={emoji} size={60} /> : <Text translate={false} style={{ fontSize: 42 }}>{emoji}</Text>}
     <Text style={{ fontSize: 13, lineHeight: 17, fontWeight: '900', color: storybook.ink, textAlign: 'center' }}>{label}</Text>
+    {locked && <Text style={{ fontSize: 10, fontWeight: '900', color: '#8A6B13' }}>PREMIUM</Text>}
   </Pressable>;
 }

@@ -27,7 +27,7 @@ export default function ParentGate() {
       timer.current = null;
       setReady(true);
       unlock();
-      router.replace(next === 'voice-settings' ? '/parent-settings' : '/parent');
+      router.replace(next === 'voice-settings' ? '/parent-settings' : next === 'premium' ? '/parent-premium' : '/parent');
     }, 3000);
   }
 
