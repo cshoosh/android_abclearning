@@ -1,5 +1,5 @@
 import { Text } from '../components/AppText';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { ParentPage } from '../components/ParentPage';
@@ -23,6 +23,8 @@ export default function Premium() {
   const [loadError, setLoadError] = useState('');
   const [reviewerCode, setReviewerCode] = useState('');
   const [reviewerCodeError, setReviewerCodeError] = useState('');
+  const [holdingPurchase, setHoldingPurchase] = useState(false);
+  const purchaseHoldTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const configured = isPurchaseConfigured();
   const trialHoursLeft = state.premiumTrialEndsAt
     ? Math.max(1, Math.ceil((state.premiumTrialEndsAt - Date.now()) / (60 * 60 * 1000)))
@@ -39,6 +41,9 @@ export default function Premium() {
       if (active) setLoading(false);
     });
     return () => { active = false; };
+  }, []);
+  useEffect(() => () => {
+    if (purchaseHoldTimer.current) clearTimeout(purchaseHoldTimer.current);
   }, []);
 
   async function buy() {
@@ -86,6 +91,22 @@ export default function Premium() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function startPurchaseHold() {
+    if (!lifetimePurchase || busy || purchaseHoldTimer.current) return;
+    setHoldingPurchase(true);
+    purchaseHoldTimer.current = setTimeout(() => {
+      purchaseHoldTimer.current = null;
+      setHoldingPurchase(false);
+      void buy();
+    }, 1800);
+  }
+
+  function cancelPurchaseHold() {
+    if (purchaseHoldTimer.current) clearTimeout(purchaseHoldTimer.current);
+    purchaseHoldTimer.current = null;
+    setHoldingPurchase(false);
   }
 
   return (
@@ -145,7 +166,18 @@ export default function Premium() {
           {!!loadError && !loading ? <Text accessibilityLiveRegion="polite" style={{ fontSize: 13, color: '#8A4C3E', textAlign: 'center' }}>{loadError}</Text> : null}
           {lifetimePurchase && configured ? (
             <>
-              <BigButton label={busy ? 'Please wait…' : `Unlock forever · ${lifetimePurchase.price}`} emoji="💎" onPress={() => void buy()} color="#FFD34F" />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={translateText(busy ? 'Please wait…' : `Press and hold to continue to Google Play · ${lifetimePurchase.price}`, state.language)}
+                accessibilityState={{ disabled: busy, busy: holdingPurchase || busy }}
+                disabled={busy}
+                onPressIn={startPurchaseHold}
+                onPressOut={cancelPurchaseHold}
+                style={{ minHeight: 66, width: '100%', paddingHorizontal: 18, borderRadius: 26, backgroundColor: holdingPurchase ? '#F5BF3E' : '#FFD34F', alignItems: 'center', justifyContent: 'center', opacity: busy ? 0.6 : 1, borderWidth: 2, borderColor: '#E4B52F' }}
+              >
+                <Text style={{ fontSize: 16, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{busy ? 'Please wait…' : holdingPurchase ? 'Keep holding…' : `💎  Hold to continue · ${lifetimePurchase.price}`}</Text>
+              </Pressable>
+              <Text style={{ fontSize: 12, color: '#687B89', textAlign: 'center', lineHeight: 18 }}>A grown-up must hold to open Google Play checkout. Google Play asks you to confirm the purchase before charging.</Text>
               <Text style={{ fontSize: 12, color: '#687B89', textAlign: 'center', lineHeight: 18 }}>
                 One payment through Google Play unlocks Premium for this account. No renewal or recurring charge. The store shows the final price before you confirm.
               </Text>

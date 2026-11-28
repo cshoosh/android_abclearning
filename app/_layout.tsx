@@ -39,7 +39,10 @@ export default function RootLayout() {
   },[]);
   useEffect(()=>{
     const refreshTrial=()=>useAppStore.getState().refreshPremiumTrial();
-    const appStateListener=NativeAppState.addEventListener('change',state=>{if(state==='active')refreshTrial();});
+    const appStateListener=NativeAppState.addEventListener('change',state=>{
+      if(state==='active') refreshTrial();
+      else useAppStore.getState().lockParent();
+    });
     const timer=setInterval(refreshTrial,60_000);
     return()=>{appStateListener.remove();clearInterval(timer);};
   },[]);
