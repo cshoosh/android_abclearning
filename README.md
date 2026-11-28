@@ -6,7 +6,7 @@ An offline-first, toddler-friendly alphabet and animal learning app for Android 
 
 - Expo SDK 57 / React Native 0.86 / TypeScript strict mode
 - Expo Router, Reanimated runtime, Expo SQLite, Expo Speech, Zustand
-- A one-time Google Play Premium unlock through RevenueCat; Google Mobile Ads is limited to an Android parent-dashboard banner
+- A one-time Google Play Premium unlock through RevenueCat
 - ESLint, Prettier and Jest
 
 ## Run the app
@@ -28,7 +28,7 @@ npm test
 
 ## Activities
 
-ABC lessons A–Z, generous finger tracing, 26 animal cards, find-the-letter, letter/animal matching, colors and shapes, three mini-game modes, Count & Feed, Animal Homes, Memory Match, a daily three-step adventure, local stars/stickers, and parent progress/settings. Daily adventures rotate through available letters, run offline, and save completion on-device. The free/premium limits apply to alphabet, tracing, animals, mini-game modes, and stickers. A one-time Premium purchase unlocks the full learning library and removes the parent-dashboard ad. See [the interactivity research note](docs/INTERACTIVITY_RESEARCH.md) for the design rationale.
+ABC lessons A–Z, generous finger tracing, 26 animal cards, find-the-letter, letter/animal matching, colors and shapes, three mini-game modes, Count & Feed, Animal Homes, Memory Match, a daily three-step adventure, local stars/stickers, and parent progress/settings. Daily adventures rotate through available letters, run offline, and save completion on-device. The free/premium limits apply to alphabet, tracing, animals, mini-game modes, and stickers. A one-time Premium purchase unlocks the full learning library. See [the interactivity research note](docs/INTERACTIVITY_RESEARCH.md) for the design rationale.
 
 ## Android and tablet
 
@@ -36,22 +36,17 @@ The route layout supports portrait and landscape. The home activities flow into 
 
 ## Environment configuration
 
-Copy `.env.example` to `.env` to configure production purchases and advertising:
+Copy `.env.example` to `.env` to configure production purchases:
 
 ```env
 EXPO_PUBLIC_REVENUECAT_ANDROID_API_KEY=
-EXPO_PUBLIC_ADS_ENABLED=true
 ```
 
-Only the RevenueCat public Android SDK key belongs in the mobile app. Never add a RevenueCat secret key or Google Play service-account key. Leave the RevenueCat key empty until the Play products and RevenueCat offering are configured; the purchase screen will not fake or grant access. Set `EXPO_PUBLIC_ADS_ENABLED=false` to disable ads.
+Only the RevenueCat public Android SDK key belongs in the mobile app. Never add a RevenueCat secret key or Google Play service-account key. Leave the RevenueCat key empty until the Play products and RevenueCat offering are configured; the purchase screen will not fake or grant access.
 
 ## Purchases
 
-The app reads the active lifetime product from Google Play through RevenueCat, displays the localized launch price and regular price, verifies entitlement, restores purchases, and removes the parent-dashboard ad after Premium is active. The launch and standard products are configured in Play and attached to the same RevenueCat entitlement. The Play Console's Pakistan price charming currently sets the entered PKR 999/1,299 amounts to PKR 1,000/1,300 at checkout. Real billing requires a custom Android development build or Play test build; Expo Go cannot make purchases. The app always shows Google Play's configured localized price.
-
-## Advertising
-
-Google Mobile Ads is limited to Android, with a single banner shown only after the Parent Gate in the Parent Dashboard. Child learning, tracing and gameplay remain ad-free; no ad-watched rewards or full-screen formats are used. Development and preview builds use Google's test banner unit; production builds use the configured AdMob banner unit. Requests use child-directed / under-age-of-consent treatment, G content rating and non-personalized settings, and fail closed when consent is unavailable. The Android Advertising ID permission is blocked; Google may still process IP address, ad interactions, diagnostics and other device/account identifiers. Complete AdMob consent-message and ad-review controls, confirm ad blocking categories, update store disclosures and finish legal review before release. A native development build is required; Expo Go cannot load the ads SDK.
+The app reads the active lifetime product from Google Play through RevenueCat, displays the localized launch price and regular price, verifies entitlement, and restores purchases. The launch and standard products are configured in Play and attached to the same RevenueCat entitlement. The Play Console's Pakistan price charming currently sets the entered PKR 999/1,299 amounts to PKR 1,000/1,300 at checkout. Real billing requires a custom Android development build or Play test build; Expo Go cannot make purchases. The app always shows Google Play's configured localized price.
 
 ## Audio and graphics
 
@@ -59,7 +54,7 @@ The app uses the device’s text-to-speech voices for letters, words and animal 
 
 ## Privacy
 
-No child registration, camera, recording, location, contacts, social features or behavioral analytics. Child progress stays on-device. Google Mobile Ads receives Android ad requests only in the parent dashboard while Premium is inactive. Google Play and RevenueCat process adult one-time purchases, verification and restore; they receive no child nickname, profile or learning progress. See [docs/PRIVACY_ARCHITECTURE.md](docs/PRIVACY_ARCHITECTURE.md) and the [ABC Friends Privacy Policy](docs/PRIVACY_POLICY.md). Add the publisher’s legal name, postal address and telephone contact, confirm provider settings, and complete legal review and store disclosures before release.
+No child registration, camera, recording, location, contacts, social features or behavioral analytics. Child progress stays on-device. Google Play and RevenueCat process adult one-time purchases, verification and restore; they receive no child nickname, profile or learning progress. See [docs/PRIVACY_ARCHITECTURE.md](docs/PRIVACY_ARCHITECTURE.md) and the [ABC Friends Privacy Policy](docs/PRIVACY_POLICY.md). Add the publisher’s legal name, postal address and telephone contact, confirm provider settings, and complete legal review and store disclosures before release.
 
 ## Production launch checklist
 

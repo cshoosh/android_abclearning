@@ -1,5 +1,11 @@
 # Animal sound credits
 
+## Count & Feed effects
+
+`feed-eat.mp3` was generated locally with ComfyUI and ACE-Step 1.5 Turbo on November 28, 2026, trimmed to 1.3 seconds and encoded as mono MP3. Prompt: “A short cute cartoon eating sound effect: two gentle crunchy munches followed by a tiny satisfied lip-smack, soft and friendly for a preschool game, dry clean recording, no speech, no background music, no reverberation.” Tags: sound effect, cartoon, playful, cute, isolated, close-up, no music.
+
+`feed-miss.mp3` was generated in the same setup and trimmed to 0.8 seconds. Prompt: “An immediate, clearly audible single soft springy boing: start on the first instant with a rounded low wooden plunk, glide upward into a bright little xylophone pop, then quickly decay. One concise friendly wrong-answer cue, gentle and reassuring, no preceding silence, no voice, no music, no long tail.” Tags: sound effect, cartoon, game interface, short, immediate, single sound, playful, child-friendly.
+
 ## Original interface effects
 
 `ui-pop.mp3` (soft bubble-pop marimba sparkle) and `ui-success.mp3` (two-note win chime) were generated for ABC Friends with Stable Audio 3.0 on October 1, 2026. Both are original, short instrumental effects with no supplied samples; WAV downloads were encoded as 96 kbps MP3s. The app plays them for shared button taps, balloon/letter-bubble pops and earned activity rewards. Parents can turn interface effects off in Settings.

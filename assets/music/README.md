@@ -1,9 +1,27 @@
 # Background music
 
-`abc-friends-gentle-loop.mp3` is an original 30-second instrumental generated for ABC Friends with Stable Audio 3.0 on October 1, 2026. It uses soft marimba, wooden xylophone, pizzicato strings, light bell accents and a quiet pad. The app loops it at low volume when Music is enabled.
+`abc-friends-gentle-loop.mp3` is the in-app background theme. It is an original 30-second instrumental generated for ABC Friends with Stable Audio 3.0 on October 1, 2026. It uses soft marimba, wooden xylophone, pizzicato strings, light bell accents and a quiet pad. The app loops it at low volume when Music is enabled.
 
 The downloaded 44.1 kHz stereo WAV was encoded as a 128 kbps MP3 for a smaller offline app asset; no samples from existing songs were supplied or requested. Generation prompt:
 
 > Original gentle, playful instrumental background music for a preschool alphabet and animal learning app. Warm, calm, cheerful and encouraging. Soft marimba and wooden xylophone with light pizzicato strings, gentle bell accents and a subtle airy pad. Simple bright major-key melody, medium-slow pace around 85 BPM, even quiet energy throughout. Instrumental only: no vocals, lyrics or speech. Do not imitate or reference any existing song, artist, brand, character or franchise. Designed as a seamless 30-second loop with compatible beginning and ending, no abrupt changes, no loud hits and no fade to silence. Keep it soft and unobtrusive under children's learning activities.
 
 This file was generated through Stable Audio's hosted service on its free plan. Stability AI's current [commercial-use guidance](https://kb.stability.ai/knowledge-base/stable-audio-commerical-and-usage-licensing) permits generated tracks and sound effects to be embedded in mobile apps, including on the Free plan, subject to its Terms of Service and Acceptable Use Policy. A paid plan is not required for this embedded use. Keep this provenance and prompt record with the asset. Stability AI notes that users remain responsible for ensuring their use does not violate another party's rights; generated audio is not a guarantee against third-party claims.
+
+## Playful game theme
+
+`abc-friends-playful-theme-loop.mp3` plays quietly in the other game activities. Its source, `abc-friends-playful-theme.mp3`, is retained for provenance. The loop is an edited version of “Happy Orchestra for Animation” by JorisVermeer on Pixabay.
+
+Source: [Happy Orchestra for Animation by JorisVermeer](https://pixabay.com/music/cartoons-happy-orchestra-for-animation-426284/), downloaded October 20, 2026. The track is identified on Pixabay as AI-generated and free under the [Pixabay Content License](https://pixabay.com/service/license-summary/). Attribution is not required by the license; attribution is retained here for provenance. The track page did not show a Content ID registration notice at download time; check for claims if publishing it on YouTube.
+
+## Count & Feed music
+
+`count-feed-game-loop.mp3` was generated locally with ComfyUI and ACE-Step 1.5 Turbo on November 28, 2026. The 30-second output was shortened and crossfaded into a 23-second loop, then encoded to 128 kbps MP3. Prompt: “Bright, playful, gentle looping instrumental background music for a preschool counting game; simple steady pulse, cheerful marimba and xylophone counting-like notes, ukulele, soft handclaps, warm bass, clean child-friendly mix, no vocals, no speech, no abrupt ending.” Tags: instrumental, children, playful, educational, cheerful, marimba, ukulele, handclaps, light percussion.
+
+## ABC Friends intro theme
+
+`abc-friends-intro-theme.mp3` is an original 54-second instrumental theme generated locally in ComfyUI with ACE-Step 1.5 on October 29, 2026. It is a stereo 48 kHz MP3 in G major at 85 BPM, with marimba, wooden xylophone, pizzicato strings, warm bell accents and a soft pad. It contains no vocals or lyrics. The final intro mix keeps the music under the ComfyUI-generated teacher narration and fades it out at the end.
+
+Generation prompt:
+
+> Original cheerful, gentle instrumental theme for a preschool alphabet and animal-learning app. Soft marimba and wooden xylophone lead a bright, memorable major-key melody, supported by light pizzicato strings, tiny warm bell accents, and a quiet airy pad. Friendly and encouraging, playful but calm, medium-slow 85 BPM, steady even dynamics, uncluttered arrangement, no strong drums, no abrupt hits, no silence in the middle, with a soft resolved ending. Instrumental only: no voices, lyrics, or speech. Do not imitate or reference any existing song, artist, brand, character, or franchise.

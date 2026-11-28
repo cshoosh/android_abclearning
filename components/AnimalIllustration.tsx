@@ -12,7 +12,7 @@ const illustrations: Record<string, ImageSourcePropType> = {
   Hippo: require('../assets/animals/hippo.png'),
   Iguana: require('../assets/animals/iguana.png'),
   Jaguar: require('../assets/animals/jaguar.png'),
-  Lion: require('../assets/animals/lion.png'),
+  Lion: require('../assets/branding/lion-abc-transparent.png'),
   Koala: require('../assets/animals/koala.png'),
   Monkey: require('../assets/animals/monkey.png'),
   Newt: require('../assets/animals/newt.png'),
@@ -34,7 +34,7 @@ const illustrations: Record<string, ImageSourcePropType> = {
 export function AnimalIllustration({ name, emoji, size, opacity = 1 }: { name: string; emoji: string; size: number; opacity?: number }) {
   const image = illustrations[name];
   if (image) {
-    return <Image source={image} resizeMode="contain" style={{ width: size * (name === 'Lion' ? 1.25 : 1.5), height: size * (name === 'Lion' ? 1.25 : 1), opacity, ...(name === 'Lion' ? { borderRadius: size * 0.38, backgroundColor: '#FFF0B5' } : {}) }} />;
+    return <Image source={image} resizeMode="contain" style={{ width: size * (name === 'Lion' ? 1.25 : 1.5), height: size * (name === 'Lion' ? 1.25 : 1), opacity }} />;
   }
   return <Text style={{ fontSize: size, opacity }}>{emoji}</Text>;
 }

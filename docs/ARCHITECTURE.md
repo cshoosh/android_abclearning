@@ -9,7 +9,7 @@ ABC Friends is a single Expo Router application. The child experience works with
 - `data/`: shared alphabet, animal, color, shape, and activity content.
 - `domain/`: content access, parent gate threshold, reward collection, and responsive grid rules.
 - `store/`: Zustand state for local screen updates and user actions.
-- `services/`: local saving, speech, one-time Google Play purchases, and parent-only ads.
+- `services/`: local saving, speech, and one-time Google Play purchases.
 
 ## Data and privacy boundary
 
@@ -23,5 +23,4 @@ Expo SDK 57, React Native 0.86, TypeScript strict mode, Expo Router, SQLite, Rea
 
 - `services/purchases.ts` uses Google Play Billing via RevenueCat. Premium access comes only from the RevenueCat-verified `premium_access` entitlement; local SQLite can never grant it.
 - `services/audio.ts` uses the device's text-to-speech engine; licensed animal audio and background music are not bundled.
-- `services/ads.ts` configures child-directed, G-rated, non-personalized Google Mobile Ads requests and gates initialization on consent. A banner is mounted only in the parent-gated Android dashboard.
-- `config/app.ts` centralizes environment flags. Advertising stays off.
+- `config/app.ts` centralizes environment flags.

@@ -1,6 +1,6 @@
 import { Text } from '../components/AppText';
 import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { BigButton, Header, Screen } from '../components/ui';
 import { getLearningLetters, getSpokenLearningWord, getSpokenLetterName } from '../data/learningLetters';
@@ -12,9 +12,12 @@ import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition } from 'react-n
 import { translateLearningWord, translateText } from '../localization';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { animals } from '../data/content';
+import { LETTER_PROMO_VIDEO_IDS } from '../data/letterPromoVideos';
+import { WebView } from 'react-native-webview';
 
 export default function Learn() {
   const [index, setIndex] = useState(0);
+  const [video, setVideo] = useState<{ id: string; title: string } | null>(null);
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const premium = useAppStore(state => state.premium);
@@ -23,6 +26,10 @@ export default function Learn() {
   const alphabet = getLearningLetters(language);
   const item = alphabet[index];
   const locked = !canAccessLetter(index, premium);
+  const promoVideoId = LETTER_PROMO_VIDEO_IDS[item.upper];
+  const openPromoVideo = () => {
+    if (promoVideoId) setVideo({ id: promoVideoId, title: `Letter ${item.upper} video` });
+  };
 
   useEffect(() => {
     const key = language === 'ur' ? `ur:${item.upper}` : item.upper;
@@ -34,6 +41,7 @@ export default function Learn() {
     {locked ? <Animated.View entering={FadeInDown.duration(220)} layout={LinearTransition.duration(180)} style={{ width: '100%', minHeight: 370, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF1C7', borderRadius: 30, padding: 26, gap: 14 }}>
       <Text style={{ fontSize: 72 }}>🔒</Text><Text style={{ fontSize: 25, fontWeight: '900', color: colors.ink, textAlign: 'center' }}>More letters are waiting!</Text>
       <Text style={{ fontSize: 16, color: colors.muted, textAlign: 'center' }}>Ask a grown-up to open the Parent area.</Text>
+      {promoVideoId && <BigButton label={`Watch the Letter ${item.upper} video`} emoji="▶️" small color="#DFF3FC" onPress={openPromoVideo} />}
       <BigButton label="For grown-ups" emoji="👨‍👩‍👧" onPress={() => router.push('/parent-gate')} />
     </Animated.View> : <Animated.View key={index} entering={FadeIn.duration(180)} exiting={FadeOut.duration(100)} layout={LinearTransition.duration(180)} style={{ width: '100%', alignItems: 'center', gap: 14 }}>
       <View style={{ width: '100%', minHeight: landscape ? Math.min(265, height - 150) : width > 650 ? 420 : 365, borderRadius: 36, backgroundColor: '#FFF1C7', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', paddingVertical: landscape ? 8 : 14 }}>
@@ -57,6 +65,7 @@ export default function Learn() {
         </Pressable>}
         <Text style={{ fontSize: 12, fontWeight: '700', color: colors.muted, marginTop: 8 }}>Tap a letter, picture or animal friend</Text>
       </View>
+      {promoVideoId && <BigButton label={`Watch the Letter ${item.upper} video`} emoji="▶️" small color="#DFF3FC" onPress={openPromoVideo} />}
       <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <BigButton label="Back" emoji="⬅️" color="#DFF3FC" onPress={() => setIndex(Math.max(0, index - 1))} />
         <Pressable accessibilityRole="button" accessibilityLabel={translateText('Hear this letter and word again', language)} onPress={() => speak(`${getSpokenLetterName(item, language)}. ${getSpokenLearningWord(item.word, language)}.`, true, language)} style={{ width: 58, height: 58, borderRadius: 25, backgroundColor: colors.green, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 29 }}>🔊</Text></Pressable>
@@ -72,5 +81,45 @@ export default function Learn() {
         const letterLocked = !canAccessLetter(n, premium);
         return <Pressable key={letter.upper} accessibilityRole="button" accessibilityLabel={translateText(letterLocked ? `Unlock letter ${letter.upper}` : `Letter ${letter.upper}`, language)} onPress={() => letterLocked ? router.push('/parent-gate') : setIndex(n)} style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: n === index ? colors.yellow : '#fff', alignItems: 'center', justifyContent: 'center', opacity: letterLocked ? 0.72 : 1 }}><Text style={{ fontWeight: '900', color: colors.ink }}>{letterLocked ? '🔒' : letter.upper}</Text></Pressable>;
       })}</View>}
+    <Modal visible={video !== null} transparent animationType="fade" statusBarTranslucent onRequestClose={() => setVideo(null)}>
+      <View style={styles.videoBackdrop}>
+        <Pressable accessibilityRole="button" accessibilityLabel={translateText('Close', language)} onPress={() => setVideo(null)} style={StyleSheet.absoluteFill} />
+        <View style={[styles.videoPanel, { width: Math.min(width - 32, 760) }]}>
+          <View style={styles.videoHeader}>
+            <Text style={styles.videoTitle}>{video?.title}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={translateText('Close', language)} onPress={() => setVideo(null)} style={styles.videoClose}><Text style={styles.videoCloseText}>✕</Text></Pressable>
+          </View>
+          {video && <View style={styles.videoFrame}>
+            <WebView
+              key={video.id}
+              source={Platform.OS === 'web'
+                ? { uri: `https://www.youtube-nocookie.com/embed/${video.id}?playsinline=1&autoplay=1&rel=0` }
+                : {
+                    html: `<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body style="margin:0;background:#000"><iframe title="ABC Friends video" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${video.id}?playsinline=1&autoplay=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%"></iframe></body></html>`,
+                    baseUrl: 'https://com.abckids.learning/',
+                  }}
+              style={styles.webView}
+              allowsFullscreenVideo
+              mediaPlaybackRequiresUserAction={false}
+              javaScriptEnabled
+              domStorageEnabled
+              allowsInlineMediaPlayback
+              originWhitelist={['*']}
+            />
+          </View>}
+        </View>
+      </View>
+    </Modal>
   </Screen>;
 }
+
+const styles = StyleSheet.create({
+  videoBackdrop: { flex: 1, backgroundColor: 'rgba(20, 40, 55, 0.72)', alignItems: 'center', justifyContent: 'center', padding: 16 },
+  videoPanel: { backgroundColor: '#FFF9E9', borderRadius: 24, padding: 12, gap: 10, overflow: 'hidden' },
+  videoHeader: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 6 },
+  videoTitle: { fontSize: 18, fontWeight: '900', color: colors.ink },
+  videoClose: { width: 42, height: 42, borderRadius: 15, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  videoCloseText: { fontSize: 18, fontWeight: '900', color: colors.ink },
+  videoFrame: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000', borderRadius: 16, overflow: 'hidden' },
+  webView: { flex: 1, backgroundColor: '#000' },
+});

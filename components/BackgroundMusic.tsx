@@ -1,21 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { usePathname } from 'expo-router';
 import { useAppStore } from '../store/useAppStore';
 
-const music = require('../assets/music/abc-friends-gentle-loop.mp3');
+const defaultMusic = require('../assets/music/abc-friends-gentle-loop.mp3');
+const countingMusic = require('../assets/music/count-feed-game-loop.mp3');
+const gameMusic = require('../assets/music/abc-friends-playful-theme-loop.mp3');
+const gameRoutes = new Set(['/find-letter', '/matching', '/games', '/animal-homes', '/memory', '/celebrate']);
 
 export function BackgroundMusic() {
   const hydrated = useAppStore(state => state.hydrated);
   const enabled = useAppStore(state => state.music && state.onboarded);
-  const player = useAudioPlayer(music, { updateInterval: 1000 });
-  const status = useAudioPlayerStatus(player);
+  const pathname = usePathname();
+  const defaultPlayer = useAudioPlayer(defaultMusic, { updateInterval: 1000 });
+  const countingPlayer = useAudioPlayer(countingMusic, { updateInterval: 1000 });
+  const gamePlayer = useAudioPlayer(gameMusic, { updateInterval: 1000 });
+  const defaultStatus = useAudioPlayerStatus(defaultPlayer);
+  const countingStatus = useAudioPlayerStatus(countingPlayer);
+  const gameStatus = useAudioPlayerStatus(gamePlayer);
   const [isForeground, setIsForeground] = useState(AppState.currentState === 'active');
+  const lastMusicContext = useRef<string | null>(null);
+  const musicContext = pathname === '/counting' ? 'counting' : gameRoutes.has(pathname) ? 'game' : 'default';
 
   useEffect(() => {
-    player.loop = true;
-    player.volume = 0.16;
-  }, [player]);
+    defaultPlayer.loop = true;
+    defaultPlayer.volume = 0.16;
+    countingPlayer.loop = true;
+    countingPlayer.volume = 0.16;
+    gamePlayer.loop = true;
+    gamePlayer.volume = 0.16;
+  }, [defaultPlayer, countingPlayer, gamePlayer]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', nextState => {
@@ -26,12 +41,36 @@ export function BackgroundMusic() {
   }, []);
 
   useEffect(() => {
-    if (hydrated && enabled && isForeground && status.isLoaded) {
-      player.play();
-    } else {
-      player.pause();
+    const selectedPlayer = musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
+    const isLoaded = musicContext === 'counting' ? countingStatus.isLoaded : musicContext === 'game' ? gameStatus.isLoaded : defaultStatus.isLoaded;
+    for (const player of [defaultPlayer, countingPlayer, gamePlayer]) {
+      if (player !== selectedPlayer) player.pause();
     }
-  }, [enabled, hydrated, isForeground, player, status.isLoaded]);
+    if (hydrated && enabled && isForeground && isLoaded) {
+      // A player that has reached its end may remain paused at the end position
+      // on some Android builds. Restart the selected theme when returning to a route.
+      if (lastMusicContext.current !== musicContext) {
+        lastMusicContext.current = musicContext;
+        void selectedPlayer.seekTo(0).then(() => {
+          const current = useAppStore.getState();
+          if (current.music && current.onboarded && AppState.currentState === 'active') selectedPlayer.play();
+        }).catch(() => undefined);
+      } else {
+        selectedPlayer.play();
+      }
+    } else {
+      selectedPlayer.pause();
+    }
+  }, [enabled, hydrated, isForeground, musicContext, defaultPlayer, countingPlayer, gamePlayer, defaultStatus.isLoaded, countingStatus.isLoaded, gameStatus.isLoaded]);
+
+  useEffect(() => {
+    const selectedPlayer = musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
+    const selectedStatus = musicContext === 'counting' ? countingStatus : musicContext === 'game' ? gameStatus : defaultStatus;
+    if (!selectedStatus.didJustFinish || !hydrated || !enabled || !isForeground) return;
+    void selectedPlayer.seekTo(0).then(() => {
+      if (useAppStore.getState().music && useAppStore.getState().onboarded) selectedPlayer.play();
+    }).catch(() => undefined);
+  }, [countingPlayer, countingStatus.didJustFinish, defaultPlayer, defaultStatus.didJustFinish, enabled, gamePlayer, gameStatus.didJustFinish, hydrated, isForeground, musicContext]);
 
   return null;
 }

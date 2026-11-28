@@ -6,19 +6,16 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal",
-      "env": { "EXPO_PUBLIC_ADS_MODE": "test" }
+      "distribution": "internal"
     },
     "preview": {
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_ADS_MODE": "test" },
       "android": {
         "buildType": "apk"
       }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_ADS_MODE": "production" },
       "android": {
         "buildType": "app-bundle"
       }

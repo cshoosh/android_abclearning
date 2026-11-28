@@ -1,8 +1,8 @@
 # ABC Friends Privacy Policy
 
-**Last updated: October 13, 2026**
+**Last updated: October 25, 2026**
 
-ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.
+ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. ABC Friends does not show ads. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.
 
 ## 1. About this policy
 
@@ -20,15 +20,14 @@ When voice is on, the device can speak letters and words aloud. ABC Friends does
 
 ## 4. Service providers and sharing
 
-ABC Friends does not sell children’s information or share a child’s nickname, avatar, or learning progress. To provide app features, process adult purchases, and keep services safe and reliable, service providers may handle limited information about the app and device, approximate location, ad interactions, or errors. ABC Friends does not link this information to a child’s profile or progress.
+ABC Friends does not sell children’s information or share a child’s nickname, avatar, or learning progress. To provide app features, process adult purchases, and keep services safe and reliable, service providers may handle limited information about the app and device or errors. ABC Friends does not link this information to a child’s profile or progress.
 
 If a parent contacts us, we receive the email address and message so we can reply. We may share information when required by law or when necessary to protect someone’s safety, the app, or our legal rights. App stores and device providers may separately process information under their own privacy policies.
 
-## 5. Purchases and advertising
+## 5. Purchases
 
 An adult may make a one-time Premium purchase through the app store. The store handles payment details and shares purchase status so Premium can be unlocked or restored. ABC Friends does not receive card or bank details. The purchase does not renew automatically. Existing subscribers may keep Premium through any period they have already paid for; the store manages any related renewal or cancellation. During a limited launch offer, eligible users in Pakistan may receive a three-day Premium preview. It ends automatically, takes no payment, and does not renew.
 
-On Android, a non-personalized ad may appear only in the parent area while Premium is inactive. It does not appear in children’s activities and does not offer a reward for watching. The advertising provider may handle limited information, such as approximate location, ad interactions, or service errors, to show and protect ads.
 
 ## 6. Keeping and deleting information
 

@@ -4,7 +4,7 @@ Android purchases use Google Play Billing through RevenueCat's native SDK and se
 
 ## Product decision
 
-- Sell one non-consumable, one-time Premium unlock for the full learning library and removal of the parent-dashboard ad. The product does not auto-renew.
+- Sell one non-consumable, one-time Premium unlock for the full learning library. The product does not auto-renew.
 - Standard Pakistan price is PKR 1,299 and launch price is PKR 999. Google Play price charming currently rounds these to PKR 1,300 and PKR 1,000 in the buyer-facing checkout. The app uses store-returned prices so it never advertises an amount different from checkout.
 - RevenueCat does not apply Google Play discount offers to one-time products. Keep a regular product and a lower-priced launch product attached to the same entitlement, and switch the current offering when the promotion ends.
 - Existing buyers of the previous subscription product keep access while RevenueCat reports the same entitlement as active. Do not remove or detach the legacy subscription product from `premium_access` while existing customers may still be active.

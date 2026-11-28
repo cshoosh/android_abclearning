@@ -12,6 +12,7 @@ import { LionMascot } from '../../components/LionMascot';
 import { AnimalIllustration } from '../../components/AnimalIllustration';
 import { GooglePlayDownloadButton } from '../../components/GooglePlayDownloadButton';
 import { translateText } from '../../localization';
+import { IntroVideo } from '../../components/IntroVideo';
 
 export default function Home() {
   const state = useAppStore();
@@ -22,9 +23,9 @@ export default function Home() {
   const avatarAnimal = avatarOptions.find(animal => animal.emoji === state.avatar);
   if (!state.hydrated) return <Screen><LionMascot size={84} /><Text style={{ fontSize: 22, fontWeight: '900' }}>Getting our jungle ready…</Text></Screen>;
   if (!state.onboarded) return <Screen scroll={false}><LanguageSwitcher /><View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', width: '100%', gap: 22 }}>
-    {page === 1 || page === 2 ? avatarAnimal ? <AnimalIllustration name={avatarAnimal.name} emoji={avatarAnimal.emoji} size={108} /> : <Text style={{ fontSize: 88 }}>{state.avatar}</Text> : <LionMascot size={124} />}
+    {page === 0 ? <IntroVideo language={state.language} /> : avatarAnimal ? <AnimalIllustration name={avatarAnimal.name} emoji={avatarAnimal.emoji} size={108} /> : <Text style={{ fontSize: 88 }}>{state.avatar}</Text>}
     <Text style={{ fontSize: 34, fontWeight: '900', color: colors.ink, textAlign: 'center' }}>{page === 0 ? "Let’s Learn!" : page === 1 ? 'Choose a friend' : 'Sound on?'}</Text>
-    <Text style={{ fontSize: 17, color: colors.muted, textAlign: 'center', fontWeight: '700' }}>{page === 0 ? 'A happy little world of letters and animals.' : page === 1 ? 'Pick an animal to be your little buddy.' : 'You can change this later with a grown-up.'}</Text>
+    <Text style={{ fontSize: 17, color: colors.muted, textAlign: 'center', fontWeight: '700' }}>{page === 0 ? 'A happy little world of letters and animals. Tap the speaker to watch quietly.' : page === 1 ? 'Pick an animal to be your little buddy.' : 'You can change this later with a grown-up.'}</Text>
     {page === 1 && <AvatarPicker selectedAvatar={state.avatar} onSelect={avatar => state.patch({ avatar })} />}
     {page === 2 && <View style={{ flexDirection: 'row', gap: 12 }}><BigButton label="Sound on" emoji="🔊" onPress={() => state.patch({ voice: true, music: true, effects: true })} color={colors.green} /><BigButton label="Sound off" emoji="🔇" onPress={() => state.patch({ voice: false, music: false, effects: false })} color="#D9EAF2" /></View>}
     <BigButton label={page < 2 ? 'Next' : 'Let’s play!'} emoji={page < 2 ? '✨' : '🎉'} onPress={() => page < 2 ? setPage(page + 1) : state.patch({ onboarded: true })} color={colors.yellow} attention />

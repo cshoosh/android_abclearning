@@ -7,12 +7,16 @@ const popSound = require('../assets/sounds/ui-pop.mp3');
 const successSound = require('../assets/sounds/ui-success.mp3');
 const bubblePopSound = require('../assets/sounds/bubble-pop.wav');
 const balloonPopSound = require('../assets/sounds/balloon-pop.wav');
+const feedSound = require('../assets/sounds/feed-eat.mp3');
+const feedMissSound = require('../assets/sounds/feed-miss.mp3');
 
 export function UiSoundEffects() {
   const popPlayer = useAudioPlayer(popSound);
   const successPlayer = useAudioPlayer(successSound);
   const bubblePopPlayer = useAudioPlayer(bubblePopSound);
   const balloonPopPlayer = useAudioPlayer(balloonPopSound);
+  const feedPlayer = useAudioPlayer(feedSound);
+  const feedMissPlayer = useAudioPlayer(feedMissSound);
   const enabled = useAppStore(state => state.hydrated && state.effects);
   const stars = useAppStore(state => state.stars);
   const hydrated = useAppStore(state => state.hydrated);
@@ -23,7 +27,9 @@ export function UiSoundEffects() {
     successPlayer.loop = false;
     bubblePopPlayer.loop = false;
     balloonPopPlayer.loop = false;
-  }, [popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer]);
+    feedPlayer.loop = false;
+    feedMissPlayer.loop = false;
+  }, [popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer, feedPlayer, feedMissPlayer]);
 
   useEffect(() => subscribeUiSounds(sound => {
     const state = useAppStore.getState();
@@ -34,12 +40,12 @@ export function UiSoundEffects() {
         ? successPlayer
         : sound === 'bubble-pop'
           ? bubblePopPlayer
-          : balloonPopPlayer;
-    player.volume = sound === 'pop' ? 0.28 : sound === 'success' ? 0.38 : 0.55;
+          : sound === 'balloon-pop' ? balloonPopPlayer : sound === 'feed' ? feedPlayer : feedMissPlayer;
+    player.volume = sound === 'pop' ? 0.28 : sound === 'success' ? 0.38 : sound === 'feed' || sound === 'feed-miss' ? 0.3 : 0.55;
     void player.seekTo(0).catch(() => undefined);
     const current = useAppStore.getState();
     if (current.hydrated && current.effects) player.play();
-  }), [popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer]);
+  }), [popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer, feedPlayer, feedMissPlayer]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -66,8 +72,10 @@ export function UiSoundEffects() {
       successPlayer.pause();
       bubblePopPlayer.pause();
       balloonPopPlayer.pause();
+      feedPlayer.pause();
+      feedMissPlayer.pause();
     }
-  }, [enabled, popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer]);
+  }, [enabled, popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer, feedPlayer, feedMissPlayer]);
 
   return null;
 }
