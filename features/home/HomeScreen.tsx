@@ -62,6 +62,13 @@ export default function Home() {
           </View>
           <Text translate={false} style={{ fontSize: 31 }}>📖 ✨</Text>
         </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/animal-band')} style={({ pressed }) => ({ width: '100%', minHeight: 78, backgroundColor: '#D9F0DE', borderRadius: 25, padding: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, transform: [{ scale: pressed ? 0.98 : 1 }] })}>
+          <View style={{ flex: 1, gap: 3 }}>
+            <Text style={{ fontSize: 17, fontWeight: '900', color: colors.ink }}>Animal Band</Text>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: '#42667A' }}>Make a song with your animal friends.</Text>
+          </View>
+          <Text translate={false} style={{ fontSize: 31 }}>🎵 🐸</Text>
+        </Pressable>
         <GooglePlayDownloadButton />
       </View>
       <View style={{ width: landscape ? '60%' : '100%' }}>
