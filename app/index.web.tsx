@@ -127,7 +127,7 @@ export default function WelcomePage() {
                 <Text style={styles.parentCopy}>No child account is needed. Learning progress stays on the device, and parent settings sit behind a parent gate. Children can play learning activities without ads.</Text>
                 <ActionLink href="/play" label="Start exploring ABC Friends" primary />
               </View>
-              <View style={styles.parentArt}><Text style={styles.parentStars}>✦ ✦ ✦</Text><Image source={require('../assets/branding/lion-abc-transparent.png')} style={styles.lionImage} resizeMode="contain" accessibilityLabel="ABC Friends lion with alphabet blocks" /><Text style={styles.parentArtCaption}>Learn • Trace • Play</Text></View>
+              <View style={styles.parentArt}><Text style={styles.parentStars}>✦ ✦ ✦</Text><Image source={require('../assets/animals/lion.png')} style={styles.lionImage} resizeMode="contain" accessibilityLabel="ABC Friends friendly lion mascot" /><Text style={styles.parentArtCaption}>Learn • Trace • Play</Text></View>
             </View>
 
             <View style={styles.bottomCta}>

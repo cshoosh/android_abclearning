@@ -17,7 +17,7 @@ const files = {
   tracing: 'assets/play-store/screenshots/04-trace-letters-screen.png',
   animals: 'assets/play-store/screenshots/06-animal-friends-screen.png',
   games: 'assets/play-store/screenshots/03-colors-shapes.png',
-  lion: 'assets/branding/lion-abc-transparent.png',
+  lion: 'assets/animals/lion.png',
   heroLion: 'assets/branding/lion-abc-transparent.png',
   rabbit: 'assets/animals/rabbit.png',
   elephant: 'assets/animals/elephant.png',

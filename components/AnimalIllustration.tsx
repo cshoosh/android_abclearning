@@ -12,7 +12,7 @@ const illustrations: Record<string, ImageSourcePropType> = {
   Hippo: require('../assets/animals/hippo.png'),
   Iguana: require('../assets/animals/iguana.png'),
   Jaguar: require('../assets/animals/jaguar.png'),
-  Lion: require('../assets/branding/lion-abc-transparent.png'),
+  Lion: require('../assets/animals/lion.png'),
   Koala: require('../assets/animals/koala.png'),
   Monkey: require('../assets/animals/monkey.png'),
   Newt: require('../assets/animals/newt.png'),

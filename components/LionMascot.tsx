@@ -2,7 +2,7 @@ import { Image } from 'react-native';
 import { useAppStore } from '../store/useAppStore';
 import { translateText } from '../localization';
 
-const lionIllustration = require('../assets/branding/lion-abc-transparent.png');
+const lionIllustration = require('../assets/animals/lion.png');
 
 export function LionMascot({ size = 118, opacity = 1 }: { size?: number; opacity?: number }) {
   const language = useAppStore(state => state.language);
