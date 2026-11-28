@@ -43,6 +43,7 @@ export default function AnimalBand() {
     if (sequence.length < 3 || playback) return;
     if (!celebrated) reward('animal-band');
     setCelebrated(true);
+    setSound(null);
     setPlayback({ items: [...sequence], index: 0 });
     speak('Here comes your animal band!', voice, language);
   };
