@@ -23,7 +23,7 @@ These short MP3s are bundled with the app so animal calls play without a network
 
 ## Animal Band rhythm chops
 
-The Animal Band uses short 0.42-second excerpts from the six bundled animal calls above. They are normalized, faded, and kept as separate offline samples so the app can layer them on an eight-step rhythm grid at different tempos. Recreate them with `node scripts/create-animal-band-samples.mjs`.
+The Animal Band uses short 0.42-second excerpts from the clearest/loudest part of the six bundled animal calls above. They are compressed, normalized, faded, and kept as separate offline samples. Its kick, snare, and hi-hat samples are synthesized locally from a falling sine tone and filtered noise; the app layers these with animal calls on an eight-step grid at different tempos. No microphone or hosted generation service is used. Recreate all nine samples with `node scripts/create-animal-band-samples.mjs`.
 
 | App asset | Source and creator | License |
 | --- | --- | --- |

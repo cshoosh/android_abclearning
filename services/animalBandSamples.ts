@@ -5,4 +5,7 @@ export const animalBandSamples: Record<string, number> = {
   Frog: require('../assets/sounds/band/frog.mp3'),
   Bear: require('../assets/sounds/band/bear.mp3'),
   Zebra: require('../assets/sounds/band/zebra.mp3'),
+  Kick: require('../assets/sounds/band/kick.mp3'),
+  Snare: require('../assets/sounds/band/snare.mp3'),
+  Hat: require('../assets/sounds/band/hat.mp3'),
 };

@@ -21,6 +21,11 @@ const bandFriends = [
 const tempos = [88, 108, 128] as const;
 const beatCount = 8;
 const maxBars = 2;
+const drumTracks = [
+  { name: 'Kick', emoji: '🥁', pattern: [true, false, false, false, true, false, false, false] },
+  { name: 'Snare', emoji: '🪘', pattern: [false, false, true, false, false, false, true, false] },
+  { name: 'Hat', emoji: '✨', pattern: [true, true, true, true, true, true, true, true] },
+] as const;
 
 export default function AnimalBand() {
   const { reward, premium, effects } = useAppStore();
@@ -29,6 +34,7 @@ export default function AnimalBand() {
   const [tempo, setTempo] = useState<number>(108);
   const [playhead, setPlayhead] = useState(-1);
   const [playing, setPlaying] = useState(false);
+  const [drumsOn, setDrumsOn] = useState(true);
   const [triggers, setTriggers] = useState<Record<string, number>>({});
   const [ready, setReady] = useState<string[]>([]);
   const [celebrated, setCelebrated] = useState(false);
@@ -37,10 +43,12 @@ export default function AnimalBand() {
   const grooveRef = useRef(groove);
   const tempoRef = useRef(tempo);
   const playingRef = useRef(false);
+  const drumsOnRef = useRef(drumsOn);
 
   selectedRef.current = selected;
   grooveRef.current = groove;
   tempoRef.current = tempo;
+  drumsOnRef.current = drumsOn;
 
   const markReady = useCallback((name: string) => {
     setReady(current => current.includes(name) ? current : [...current, name]);
@@ -55,6 +63,11 @@ export default function AnimalBand() {
       selectedRef.current.forEach(name => {
         if (grooveRef.current[name]?.[beat]) next[name] = (next[name] ?? 0) + 1;
       });
+      if (drumsOnRef.current) {
+        drumTracks.forEach(track => {
+          if (track.pattern[beat]) next[track.name] = (next[track.name] ?? 0) + 1;
+        });
+      }
       return next;
     });
 
@@ -95,7 +108,7 @@ export default function AnimalBand() {
   };
 
   function startGroove() {
-    if (selected.length < 2 || playing || !selected.every(name => ready.includes(name)) || !selected.some(name => groove[name]?.some(Boolean))) return;
+    if (!allReady || playing || !selected.some(name => groove[name]?.some(Boolean))) return;
     if (!celebrated) reward('animal-band');
     setCelebrated(true);
     playingRef.current = true;
@@ -118,12 +131,13 @@ export default function AnimalBand() {
   }
 
   const visibleFriends = bandFriends.filter((_, index) => premium || index < 3);
-  const allReady = selected.length >= 2 && selected.every(name => ready.includes(name));
+  const allReady = selected.length >= 2 && selected.every(name => ready.includes(name)) && (!drumsOn || drumTracks.every(track => ready.includes(track.name)));
 
   return (
     <Screen>
       <Header title="Animal Band" />
-      {visibleFriends.map(friend => <AnimalBandVoice key={friend.name} animalName={friend.name} source={animalBandSamples[friend.name]} trigger={triggers[friend.name] ?? 0} volume={effects ? 0.68 : 0} onReady={markReady} />)}
+      {visibleFriends.map(friend => <AnimalBandVoice key={friend.name} animalName={friend.name} source={animalBandSamples[friend.name]} trigger={triggers[friend.name] ?? 0} volume={effects ? 0.82 : 0} onReady={markReady} />)}
+      {drumTracks.map(track => <AnimalBandVoice key={track.name} animalName={track.name} source={animalBandSamples[track.name]} trigger={triggers[track.name] ?? 0} volume={effects ? track.name === 'Hat' ? 0.18 : 0.42 : 0} onReady={markReady} />)}
       <View style={{ width: '100%', maxWidth: 760, gap: 13 }}>
         <View style={{ alignItems: 'center', padding: 17, borderRadius: 30, backgroundColor: storybook.lilac, borderWidth: 3, borderColor: storybook.outline, gap: 5 }}>
           <Text translate={false} style={{ fontSize: 32 }}>🎵  🎶  🎵</Text>
@@ -149,6 +163,9 @@ export default function AnimalBand() {
               {tempos.map(value => <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: tempo === value }} onPress={() => setTempo(value)} style={{ paddingHorizontal: 9, paddingVertical: 6, borderRadius: 14, backgroundColor: tempo === value ? storybook.sun : '#FFFFFF' }}><Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{value}</Text></Pressable>)}
             </View>
           </View>
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: drumsOn }} onPress={() => setDrumsOn(value => !value)} style={{ alignSelf: 'flex-start', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 14, backgroundColor: drumsOn ? '#E6E0FF' : '#E9EDF2' }}>
+            <Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{drumsOn ? '🥁 Beat kit on · Kick + snare + hats' : '🥁 Beat kit off'}</Text>
+          </Pressable>
           {selected.map(name => {
             const friend = bandFriends.find(item => item.name === name)!;
             return <View key={name} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
