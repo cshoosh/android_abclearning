@@ -21,6 +21,10 @@ Stable Audio output terms, commercial registration and attribution requirements 
 
 These short MP3s are bundled with the app so animal calls play without a network connection. The Commons MP3 files are format transcodes of the recordings linked below; their audio content is otherwise unedited. The app stops longer calls after about 3.5 seconds.
 
+## Animal Band rhythm chops
+
+The Animal Band uses short 0.42-second excerpts from the six bundled animal calls above. They are normalized, faded, and kept as separate offline samples so the app can layer them on an eight-step rhythm grid at different tempos. Recreate them with `node scripts/create-animal-band-samples.mjs`.
+
 | App asset | Source and creator | License |
 | --- | --- | --- |
 | `lion.mp3` | [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg), தகவலுழவன் | Public domain, released by author |

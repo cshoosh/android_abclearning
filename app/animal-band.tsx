@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { Text } from '../components/AppText';
 import { AnimalIllustration } from '../components/AnimalIllustration';
-import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
+import { AnimalBandVoice } from '../components/AnimalBandVoice';
 import { BigButton, Header, Screen } from '../components/ui';
-import { speak } from '../services/audio';
+import { generateAnimalGroove, type AnimalGroove } from '../domain/animalBand';
 import { useAppStore } from '../store/useAppStore';
 import { storybook } from '../theme/tokens';
+import { animalBandSamples } from '../services/animalBandSamples';
 
 const bandFriends = [
   { name: 'Lion', emoji: '🦁', color: '#FFE497' },
@@ -17,76 +18,158 @@ const bandFriends = [
   { name: 'Bear', emoji: '🐻', color: '#F1DCCB' },
   { name: 'Zebra', emoji: '🦓', color: '#E8F1ED' },
 ] as const;
+const tempos = [88, 108, 128] as const;
+const beatCount = 8;
+const maxBars = 2;
 
 export default function AnimalBand() {
-  const { voice, language, reward, premium } = useAppStore();
-  const [sequence, setSequence] = useState<string[]>([]);
-  const [sound, setSound] = useState<{ name: string; id: number } | null>(null);
-  const [playback, setPlayback] = useState<{ items: string[]; index: number } | null>(null);
+  const { reward, premium, effects } = useAppStore();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [groove, setGroove] = useState<AnimalGroove>({});
+  const [tempo, setTempo] = useState<number>(108);
+  const [playhead, setPlayhead] = useState(-1);
+  const [playing, setPlaying] = useState(false);
+  const [triggers, setTriggers] = useState<Record<string, number>>({});
+  const [ready, setReady] = useState<string[]>([]);
   const [celebrated, setCelebrated] = useState(false);
-  const playbackFriend = playback ? bandFriends.find(item => item.name === playback.items[playback.index]) : null;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const selectedRef = useRef(selected);
+  const grooveRef = useRef(groove);
+  const tempoRef = useRef(tempo);
+  const playingRef = useRef(false);
 
-  useEffect(() => {
-    if (!playback) return;
-    const timer = setTimeout(() => {
-      setPlayback(current => current && current.index + 1 < current.items.length
-        ? { ...current, index: current.index + 1 }
-        : null);
-    }, 1800);
-    return () => clearTimeout(timer);
-  }, [playback]);
+  selectedRef.current = selected;
+  grooveRef.current = groove;
+  tempoRef.current = tempo;
 
-  const playFriend = (name: string) => {
-    setSound({ name, id: Date.now() });
-    setSequence(current => [...current.slice(-5), name]);
+  const markReady = useCallback((name: string) => {
+    setReady(current => current.includes(name) ? current : [...current, name]);
+  }, []);
+
+  const playStep = useCallback((step: number) => {
+    if (!playingRef.current) return;
+    const beat = step % beatCount;
+    setPlayhead(beat);
+    setTriggers(current => {
+      const next = { ...current };
+      selectedRef.current.forEach(name => {
+        if (grooveRef.current[name]?.[beat]) next[name] = (next[name] ?? 0) + 1;
+      });
+      return next;
+    });
+
+    if (step + 1 >= beatCount * maxBars) {
+      playingRef.current = false;
+      setPlaying(false);
+      setPlayhead(-1);
+      return;
+    }
+    timer.current = setTimeout(() => playStep(step + 1), 60_000 / tempoRef.current / 2);
+  }, []);
+
+  useEffect(() => () => {
+    playingRef.current = false;
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  const toggleFriend = (name: string) => {
+    if (playing) stopGroove();
+    const included = selected.includes(name);
+    const next = included ? selected.filter(item => item !== name) : [...selected, name];
+    setSelected(next);
+    setGroove(current => {
+      const updated = { ...current };
+      if (included) delete updated[name];
+      else updated[name] = generateAnimalGroove([name])[name];
+      return updated;
+    });
+    if (!included) setTriggers(current => ({ ...current, [name]: (current[name] ?? 0) + 1 }));
+    setCelebrated(false);
   };
-  const finish = () => {
-    if (sequence.length < 3 || playback) return;
+
+  const createGroove = () => {
+    const next = generateAnimalGroove(selected);
+    grooveRef.current = next;
+    setGroove(next);
+    setCelebrated(false);
+  };
+
+  function startGroove() {
+    if (selected.length < 2 || playing || !selected.every(name => ready.includes(name)) || !selected.some(name => groove[name]?.some(Boolean))) return;
     if (!celebrated) reward('animal-band');
     setCelebrated(true);
-    setSound(null);
-    setPlayback({ items: [...sequence], index: 0 });
-    speak('Here comes your animal band!', voice, language);
-  };
+    playingRef.current = true;
+    setPlaying(true);
+    playStep(0);
+  }
+
+  function stopGroove() {
+    playingRef.current = false;
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    setPlaying(false);
+    setPlayhead(-1);
+  }
+
+  function toggleBeat(name: string, beat: number) {
+    setGroove(current => ({ ...current, [name]: current[name].map((active, index) => index === beat ? !active : active) }));
+    grooveRef.current = { ...grooveRef.current, [name]: grooveRef.current[name].map((active, index) => index === beat ? !active : active) };
+    setCelebrated(false);
+  }
+
+  const visibleFriends = bandFriends.filter((_, index) => premium || index < 3);
+  const allReady = selected.length >= 2 && selected.every(name => ready.includes(name));
 
   return (
     <Screen>
       <Header title="Animal Band" />
-      {playbackFriend
-        ? <AnimalSoundPlayback key={`band-${playback?.index}-${playbackFriend.name}`} animalName={playbackFriend.name} enabled maxDurationMs={1750} />
-        : sound && <AnimalSoundPlayback key={sound.id} animalName={sound.name} enabled />}
-      <View style={{ width: '100%', maxWidth: 680, gap: 14 }}>
-        <View style={{ alignItems: 'center', padding: 18, borderRadius: 32, backgroundColor: storybook.lilac, borderWidth: 3, borderColor: storybook.outline, gap: 6 }}>
-          <Text translate={false} style={{ fontSize: 34 }}>🎵  🎶  🎵</Text>
-          <Text style={{ fontSize: 22, fontWeight: '900', color: storybook.ink }}>Make your own animal music!</Text>
-          <Text style={{ fontSize: 13, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>Tap friends to add their sounds to your band.</Text>
+      {visibleFriends.map(friend => <AnimalBandVoice key={friend.name} animalName={friend.name} source={animalBandSamples[friend.name]} trigger={triggers[friend.name] ?? 0} volume={effects ? 0.68 : 0} onReady={markReady} />)}
+      <View style={{ width: '100%', maxWidth: 760, gap: 13 }}>
+        <View style={{ alignItems: 'center', padding: 17, borderRadius: 30, backgroundColor: storybook.lilac, borderWidth: 3, borderColor: storybook.outline, gap: 5 }}>
+          <Text translate={false} style={{ fontSize: 32 }}>🎵  🎶  🎵</Text>
+          <Text style={{ fontSize: 22, fontWeight: '900', color: storybook.ink }}>Make a beat with animal sounds!</Text>
+          <Text style={{ fontSize: 13, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>Pick at least two friends. Then tap the beat dots or generate a groove.</Text>
         </View>
 
-        <View style={{ minHeight: 108, padding: 12, borderRadius: 25, backgroundColor: storybook.paper, borderWidth: 3, borderColor: storybook.outline, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 7 }}>
-          {sequence.length ? sequence.map((name, index) => {
-            const friend = bandFriends.find(item => item.name === name)!;
-            return <Pressable key={`${name}-${index}`} accessibilityRole="button" accessibilityLabel={`Remove ${name} from your band`} onPress={() => setSequence(current => current.filter((_, itemIndex) => itemIndex !== index))} style={{ width: 48, height: 55, borderRadius: 17, backgroundColor: friend.color, borderWidth: 2, borderColor: storybook.outline, alignItems: 'center', justifyContent: 'center' }}>
-              <Text translate={false} style={{ fontSize: 25 }}>{friend.emoji}</Text>
-            </Pressable>;
-          }) : <Text style={{ fontSize: 14, fontWeight: '800', color: '#657282', textAlign: 'center' }}>Your music stage is waiting for its first friend.</Text>}
-        </View>
-
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 9 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 8 }}>
           {bandFriends.map((friend, index) => {
             const locked = !premium && index >= 3;
-            return <Pressable key={friend.name} accessibilityRole="button" accessibilityLabel={locked ? `${friend.name}, Premium animal sound. Ask a grown-up to unlock.` : `Add ${friend.name} sound to your band`} onPress={() => locked ? router.push('/parent-gate?next=premium') : playFriend(friend.name)} style={({ pressed }) => ({ width: '30%', minHeight: 110, padding: 8, borderRadius: 24, backgroundColor: friend.color, borderWidth: 3, borderColor: storybook.outline, alignItems: 'center', justifyContent: 'center', gap: 2, transform: [{ scale: pressed ? 0.93 : 1 }], shadowColor: storybook.outline, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 0, elevation: 3 })}>
-              {locked ? <Text translate={false} style={{ fontSize: 46 }}>🔒</Text> : <AnimalIllustration name={friend.name} emoji={friend.emoji} size={62} />}
-              <Text style={{ fontSize: 12, fontWeight: '900', color: storybook.ink }}>{friend.name}</Text>
-              {locked && <Text style={{ fontSize: 9, fontWeight: '900', color: '#8A6B13' }}>PREMIUM</Text>}
+            const active = selected.includes(friend.name);
+            return <Pressable key={friend.name} accessibilityRole="button" accessibilityState={{ selected: active, disabled: locked }} accessibilityLabel={locked ? `${friend.name}, Premium animal sound. Ask a grown-up to unlock.` : `${active ? 'Remove' : 'Add'} ${friend.name} to your groove`} onPress={() => locked ? router.push('/parent-gate?next=premium') : toggleFriend(friend.name)} style={({ pressed }) => ({ width: '30%', minHeight: 94, padding: 7, borderRadius: 22, backgroundColor: active ? friend.color : storybook.paper, borderWidth: active ? 4 : 2, borderColor: active ? storybook.outline : '#D7DEE8', alignItems: 'center', justifyContent: 'center', gap: 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
+              {locked ? <Text translate={false} style={{ fontSize: 37 }}>🔒</Text> : <AnimalIllustration name={friend.name} emoji={friend.emoji} size={53} />}
+              <Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{friend.name}{locked ? ' · Premium' : active ? ' ✓' : ''}</Text>
             </Pressable>;
           })}
         </View>
 
-        <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 9 }}>
-          <BigButton label="Clear stage" emoji="🧹" color="#FFFFFF" onPress={() => { setSequence([]); setCelebrated(false); }} />
-          <BigButton label={playback ? 'Playing my band' : 'Play my band'} emoji={playback ? '🎵' : '🎉'} color={storybook.sun} onPress={finish} />
-        </View>
-        <Text style={{ fontSize: 12, fontWeight: '700', textAlign: 'center', color: '#657282' }}>{premium ? 'All six animal sounds are unlocked.' : 'Three animal sounds are free. Ask a grown-up to unlock the full band.'}{' '}{sequence.length < 3 ? `Add ${3 - sequence.length} more ${3 - sequence.length === 1 ? 'friend' : 'friends'} to finish your band.` : 'Tap a friend in your band to remove it, or add more sounds.'}</Text>
+        {selected.length > 0 && <View style={{ padding: 12, borderRadius: 24, backgroundColor: storybook.paper, borderWidth: 2, borderColor: storybook.outline, gap: 9 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <Text style={{ fontSize: 15, fontWeight: '900', color: storybook.ink }}>Your beat grid</Text>
+            <View style={{ flexDirection: 'row', gap: 5 }}>
+              {tempos.map(value => <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: tempo === value }} onPress={() => setTempo(value)} style={{ paddingHorizontal: 9, paddingVertical: 6, borderRadius: 14, backgroundColor: tempo === value ? storybook.sun : '#FFFFFF' }}><Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{value}</Text></Pressable>)}
+            </View>
+          </View>
+          {selected.map(name => {
+            const friend = bandFriends.find(item => item.name === name)!;
+            return <View key={name} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <Text style={{ width: 72, fontSize: 11, fontWeight: '900', color: storybook.ink }}>{friend.emoji} {name}</Text>
+              {Array.from({ length: beatCount }, (_, beat) => {
+                const active = Boolean(groove[name]?.[beat]);
+                const current = playhead === beat && playing;
+                return <Pressable key={beat} accessibilityRole="button" accessibilityLabel={`${name}, beat ${beat + 1}, ${active ? 'on' : 'off'}`} accessibilityState={{ checked: active }} onPress={() => toggleBeat(name, beat)} style={{ flex: 1, height: 25, borderRadius: 9, backgroundColor: current ? storybook.berry : active ? friend.color : '#E9EDF2', borderWidth: current ? 2 : 1, borderColor: storybook.outline }} />;
+              })}
+            </View>;
+          })}
+          <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginTop: 2 }}>
+            <BigButton small label="Clear stage" emoji="🧹" color="#FFFFFF" onPress={() => { if (playing) stopGroove(); setSelected([]); setGroove({}); setCelebrated(false); }} />
+            <BigButton small label="Surprise groove" emoji="✨" color={storybook.lilac} onPress={createGroove} />
+            <BigButton small label={playing ? 'Stop' : 'Play groove'} emoji={playing ? '⏹️' : '▶️'} color={storybook.sun} onPress={playing ? stopGroove : startGroove} />
+          </View>
+          {!allReady && <Text style={{ fontSize: 11, color: '#657282', textAlign: 'center' }}>Getting the sounds ready…</Text>}
+        </View>}
+
+        {!selected.length && <Text style={{ fontSize: 13, fontWeight: '800', textAlign: 'center', color: '#657282' }}>Three animal sounds are free. Premium opens all six sounds and more ways to mix.</Text>}
+        {selected.length > 0 && !premium && <Text style={{ fontSize: 11, fontWeight: '700', textAlign: 'center', color: '#657282' }}>Premium unlocks three more animal sounds for your grooves.</Text>}
       </View>
     </Screen>
   );
