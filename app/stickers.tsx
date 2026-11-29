@@ -7,6 +7,7 @@ import { BigButton, BottomSheet, Header, Screen } from '../components/ui';
 import { useAppStore } from '../store/useAppStore';
 import { translateText } from '../localization';
 import { AnimalIllustration } from '../components/AnimalIllustration';
+import { VisualAsset } from '../components/visualAssets';
 import { getStickerFact } from '../data/stickerFacts';
 import { shareCelebration } from '../services/sharing';
 
@@ -28,7 +29,7 @@ export default function Stickers() {
             <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: '700', color: '#5E7480', marginTop: 4 }}>Finish an activity to earn a star and a sticker reward.</Text>
           </View>
           <View style={{ minWidth: 64, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 18, backgroundColor: '#FFFFFF', alignItems: 'center' }}>
-            <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>⭐ {stars}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><VisualAsset emoji="⭐" size={22} /><Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>{stars}</Text></View>
           </View>
         </View>
         <View accessibilityRole="progressbar" accessibilityLabel={translateText('Sticker collection progress', language)} accessibilityValue={{ min: 0, max: visibleAnimals.length, now: earnedCount }} style={{ gap: 6 }}>
@@ -79,7 +80,7 @@ export default function Stickers() {
                 >
                   {earned
                     ? <Text translate={false} style={{ fontSize: 12, fontWeight: '900', color: '#244968' }}>{translateText('Interesting facts', language)}  ›</Text>
-                    : <Text style={{ fontSize: 12, fontWeight: '900', color: '#74858D' }}>🔒 {translateText('Collect sticker to unlock', language)}</Text>}
+                    : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><VisualAsset emoji="🔒" size={17} /><Text style={{ fontSize: 12, fontWeight: '900', color: '#74858D' }}>{translateText('Collect sticker to unlock', language)}</Text></View>}
                 </Pressable>
               </View>
             </View>

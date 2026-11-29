@@ -5,6 +5,7 @@ The app keeps English source text and language-specific copy in one place so scr
 ## Current languages
 
 - English (`en`): left-to-right interface and `en-US` speech.
+- Arabic (`ar`): right-to-left interface and `ar-SA` speech.
 - Urdu (`ur`): right-to-left interface and `ur-PK` speech.
 - Korean (`ko`): left-to-right interface and `ko-KR` speech.
 
@@ -18,4 +19,4 @@ Parents can open the language bottom sheet from Home (also available during onbo
 4. Add the locale code to the `expo-localization` `supportedLocales` list for iOS and Android in `app.json`.
 5. Add translation and metadata cases to `localization/localization.test.ts`, then review the app screens in that language, including parent forms, alerts, accessibility labels, and narrow layouts. The same language switch is available from Home and onboarding.
 
-New copy should go into the locale dictionary rather than being translated inline in a screen. Unknown strings intentionally fall back to English so an incomplete translation remains usable while it is being finished.
+New copy should go into the locale dictionary rather than being translated inline in a screen. When adding or changing wording, update all three non-English dictionaries and add regression cases for the exact source strings and any generated phrase variants. Use the `abckids-localization` skill for this workflow. Unknown strings intentionally fall back to English so an incomplete translation remains usable while it is being finished.

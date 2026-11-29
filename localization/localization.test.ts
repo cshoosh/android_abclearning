@@ -1,6 +1,6 @@
 import { isRTL, speechLocale, translateColorShapeName, translateLearningWord, translateText } from '.';
 import { alphabet, animals } from '../data/content';
-import { getLearningLetters } from '../data/learningLetters';
+import { getLearnScreenLetters, getLearningLetters } from '../data/learningLetters';
 import { createCountRounds, createAnimalHomeRounds, homeChoices } from '../data/playActivities';
 import { createMiniGameRound, miniGames } from '../domain/miniGames';
 import { colorsAndShapes } from '../data/content';
@@ -8,11 +8,144 @@ import { getColorShapeFact } from '../data/colorShapeFacts';
 import { getStickerFact } from '../data/stickerFacts';
 
 describe('language support', () => {
+  it('localizes the animal sound hint in every supported language', () => {
+    const copy = 'Tap an animal to hear its sound!';
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      expect(translateText(copy, language)).not.toBe(copy);
+    }
+  });
+
   it('keeps English as the safe fallback and translates Urdu interface strings', () => {
     expect(translateText('Animal Homes', 'en')).toBe('Animal Homes');
     expect(translateText('Animal Homes', 'ur')).toBe('جانوروں کے گھر');
     expect(translateText('🎵  Music', 'ur')).toBe('🎵  موسیقی');
     expect(translateText('A newly added English label', 'ur')).toBe('A newly added English label');
+  });
+
+  it('translates featured activity titles and subtitles in every supported language', () => {
+    const copy = [
+      'Let’s play!',
+      "Today's 5-minute adventure",
+      'Today’s 5-minute adventure',
+      'Animal Band',
+      'Make a song with your animal friends.',
+      'Build a Little Story',
+      'Pick a friend, a place, and a surprise.',
+    ];
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      for (const text of copy) {
+        expect(translateText(text, language)).not.toBe(text);
+      }
+    }
+  });
+
+  it('localizes the full Story Maker flow and generated story copy', () => {
+    const staticCopy = [
+      'Build a Little Story',
+      'You are the story maker!',
+      'Who is your story about?',
+      'Where will your friend go?',
+      'What will your friend find?',
+      'Your very own story is ready!',
+      'Read it again',
+      'Read my story',
+      'Make another story ✨',
+      'Make another story',
+      '‹ Back',
+      'PREMIUM',
+      'Sunny Garden',
+      'Rainbow Lake',
+      'Moonlit Jungle',
+      'a singing golden star',
+      'a tiny magic drum',
+      'a bright red balloon',
+    ];
+    const friends = ['Bear', 'Rabbit', 'Frog', 'Monkey', 'Zebra', 'Panda'];
+    const places = ['the Sunny Garden', 'the Rainbow Lake', 'the Moonlit Jungle'];
+    const treasures = ['a singing golden star', 'a tiny magic drum', 'a bright red balloon'];
+
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      for (const text of staticCopy) expect(translateText(text, language)).not.toBe(text);
+      expect(translateText('Rainbow Lake, Premium choice. Ask a grown-up to unlock.', language)).not.toMatch(/^Rainbow Lake/);
+      for (const friend of friends) {
+        for (const place of places) {
+          for (const treasure of treasures) {
+            const story = `One bright day, ${friend} went to ${place}. There, ${friend} found ${treasure}! They shared the surprise with their friends, and everyone danced all the way home.`;
+            expect(translateText(story, language)).not.toBe(story);
+          }
+        }
+      }
+    }
+  });
+
+  it('translates featured sections, Teach the Lion copy, and Animal Band guidance', () => {
+    const copy = [
+      'Featured activities',
+      'All activities',
+      'FEATURED ACTIVITY',
+      'Teach the Lion!',
+      'He makes silly mistakes. Can you help?',
+      'Try again',
+      'Next lesson',
+      'Finish lesson',
+      'You taught Lion!',
+      'Try another lesson pack',
+      'Play free lessons again',
+      'Unlock 6 more lessons',
+      'Lion learned three letters because you helped. A new lesson pack is ready!',
+      'Lion learned three letters because you helped. You can play these free lessons again.',
+      'You are a wonderful teacher! Lion learned three new letters.',
+      'Make a beat with animal sounds!',
+      'Pick at least two friends. Then tap the beat dots or generate a groove.',
+      'Three animal sounds are free. Premium opens all six sounds and more ways to mix.',
+      'Your beat grid',
+      'Beat kit on · Kick + snare + hats',
+      'Beat kit off',
+      'Clear stage',
+      'Surprise groove',
+      'Play groove',
+      'Stop',
+      'Premium unlocks three more animal sounds for your grooves.',
+    ];
+    const dynamicCopy = [
+      'CHAPTER 3',
+      'B is for Lion?',
+      'Lion made a silly mistake! Tap the friend whose name starts with B.',
+      "That's right! C is for Cat! 🎉",
+      'Good try! Look for the friend whose name starts with Z.',
+      'Good try! Find the animal whose name starts with Z.',
+      'You taught me! B is for Bear.',
+    ];
+
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      for (const text of [...copy, ...dynamicCopy]) {
+        expect(translateText(text, language)).not.toBe(text);
+      }
+    }
+
+    expect(translateText('Teach the Lion!', 'ur')).toBe('Lion کو سکھائیں!');
+    expect(translateText('B is for Lion?', 'ur')).toBe('کیا Lion حرف B سے شروع ہوتا ہے؟');
+    expect(translateText("That's right! C is for Cat! 🎉", 'ur')).toBe('بالکل درست! Cat حرف C سے شروع ہوتا ہے! 🎉');
+    expect(translateText('You taught me! B is for Bear.', 'ur')).toBe('آپ نے مجھے سکھایا! Bear حرف B سے شروع ہوتا ہے۔');
+  });
+
+  it('translates completion messages used by memory, matching, and find-letter games', () => {
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      for (const text of ['You found every friend!', 'Well matched!', 'You found it!']) {
+        expect(translateText(text, language)).not.toBe(text);
+      }
+    }
+  });
+
+  it('translates the complete sound instruction without leaving English fragments', () => {
+    const instruction = 'Tap an animal with 🔊 to hear its sound!';
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      const translated = translateText(instruction, language);
+      expect(translated).not.toBe(instruction);
+      expect(translated.toLowerCase()).not.toContain('its sound');
+      expect(translateText('Hear it', language).toLowerCase()).not.toContain('it');
+    }
+    expect(translateText('Hear it', 'ur')).toBe('سنیں');
   });
 
   it('translates dynamic prompts and preserves the English learning word alongside Urdu', () => {
@@ -67,7 +200,13 @@ describe('language support', () => {
     expect(urduLetters[0]).toMatchObject({ upper: 'ا', lower: 'ا', word: 'انار' });
     expect(new Set(urduLetters.map(letter => letter.upper)).size).toBe(urduLetters.length);
     expect(getLearningLetters('en')[0].upper).toBe('A');
-    expect(translateText('Learn ABC', 'ur')).toBe('اردو حروف سیکھیں');
+    expect(translateText('Learn ABC', 'ur')).toBe('انگریزی حروف سیکھیں');
+  });
+
+  it('uses English A–Z on the Learn ABC screen in Urdu and Arabic modes', () => {
+    expect(getLearnScreenLetters('ur').map(letter => letter.upper)).toEqual(alphabet.map(letter => letter.upper));
+    expect(getLearnScreenLetters('ar').map(letter => letter.upper)).toEqual(alphabet.map(letter => letter.upper));
+    expect(translateText('Learn ABC', 'ur')).toBe('انگریزی حروف سیکھیں');
   });
 
   it('keeps Meet companions for native Urdu animal examples and every English letter', () => {

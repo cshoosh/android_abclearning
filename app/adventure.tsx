@@ -8,6 +8,7 @@ import { dailyAdventureSteps, getDailyAdventureLetter, getLocalDayKey } from '..
 import { speak } from '../services/audio';
 import { useAppStore } from '../store/useAppStore';
 import { colors } from '../theme/tokens';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function DailyAdventure() {
   const state = useAppStore();
@@ -38,7 +39,7 @@ export default function DailyAdventure() {
     <Header title="Today's 5-minute adventure" />
     <View style={{ width: '100%', padding: 20, borderRadius: 28, backgroundColor: '#FFF1C7', alignItems: 'center', gap: 7 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <Text translate={false}>⭐</Text>
+        <VisualAsset emoji="⭐" size={24} />
         <Text style={{ fontSize: 14, color: '#607989', fontWeight: '800' }}>Today's letter</Text>
       </View>
       <Text translate={false} style={{ fontSize: 76, lineHeight: 90, fontWeight: '900', color: '#F08A4B' }}>{letter.upper}</Text>
@@ -71,7 +72,7 @@ export default function DailyAdventure() {
 
     {complete && <View style={{ width: '100%', padding: 19, borderRadius: 24, backgroundColor: '#E1F6E6', alignItems: 'center', gap: 6 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
-        <Text translate={false} style={{ fontSize: 22 }}>🎉</Text>
+        <VisualAsset emoji="🎉" size={30} />
         <Text style={{ fontSize: 23, fontWeight: '900', color: colors.ink }}>Adventure complete!</Text>
       </View>
       <Text style={{ fontSize: 14, fontWeight: '700', color: '#42667A', textAlign: 'center' }}>You earned a star. Come back tomorrow for another little adventure.</Text>

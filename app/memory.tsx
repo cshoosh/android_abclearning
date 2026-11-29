@@ -11,6 +11,7 @@ import Animated, { FadeInUp, ZoomIn, BounceIn, LinearTransition } from 'react-na
 import { translateText } from '../localization';
 import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
 import { AnimalIllustration } from '../components/AnimalIllustration';
+import { VisualAsset } from '../components/visualAssets';
 
 type MemoryCard = { id: string; pair: string; name: string; emoji: string };
 const PAIR_COUNTS = [2, 3, 4] as const;
@@ -84,7 +85,7 @@ export default function Memory() {
       <Text style={{ fontSize: 17, fontWeight: '900', color: '#5A7483', textAlign: 'center' }}>Find two of the same animal!</Text>
       <View style={{ width: '100%', padding: 13, borderRadius: 22, backgroundColor: '#FFF0C8', flexDirection: 'row', justifyContent: 'space-between' }}>
         <Text style={{ fontWeight: '900', color: '#244968' }}>Animal pairs</Text>
-        <Text style={{ fontWeight: '900', color: '#244968' }}>✨ {translateText(`${matched.length / 2} of ${deck.length / 2}`, state.language)}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><VisualAsset emoji="✨" size={20} /><Text style={{ fontWeight: '900', color: '#244968' }}>{translateText(`${matched.length / 2} of ${deck.length / 2}`, state.language)}</Text></View>
       </View>
       <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
         {deck.map((card, cardIndex) => {
@@ -98,7 +99,7 @@ export default function Memory() {
               onPress={() => flip(card)}
               style={({ pressed }) => ({ width: '100%', flex: 1, borderRadius: 25, backgroundColor: isMatched ? '#C9F0D3' : revealed ? '#FFF1D1' : '#A9DDF0', borderWidth: isMatched ? 3 : 0, borderColor: '#65B27A', alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.96 : 1 }] })}
             >
-              {revealed ? <AnimalIllustration name={card.name} emoji={card.emoji} size={landscape ? 44 : 52} /> : <Text style={{ fontSize: landscape ? 34 : 39 }}>❔</Text>}
+              {revealed ? <AnimalIllustration name={card.name} emoji={card.emoji} size={landscape ? 44 : 52} /> : <VisualAsset emoji="❔" size={landscape ? 34 : 39} />}
               {revealed && <Animated.View entering={ZoomIn.duration(180)}><Text style={{ fontSize: 12, fontWeight: '900', color: '#244968' }}>{card.name}</Text></Animated.View>}
             </Pressable></Animated.View>
           );
@@ -106,7 +107,7 @@ export default function Memory() {
       </View>
       <WrongAnswerMessage message={message} />
       {soundRequest && <AnimalSoundPlayback key={soundRequest.key} animalName={soundRequest.animalName} enabled={state.effects} maxDurationMs={1400} />}
-      {finished && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#41885B' }}>You found every friend! ⭐</Text><BigButton label="Meet new animals" emoji="➡️" attention onPress={playAgain} /></Animated.View>}
+      {finished && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#41885B' }}>You found every friend!</Text><VisualAsset emoji="⭐" size={26} /></View><BigButton label="Meet new animals" emoji="➡️" attention onPress={playAgain} /></Animated.View>}
       <Text style={{ color: '#607B89', textAlign: 'center', fontWeight: '700' }}>Take turns with a grown-up: “What do you think is under this card?”</Text>
     </Screen>
   );

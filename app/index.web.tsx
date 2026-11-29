@@ -4,6 +4,7 @@ import { Image, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } f
 import { Text } from '../components/AppText';
 import { googlePlayStoreUrl } from '../services/sharing';
 import { colors, radius } from '../theme/tokens';
+import { VisualAsset } from '../components/visualAssets';
 
 const features = [
   { icon: '🔤', title: 'Meet the alphabet', copy: 'Explore letters, hear them aloud and discover a friendly word for each one.', color: '#FFF0C5' },
@@ -92,8 +93,8 @@ export default function WelcomePage() {
                   <ActionLink href={googlePlayStoreUrl} label="Get ABC Friends on Google Play" />
                 </View>
                 <View style={styles.trustRow}>
-                  <View style={styles.trustItem}><Text style={styles.trustIcon}>📶</Text><Text style={styles.trustText}>Offline-friendly play</Text></View>
-                  <View style={styles.trustItem}><Text style={styles.trustIcon}>👪</Text><Text style={styles.trustText}>Made for little hands</Text></View>
+                  <View style={styles.trustItem}><VisualAsset emoji="📶" size={23} /><Text style={styles.trustText}>Offline-friendly play</Text></View>
+                  <View style={styles.trustItem}><VisualAsset emoji="👪" size={23} /><Text style={styles.trustText}>Made for little hands</Text></View>
                 </View>
               </View>
               <View style={[styles.heroArt, compact && styles.heroArtCompact]}>
@@ -101,7 +102,7 @@ export default function WelcomePage() {
                 <View style={styles.sparkleOne}><Text style={styles.sparkleText}>✦</Text></View>
                 <View style={styles.sparkleTwo}><Text style={styles.sparkleText}>✦</Text></View>
                 <Image source={require('../assets/play-store/screenshots/02-learn-abc.png')} style={[styles.screenImage, compact && styles.screenImageCompact]} resizeMode="contain" accessibilityLabel="ABC Friends letter learning screen" />
-                <View style={styles.animalBadge}><Text style={styles.animalBadgeText}>A–Z animal friends 🐾</Text></View>
+                <View style={[styles.animalBadge, { flexDirection: 'row', alignItems: 'center', gap: 7 }]}><Text style={styles.animalBadgeText}>A–Z animal friends</Text><VisualAsset emoji="🐾" size={23} /></View>
               </View>
             </View>
 
@@ -113,7 +114,7 @@ export default function WelcomePage() {
             <View style={[styles.featureGrid, compact && styles.featureGridCompact]}>
               {features.map(feature => (
                 <View key={feature.title} style={[styles.featureCard, { backgroundColor: feature.color }, compact && styles.featureCardCompact]}>
-                  <View style={styles.featureIcon}><Text style={styles.featureEmoji}>{feature.icon}</Text></View>
+                  <View style={styles.featureIcon}><VisualAsset emoji={feature.icon} size={33} /></View>
                   <Text accessibilityRole="header" style={styles.featureTitle}>{feature.title}</Text>
                   <Text style={styles.featureCopy}>{feature.copy}</Text>
                 </View>

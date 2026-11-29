@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Platform, Pressable, View, useWindowDimensions } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
-import { Text } from './AppText';
+import { VisualAsset } from './visualAssets';
 import { colors } from '../theme/tokens';
 import { translateText, type AppLanguage } from '../localization';
 
@@ -60,7 +60,7 @@ export function IntroVideo({ language }: { language: AppLanguage }) {
           transform: [{ scale: pressed ? 0.95 : 1 }],
         })}
       >
-        <Text style={{ fontSize: 23 }}>{soundOn ? '🔊' : '🔇'}</Text>
+        <VisualAsset emoji={soundOn ? '🔊' : '🔇'} size={27} />
       </Pressable>
     </View>
   );

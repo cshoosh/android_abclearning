@@ -1,4 +1,4 @@
-export type Letter = { upper: string; lower: string; word: string; emoji: string; animal?: string; animalEmoji?: string };
+export type Letter = { upper: string; lower: string; word: string; emoji: string; visualAsset?: string; animal?: string; animalEmoji?: string };
 const englishAlphabetEntries: Array<[string, string, string, string, string, string]> = [
   ['A','a','Apple','🍎','Alligator','🐊'],['B','b','Ball','⚽','Bear','🐻'],['C','c','Cookie','🍪','Cat','🐱'],['D','d','Drum','🥁','Dog','🐶'],
   ['E','e','Egg','🥚','Elephant','🐘'],['F','f','Flower','🌼','Frog','🐸'],['G','g','Grapes','🍇','Giraffe','🦒'],['H','h','House','🏠','Hippo','🦛'],
@@ -8,7 +8,15 @@ const englishAlphabetEntries: Array<[string, string, string, string, string, str
   ['U','u','Umbrella','☂️','Unicorn','🦄'],['V','v','Violin','🎻','Vulture','🦅'],['W','w','Water','💧','Whale','🐳'],['X','x','Xylophone','🎼','X-ray fish','🐟'],
   ['Y','y','Yo-yo','🪀','Yak','🐂'],['Z','z','Zoo','🦁🐘🐒','Zebra','🦓'],
 ];
-export const alphabet: Letter[] = englishAlphabetEntries.map(([upper, lower, word, emoji, animal, animalEmoji]) => ({ upper, lower, word, emoji, animal, animalEmoji }));
+export const alphabet: Letter[] = englishAlphabetEntries.map(([upper, lower, word, emoji, animal, animalEmoji]) => ({
+  upper,
+  lower,
+  word,
+  emoji,
+  visualAsset: word === 'Zoo' ? 'zoo' : undefined,
+  animal,
+  animalEmoji,
+}));
 const animalCardColors: Record<string, string> = {
   Alligator: '#DDF2D1', Bear: '#F4DDCB', Cat: '#FFE4CF', Dog: '#E6E6FF', Elephant: '#D8EEFF', Frog: '#DAF8D8',
   Giraffe: '#FFF0B8', Hippo: '#DDEBFA', Iguana: '#E2F3D2', Jaguar: '#FFE2A7', Koala: '#E8E8E8', Lion: '#FFF0B5',
@@ -45,4 +53,12 @@ export const activities = [
   {id:'animal-homes',title:'Animal Homes',subtitle:'Find where friends live',emoji:'🏡',color:'#B8E8D1',route:'/animal-homes'},
   {id:'memory',title:'Memory Match',subtitle:'Find the animal twins',emoji:'🃏',color:'#D9C6FF',route:'/memory'},
   {id:'celebrate',title:'Celebrate with friends',subtitle:'Tap for a confetti party!',emoji:'🎉',color:'#F8B6D3',route:'/celebrate'},
+];
+
+export const homeActivities = [
+  {id:'adventure',title:'Today’s 5-minute adventure',subtitle:'A little learning journey for today.',emoji:'🌟',color:'#FFF1C7',route:'/adventure'},
+  {id:'teach-lion',title:'Teach the Lion!',subtitle:'He makes silly mistakes. Can you help?',emoji:'🦁 🎓',color:'#DDF4FF',route:'/teach-lion'},
+  {id:'story-maker',title:'Build a Little Story',subtitle:'Pick a friend, a place, and a surprise.',emoji:'📖 ✨',color:'#F1E5FF',route:'/story-maker'},
+  {id:'animal-band',title:'Animal Band',subtitle:'Make a song with your animal friends.',emoji:'🎵 🐸',color:'#D9F0DE',route:'/animal-band'},
+  ...activities,
 ];

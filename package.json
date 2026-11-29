@@ -1,6 +1,6 @@
 {
   "name": "abc-friends",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",

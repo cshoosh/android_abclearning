@@ -27,6 +27,13 @@
       "description": "Show the language selector for devices Firebase identifies as being in Pakistan or South Korea.",
       "valueType": "BOOLEAN"
     },
+    "featured_activity_ids": {
+      "defaultValue": {
+        "value": "[\"adventure\",\"teach-lion\",\"story-maker\",\"animal-band\",\"learn\"]"
+      },
+      "description": "Five ordered activity IDs displayed in the home paginated featured banner. Supported IDs: learn, trace, animals, find, match, colors, games, stickers, counting, animal-homes, memory, celebrate, adventure, teach-lion, story-maker, animal-band.",
+      "valueType": "STRING"
+    },
     "premium_trial_cutoff_utc": {
       "defaultValue": {
         "value": ""

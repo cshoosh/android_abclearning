@@ -12,6 +12,7 @@ import Svg, { ClipPath, Defs, G, Path } from 'react-native-svg';
 import { decodeTraceMask, getTraceFill, isTraceFillComplete, paintTraceCoverage, paintTraceSegmentCoverage, thinTraceMask, traceMaskToSvgPath, TRACE_FILL_THRESHOLD, TRACE_GRID_SIZE, type TracePoint } from '../domain/tracing';
 import { traceGlyphAssets, type TraceGlyphKey } from '../domain/tracingGlyphs';
 import { traceGlyphMasks } from '../domain/tracingGlyphMasks';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function Tracing() {
   const { width, height } = useWindowDimensions();
@@ -109,7 +110,7 @@ export default function Tracing() {
         {!done && <Path d={tracePath} fill="none" stroke="#FFB84E" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" clipPath="url(#traceGlyphClip)" />}
       </Svg>
     </View>
-    {done && <Text pointerEvents="none" style={{ position: 'absolute', top: 18, fontSize: 34 }}>✨</Text>}
+    {done && <View pointerEvents="none" style={{ position: 'absolute', top: 18 }}><VisualAsset emoji="✨" size={38} /></View>}
   </View>;
 
   function mark(event: GestureResponderEvent, strokeStart = false) {
@@ -158,11 +159,11 @@ export default function Tracing() {
   return <Screen scroll={false}>
     <Header
       title="Trace a Letter"
-      right={<Text style={{ fontSize: 14, fontWeight: '900', color: colors.ink }}>{index + 1}/{alphabet.length}  ·  ⭐ {state.stars}</Text>}
+      right={<View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><Text style={{ fontSize: 14, fontWeight: '900', color: colors.ink }}>{index + 1}/{alphabet.length} · {state.stars}</Text><VisualAsset emoji="⭐" size={18} /></View>}
     />
     {locked
       ? <View style={{ height: 330, width: '100%', backgroundColor: '#FFF1C7', borderRadius: 28, alignItems: 'center', justifyContent: 'center', gap: 14 }}>
-        <Text style={{ fontSize: 70 }}>🔒</Text>
+        <VisualAsset emoji="🔒" size={78} />
         <BigButton label="Ask a grown-up" onPress={() => router.push('/parent-gate')} />
       </View>
       : landscape

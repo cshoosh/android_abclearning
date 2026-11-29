@@ -13,6 +13,7 @@ import type { MiniGameId, MiniGameOption } from '../domain/miniGames';
 import { translateText } from '../localization';
 import { playUiSound } from '../services/uiSoundEvents';
 import { AnimalIllustration } from '../components/AnimalIllustration';
+import { getVisualSource, VisualAsset } from '../components/visualAssets';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { getLearningLetters, getSpokenLetterName } from '../data/learningLetters';
 
@@ -148,13 +149,13 @@ export default function Games() {
   function renderVisual() {
     if (round.visual.count) {
       return <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: 270 }}>
-        {Array.from({ length: round.visual.count }, (_, index) => <Text key={index} style={{ fontSize: 31 }}>⭐</Text>)}
+        {Array.from({ length: round.visual.count }, (_, index) => <VisualAsset key={index} emoji="⭐" size={34} />)}
       </View>;
     }
     return <View style={{ minHeight: 62, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: 8 }}>
       {round.visual.name
         ? <AnimalIllustration name={round.visual.name} emoji={round.visual.emoji ?? '🐾'} size={52} />
-        : round.visual.emoji && <Text style={{ fontSize: game.id === 'first-letter' ? 38 : 48 }}>{round.visual.emoji}</Text>}
+        : round.visual.emoji && <VisualAsset emoji={round.visual.emoji} size={game.id === 'first-letter' ? 38 : 48} />}
       {round.visual.text && <Text style={{ fontSize: game.id === 'first-letter' ? 26 : 46, fontWeight: '900', color: '#244968', textAlign: 'center' }}>{round.visual.text}</Text>}
     </View>;
   }
@@ -192,7 +193,7 @@ export default function Games() {
       <Text style={{ fontSize: 16, fontWeight: '800', color: '#567082', textAlign: 'center' }}>{round.prompt}</Text>
       {renderVisual()}
       <Pressable accessibilityRole="button" accessibilityLabel={translateText('Listen to the question', state.language)} onPress={() => speak(round.prompt, true, state.language)} style={{ paddingHorizontal: 12, paddingVertical: 6 }}>
-        <Text style={{ fontSize: 17 }}>🔊 Listen</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><VisualAsset emoji="🔊" size={22} /><Text style={{ fontSize: 17 }}>Listen</Text></View>
       </Pressable>
     </View>
 
@@ -209,7 +210,7 @@ export default function Games() {
         >
           {(game.id === 'balloon-pop' || game.id === 'letter-bubbles') && poppingOptionId === option.id
             ? done
-              ? <Text style={{ fontSize: 38 }}>✨</Text>
+              ? <VisualAsset emoji="✨" size={42} />
               : <LottieView
                 key={`${game.id}-${round.targetId}`}
                 source={game.id === 'balloon-pop' ? balloonPopAnimation : bubblePopAnimation}
@@ -223,7 +224,7 @@ export default function Games() {
                 style={{ width: 76, height: 76 }}
               />
             : optionEmoji(option) && <AnimalIllustration name={option.name ?? ''} emoji={optionEmoji(option)!} size={50} />}
-          {game.id === 'count-stars' && <Text style={{ fontSize: 32 }}>⭐</Text>}
+          {game.id === 'count-stars' && <VisualAsset emoji="⭐" size={34} />}
           <Text style={{ fontSize: game.id === 'count-stars' ? 28 : 19, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{option.label}</Text>
         </Pressable>
       ))}
@@ -254,5 +255,6 @@ function ConfettiOverlay({ width, height }: { width: number; height: number }) {
 function AnimatedConfetti({ item, index, width, height }: { item: string; index: number; width: number; height: number }) {
   const left = (index * 47 + 13) % Math.max(1, width - 32);
   const top = (index * 83 + 5) % Math.max(1, height - 40);
-  return <Animated.Text entering={FadeInDown.delay((index % 10) * 50).duration(420)} style={{ position: 'absolute', left, top, fontSize: index % 3 === 0 ? 30 : 24 }}>{item}</Animated.Text>;
+  const size = index % 3 === 0 ? 30 : 24;
+  return <Animated.Image source={getVisualSource(item)} resizeMode="contain" entering={FadeInDown.delay((index % 10) * 50).duration(420)} style={{ position: 'absolute', left, top, width: size, height: size }} />;
 }

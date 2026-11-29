@@ -4,6 +4,7 @@ import { ActivityIndicator, Alert, Image, Pressable, TextInput, View } from 'rea
 import { router } from 'expo-router';
 import { ParentPage } from '../components/ParentPage';
 import { BigButton, Header } from '../components/ui';
+import { VisualAsset } from '../components/visualAssets';
 import { useAppStore } from '../store/useAppStore';
 import { translateText } from '../localization';
 import {
@@ -113,10 +114,10 @@ export default function Premium() {
     <ParentPage>
       <Header title="ABC Friends Premium" />
       <View style={{ width: '100%', borderRadius: 28, backgroundColor: '#FFF0C4', padding: 24, alignItems: 'center', gap: 11 }}>
-        <Text style={{ fontSize: 67 }}>🌟</Text>
+        <VisualAsset emoji="🌟" size={76} />
         <Text style={{ fontSize: 26, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>Open the whole jungle</Text>
         {['All 26 letters and tracing', '26 animal friends', 'All games, colors and shapes', 'Every sticker', 'All story maker choices', 'All Animal Band sounds', 'Bonus Teach the Lion lessons'].map(row => (
-          <Text key={row} style={{ fontSize: 15, fontWeight: '700', color: '#4D687A' }}>✓  {translateText(row, state.language)}</Text>
+          <View key={row} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><VisualAsset emoji="✓" size={18} /><Text style={{ fontSize: 15, fontWeight: '700', color: '#4D687A' }}>{translateText(row, state.language)}</Text></View>
         ))}
       </View>
 
@@ -135,14 +136,14 @@ export default function Premium() {
 
       {state.premium && !state.premiumTrialEndsAt ? (
         <>
-          <Text style={{ fontSize: 18, fontWeight: '900', color: '#4D9865', textAlign: 'center' }}>Premium is unlocked ⭐</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 18, fontWeight: '900', color: '#4D9865', textAlign: 'center' }}>Premium is unlocked</Text><VisualAsset emoji="⭐" size={23} /></View>
           <Text style={{ fontSize: 13, color: '#687B89', textAlign: 'center' }}>{state.reviewerPremium ? 'Reviewer access is verified for this device.' : 'This Google Play account has access to the full learning library.'}</Text>
         </>
       ) : (
         <>
           {state.premiumTrialEndsAt ? (
             <View style={{ width: '100%', padding: 16, borderRadius: 20, backgroundColor: '#E9F8E8', gap: 5 }}>
-              <Text style={{ fontSize: 17, fontWeight: '900', color: '#356C48', textAlign: 'center' }}>Your free 3-day Premium preview is active ⭐</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 }}><Text style={{ fontSize: 17, fontWeight: '900', color: '#356C48', textAlign: 'center' }}>Your free 3-day Premium preview is active</Text><VisualAsset emoji="⭐" size={22} /></View>
               <Text style={{ fontSize: 13, lineHeight: 19, color: '#4D687A', textAlign: 'center' }}>{trialHoursLeft} hours left. No payment is taken and it will not renew automatically. After the preview, choose whether to buy Lifetime Premium.</Text>
             </View>
           ) : null}
@@ -175,7 +176,7 @@ export default function Premium() {
                 onPressOut={cancelPurchaseHold}
                 style={{ minHeight: 66, width: '100%', paddingHorizontal: 18, borderRadius: 26, backgroundColor: holdingPurchase ? '#F5BF3E' : '#FFD34F', alignItems: 'center', justifyContent: 'center', opacity: busy ? 0.6 : 1, borderWidth: 2, borderColor: '#E4B52F' }}
               >
-                <Text style={{ fontSize: 16, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{busy ? 'Please wait…' : holdingPurchase ? 'Keep holding…' : `💎  Hold to continue · ${lifetimePurchase.price}`}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><VisualAsset emoji="💎" size={23} /><Text style={{ fontSize: 16, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{busy ? 'Please wait…' : holdingPurchase ? 'Keep holding…' : `Hold to continue · ${lifetimePurchase.price}`}</Text></View>
               </Pressable>
               <Text style={{ fontSize: 12, color: '#687B89', textAlign: 'center', lineHeight: 18 }}>A grown-up must hold to open Google Play checkout. Google Play asks you to confirm the purchase before charging.</Text>
               <Text style={{ fontSize: 12, color: '#687B89', textAlign: 'center', lineHeight: 18 }}>

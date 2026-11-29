@@ -11,6 +11,7 @@ import Animated, { FadeInUp, BounceIn, LinearTransition } from 'react-native-rea
 import { translateLearningWord, translateText } from '../localization';
 import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
 import { hasAnimalSound } from '../services/animalSounds';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function AnimalHomes() {
   const { width, height } = useWindowDimensions();
@@ -71,7 +72,7 @@ export default function AnimalHomes() {
           speak(round.animal, state.voice, state.language);
           if (hasAnimalSound(round.animal)) setSoundRequest({ animalName: round.animal, key: soundKey.current++ });
         }}>
-          <Text style={{ fontSize: 21, fontWeight: '900', color: '#244968' }}>🔊 {translateLearningWord(round.animal, state.language)}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><VisualAsset emoji="🔊" size={24} /><Text style={{ fontSize: 21, fontWeight: '900', color: '#244968' }}>{translateLearningWord(round.animal, state.language)}</Text></View>
         </Pressable>
       </View>
       <View style={{ width: landscape ? '68%' : '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: 12 }}>
@@ -84,7 +85,7 @@ export default function AnimalHomes() {
               onPress={() => chooseHome(home.id)}
               style={({ pressed }) => ({ width: '100%', minHeight: landscape ? Math.min(105, height * 0.27) : 122, borderRadius: 26, backgroundColor: selected ? '#A4E2B8' : '#FFF', borderWidth: selected ? 4 : 0, borderColor: '#54AA71', alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
             >
-              <Text style={{ fontSize: 49 }}>{home.emoji}</Text>
+              <VisualAsset emoji={home.emoji} size={58} />
               <Text style={{ fontSize: 17, fontWeight: '900', color: '#244968' }}>{home.name}</Text>
             </Pressable></Animated.View>
           );
@@ -93,7 +94,7 @@ export default function AnimalHomes() {
       </View>
       <WrongAnswerMessage message={message} />
       {answered && !finished && <Animated.View entering={BounceIn.duration(240)}><BigButton label="Next friend" emoji="➡️" attention onPress={continuePlay} /></Animated.View>}
-      {finished && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#41885B' }}>All friends found a home! ⭐</Text><BigButton label="Play again" emoji="🔁" attention onPress={startAgain} /></Animated.View>}
+      {finished && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#41885B' }}>All friends found a home!</Text><VisualAsset emoji="⭐" size={26} /></View><BigButton label="Play again" emoji="🔁" attention onPress={startAgain} /></Animated.View>}
       {soundRequest && <AnimalSoundPlayback key={soundRequest.key} animalName={soundRequest.animalName} enabled={state.effects} />}
     </Screen>
   );

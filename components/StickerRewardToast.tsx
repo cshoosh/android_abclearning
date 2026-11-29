@@ -5,6 +5,7 @@ import { animals } from '../data/content';
 import { translateText } from '../localization';
 import { useAppStore } from '../store/useAppStore';
 import { AnimalIllustration } from './AnimalIllustration';
+import { VisualAsset } from './visualAssets';
 import { Text } from './AppText';
 
 export function StickerRewardToast() {
@@ -38,7 +39,7 @@ export function StickerRewardToast() {
         {animal && <AnimalIllustration name={animal.name} emoji={animal.emoji} size={42} />}
         <View>
           <Text style={{ fontSize: 14, fontWeight: '900', color: '#765111' }}>{translateText('Sticker collected!', language)}</Text>
-          <Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>{translateText(notice.name, language)} ⭐</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>{translateText(notice.name, language)}</Text><VisualAsset emoji="⭐" size={21} /></View>
         </View>
       </Animated.View>
     </View>

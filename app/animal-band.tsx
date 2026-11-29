@@ -9,6 +9,7 @@ import { generateAnimalGroove, type AnimalGroove } from '../domain/animalBand';
 import { useAppStore } from '../store/useAppStore';
 import { storybook } from '../theme/tokens';
 import { animalBandSamples } from '../services/animalBandSamples';
+import { VisualAsset } from '../components/visualAssets';
 
 const bandFriends = [
   { name: 'Lion', emoji: '🦁', color: '#FFE497' },
@@ -140,7 +141,7 @@ export default function AnimalBand() {
       {drumTracks.map(track => <AnimalBandVoice key={track.name} animalName={track.name} source={animalBandSamples[track.name]} trigger={triggers[track.name] ?? 0} volume={effects ? track.name === 'Hat' ? 0.18 : 0.42 : 0} onReady={markReady} />)}
       <View style={{ width: '100%', maxWidth: 760, gap: 13 }}>
         <View style={{ alignItems: 'center', padding: 17, borderRadius: 30, backgroundColor: storybook.lilac, borderWidth: 3, borderColor: storybook.outline, gap: 5 }}>
-          <Text translate={false} style={{ fontSize: 32 }}>🎵  🎶  🎵</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><VisualAsset emoji="🎵" size={34} /><VisualAsset emoji="🎶" size={34} /><VisualAsset emoji="🎵" size={34} /></View>
           <Text style={{ fontSize: 22, fontWeight: '900', color: storybook.ink }}>Make a beat with animal sounds!</Text>
           <Text style={{ fontSize: 13, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>Pick at least two friends. Then tap the beat dots or generate a groove.</Text>
         </View>
@@ -150,7 +151,7 @@ export default function AnimalBand() {
             const locked = !premium && index >= 3;
             const active = selected.includes(friend.name);
             return <Pressable key={friend.name} accessibilityRole="button" accessibilityState={{ selected: active, disabled: locked }} accessibilityLabel={locked ? `${friend.name}, Premium animal sound. Ask a grown-up to unlock.` : `${active ? 'Remove' : 'Add'} ${friend.name} to your groove`} onPress={() => locked ? router.push('/parent-gate?next=premium') : toggleFriend(friend.name)} style={({ pressed }) => ({ width: '30%', minHeight: 94, padding: 7, borderRadius: 22, backgroundColor: active ? friend.color : storybook.paper, borderWidth: active ? 4 : 2, borderColor: active ? storybook.outline : '#D7DEE8', alignItems: 'center', justifyContent: 'center', gap: 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
-              {locked ? <Text translate={false} style={{ fontSize: 37 }}>🔒</Text> : <AnimalIllustration name={friend.name} emoji={friend.emoji} size={53} />}
+              {locked ? <VisualAsset emoji="🔒" size={40} /> : <AnimalIllustration name={friend.name} emoji={friend.emoji} size={53} />}
               <Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{friend.name}{locked ? ' · Premium' : active ? ' ✓' : ''}</Text>
             </Pressable>;
           })}
@@ -164,12 +165,12 @@ export default function AnimalBand() {
             </View>
           </View>
           <Pressable accessibilityRole="switch" accessibilityState={{ checked: drumsOn }} onPress={() => setDrumsOn(value => !value)} style={{ alignSelf: 'flex-start', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 14, backgroundColor: drumsOn ? '#E6E0FF' : '#E9EDF2' }}>
-            <Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{drumsOn ? '🥁 Beat kit on · Kick + snare + hats' : '🥁 Beat kit off'}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><VisualAsset emoji="🥁" size={18} /><Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{drumsOn ? 'Beat kit on · Kick + snare + hats' : 'Beat kit off'}</Text></View>
           </Pressable>
           {selected.map(name => {
             const friend = bandFriends.find(item => item.name === name)!;
             return <View key={name} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              <Text style={{ width: 72, fontSize: 11, fontWeight: '900', color: storybook.ink }}>{friend.emoji} {name}</Text>
+              <View style={{ width: 72, flexDirection: 'row', alignItems: 'center', gap: 3 }}><VisualAsset emoji={friend.emoji} size={24} /><Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{name}</Text></View>
               {Array.from({ length: beatCount }, (_, beat) => {
                 const active = Boolean(groove[name]?.[beat]);
                 const current = playhead === beat && playing;

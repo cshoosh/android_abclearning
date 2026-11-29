@@ -27,6 +27,7 @@ const korean: Record<string, string> = Object.assign({
   'Which letter starts this animal’s name?': '이 동물 이름은 어떤 글자로 시작할까요?',
   'Which animal starts with this letter?': '이 글자로 시작하는 동물은 무엇일까요?',
   'Hear the letter and animal': '글자와 동물 이름 듣기', 'Tap the matching animal': '맞는 동물을 눌러요',
+  'Tap an animal to hear its sound!': '동물을 눌러 소리를 들어 보세요!',
   'Trace the big letter with your finger to earn a star!': '손가락으로 큰 글자를 따라 쓰고 별을 받아요!',
   'You earned a star! Trace the next letter.': '별을 받았어요! 다음 글자를 따라 써 봐요.',
   'Follow the letter shape. Little lines are okay!': '글자 모양을 따라가요. 삐뚤어도 괜찮아요!',
@@ -50,7 +51,31 @@ const korean: Record<string, string> = Object.assign({
   'activities completed': '개의 활동 완료', 'days played': '일 동안 놀이함', 'No activities completed in the last 7 days.': '지난 7일 동안 완료한 활동이 없어요.',
   'Practice suggestion': '연습 제안', 'Trace this letter together:': '함께 이 글자를 따라 써 봐요:', 'Grown-up tip': '보호자 팁',
   'Trace the letter in the air together, then find something that begins with it.': '함께 공중에 글자를 그린 다음, 이 글자로 시작하는 것을 찾아보세요.',
-  'All letters explored': '모든 글자를 살펴봤어요', "Today's 5-minute adventure": '오늘의 5분 모험', 'A little learning journey for today.': '오늘의 즐거운 배움 여행이에요.',
+  'All letters explored': '모든 글자를 살펴봤어요', "Today's 5-minute adventure": '오늘의 5분 모험', 'Today’s 5-minute adventure': '오늘의 5분 모험', 'A little learning journey for today.': '오늘의 즐거운 배움 여행이에요.',
+  'Animal Band': '동물 밴드', 'Make a song with your animal friends.': '동물 친구들과 노래를 만들어요.',
+  'Build a Little Story': '짧은 이야기 만들기', 'Pick a friend, a place, and a surprise.': '친구와 장소, 깜짝 선물을 골라요.',
+  'You are the story maker!': '이야기를 만들어 봐요!', 'Who is your story about?': '누구의 이야기인가요?',
+  'Where will your friend go?': '친구가 어디로 갈까요?', 'What will your friend find?': '친구가 무엇을 찾을까요?',
+  'Your very own story is ready!': '나만의 이야기가 완성됐어요!', 'Read it again': '다시 읽기', 'Read my story': '내 이야기 읽기',
+  'Make another story ✨': '새 이야기 만들기 ✨', '‹ Back': '‹ 뒤로', 'PREMIUM': '프리미엄',
+  'Sunny Garden': '햇살 정원', 'the Sunny Garden': '햇살 정원', 'Rainbow Lake': '무지개 호수', 'the Rainbow Lake': '무지개 호수',
+  'Moonlit Jungle': '달빛 정글', 'the Moonlit Jungle': '달빛 정글', 'a singing golden star': '노래하는 황금 별',
+  'a tiny magic drum': '작은 마법 북', 'a bright red balloon': '밝은 빨간 풍선',
+  'Featured activities': '추천 활동', 'All activities': '모든 활동', 'FEATURED ACTIVITY': '추천 활동',
+  'Teach the Lion!': '사자에게 가르쳐요!', 'He makes silly mistakes. Can you help?': '사자가 엉뚱한 실수를 해요. 도와줄 수 있나요?',
+  'Try again': '다시 해봐요', 'Next lesson': '다음 수업', 'Finish lesson': '수업 마치기',
+  'You taught Lion!': '사자에게 잘 가르쳐 줬어요!', 'Try another lesson pack': '다른 수업 묶음 해보기',
+  'Play free lessons again': '무료 수업 다시 하기', 'Unlock 6 more lessons': '수업 6개 더 열기',
+  'Lion learned three letters because you helped. A new lesson pack is ready!': '도와줘서 사자가 글자 세 개를 배웠어요. 새 수업 묶음이 준비됐어요!',
+  'Lion learned three letters because you helped. You can play these free lessons again.': '도와줘서 사자가 글자 세 개를 배웠어요. 무료 수업을 다시 할 수 있어요.',
+  'You are a wonderful teacher! Lion learned three new letters.': '정말 멋진 선생님이에요! 사자가 새 글자 세 개를 배웠어요.',
+  'Make a beat with animal sounds!': '동물 소리로 리듬을 만들어 봐요!',
+  'Pick at least two friends. Then tap the beat dots or generate a groove.': '친구를 두 명 이상 골라요. 박자 점을 누르거나 리듬을 만들어 보세요.',
+  'Three animal sounds are free. Premium opens all six sounds and more ways to mix.': '동물 소리 세 가지를 무료로 사용할 수 있어요. 프리미엄에서는 여섯 가지 소리와 더 다양한 믹싱을 이용할 수 있어요.',
+  'Your beat grid': '나의 리듬표', 'Beat kit on · Kick + snare + hats': '비트 키트 켜짐 · 킥 + 스네어 + 하이햇',
+  'Beat kit off': '비트 키트 꺼짐', 'Clear stage': '무대 비우기', 'Surprise groove': '깜짝 리듬',
+  'Play groove': '리듬 재생', 'Stop': '정지', 'Make another story': '다른 이야기 만들기',
+  'Premium unlocks three more animal sounds for your grooves.': '프리미엄에서 동물 소리 세 가지를 더 열어 리듬을 만들 수 있어요.',
   "Today's letter": '오늘의 글자', 'Meet the letter': '글자 만나기', 'Listen & say': '듣고 말해요', 'Trace the letter': '글자 따라 쓰기',
   'Trace this letter with your finger. Take your time!': '손가락으로 글자를 따라 써요. 천천히 해도 괜찮아요!', 'Start tracing': '따라 쓰기 시작',
   'Try it together': '함께 해봐요', 'We found it!': '찾았어요!', 'Adventure complete!': '모험 완료!', 'Step complete': '단계 완료',
@@ -117,7 +142,8 @@ const korean: Record<string, string> = Object.assign({
   'Tap to feed!': '눌러서 먹이를 줘요!', 'Trace a Letter': '글자 따라 쓰기', 'Trace progress': '따라 쓰기 진행 상황',
   'Trace the letter to fill it in!': '글자를 따라 써서 채워요!', 'Where does this friend live?': '이 친구는 어디에 살까요?',
   'Wonderful tracing!': '정말 잘 따라 썼어요!', 'You found every animal pair!': '모든 동물 짝을 찾았어요!',
-  'You found every friend! ⭐': '모든 친구를 찾았어요! ⭐', 'You found it! ⭐ 🎉': '찾았어요! ⭐ 🎉', 'Your little collection': '나의 작은 모음집',
+  'You found every friend!': '모든 친구를 찾았어요!', 'You found every friend! ⭐': '모든 친구를 찾았어요! ⭐',
+  'Well matched!': '짝을 잘 맞췄어요!', 'You found it!': '찾았어요!', 'You found it! ⭐ 🎉': '찾았어요! ⭐ 🎉', 'Your little collection': '나의 작은 모음집',
   'A LITTLE LEARNING, A LOT OF JOY': '조금씩 배우고, 많이 웃어요', 'A LITTLE PEACE OF MIND': '보호자에게 작은 안심을',
   'A playful place for little learners to explore the alphabet, trace letters and meet animal friends—at their own pace.': '아이들이 자기 속도에 맞춰 알파벳을 익히고, 글자를 따라 쓰고, 동물 친구를 만나는 즐거운 공간이에요.',
   'Could not check the code. Connect to the internet and try again.': '코드를 확인할 수 없어요. 인터넷에 연결한 뒤 다시 시도해 주세요.',
@@ -278,7 +304,7 @@ const urdu: Record<string, string> = Object.assign({
   'Choose an activity': 'سرگرمی منتخب کریں',
   'Tap a picture and let’s play.': 'تصویر چھوئیں اور کھیلیں۔',
   '🔊 Tap me to hear a hello!': '🔊 سلام سننے کے لیے مجھے چھوئیں!',
-  'Learn ABC': 'اردو حروف سیکھیں',
+  'Learn ABC': 'انگریزی حروف سیکھیں',
   'Letters & words': 'حروف اور لفظ',
   'Trace Letters': 'حروف پر انگلی پھیریں',
   'Draw with a finger': 'انگلی سے بنائیں',
@@ -334,7 +360,31 @@ const urdu: Record<string, string> = Object.assign({
   'You have explored every letter. Revisit a favorite together!': 'آپ نے سب حروف دیکھ لیے ہیں۔ مل کر اپنا پسندیدہ حرف دہرائیں!',
   'You have tried every available letter. Revisit a favorite together!': 'آپ نے تمام دستیاب حروف دیکھ لیے ہیں۔ مل کر اپنا پسندیدہ حرف دہرائیں!',
   'All letters explored': 'تمام حروف دیکھ لیے گئے',
-  "Today's 5-minute adventure": 'آج کا 5 منٹ کا مہم جو کھیل',
+  "Today's 5-minute adventure": 'آج کا 5 منٹ کا مہم جو کھیل', 'Today’s 5-minute adventure': 'آج کی پانچ منٹ کی مہم',
+  'Animal Band': 'جانوروں کا بینڈ', 'Make a song with your animal friends.': 'اپنے جانور دوستوں کے ساتھ گانا بنائیں۔',
+  'Build a Little Story': 'ایک چھوٹی کہانی بنائیں', 'Pick a friend, a place, and a surprise.': 'ایک دوست، جگہ اور سرپرائز چنیں۔',
+  'You are the story maker!': 'آپ کہانی بنائیں گے!', 'Who is your story about?': 'آپ کی کہانی کس کے بارے میں ہے؟',
+  'Where will your friend go?': 'آپ کا دوست کہاں جائے گا؟', 'What will your friend find?': 'آپ کے دوست کو کیا ملے گا؟',
+  'Your very own story is ready!': 'آپ کی اپنی کہانی تیار ہے!', 'Read it again': 'دوبارہ پڑھیں', 'Read my story': 'میری کہانی پڑھیں',
+  'Make another story ✨': 'ایک اور کہانی بنائیں ✨', '‹ Back': '‹ واپس', 'PREMIUM': 'پریمیم',
+  'Sunny Garden': 'دھوپ بھرا باغ', 'the Sunny Garden': 'دھوپ بھرا باغ', 'Rainbow Lake': 'قوسِ قزح کی جھیل', 'the Rainbow Lake': 'قوسِ قزح کی جھیل',
+  'Moonlit Jungle': 'چاندنی جنگل', 'the Moonlit Jungle': 'چاندنی جنگل', 'a singing golden star': 'گانے والا سنہری ستارہ',
+  'a tiny magic drum': 'چھوٹا جادوئی ڈھول', 'a bright red balloon': 'چمکتا سرخ غبارہ',
+  'Featured activities': 'نمایاں سرگرمیاں', 'All activities': 'تمام سرگرمیاں', 'FEATURED ACTIVITY': 'نمایاں سرگرمی',
+  'Teach the Lion!': 'Lion کو سکھائیں!', 'He makes silly mistakes. Can you help?': 'شیر مزاحیہ غلطیاں کرتا ہے۔ کیا آپ اس کی مدد کریں گے؟',
+  'Try again': 'دوبارہ کوشش کریں', 'Next lesson': 'اگلا سبق', 'Finish lesson': 'سبق مکمل کریں',
+  'You taught Lion!': 'آپ نے Lion کو سکھایا!', 'Try another lesson pack': 'سبق کا ایک اور مجموعہ آزمائیں',
+  'Play free lessons again': 'مفت اسباق دوبارہ کھیلیں', 'Unlock 6 more lessons': 'مزید 6 اسباق کھولیں',
+  'Lion learned three letters because you helped. A new lesson pack is ready!': 'آپ کی مدد سے Lion نے تین letters سیکھے۔ اسباق کا نیا مجموعہ تیار ہے!',
+  'Lion learned three letters because you helped. You can play these free lessons again.': 'آپ کی مدد سے Lion نے تین letters سیکھے۔ آپ یہ مفت اسباق دوبارہ کھیل سکتے ہیں۔',
+  'You are a wonderful teacher! Lion learned three new letters.': 'آپ بہت اچھے استاد ہیں! Lion نے تین نئے letters سیکھے۔',
+  'Make a beat with animal sounds!': 'جانوروں کی آوازوں سے دھن بنائیں!',
+  'Pick at least two friends. Then tap the beat dots or generate a groove.': 'کم از کم دو دوست چنیں۔ پھر تھاپ کے نقطوں پر دبائیں یا دھن بنائیں۔',
+  'Three animal sounds are free. Premium opens all six sounds and more ways to mix.': 'جانوروں کی تین آوازیں مفت ہیں۔ پریمیم میں تمام چھ آوازیں اور دھن ملانے کے مزید طریقے کھلتے ہیں۔',
+  'Your beat grid': 'آپ کی تھاپ کی ترتیب', 'Beat kit on · Kick + snare + hats': 'بیٹ کٹ آن · کِک + اسنیئر + ہائی ہیٹ',
+  'Beat kit off': 'بیٹ کٹ آف', 'Clear stage': 'اسٹیج صاف کریں', 'Surprise groove': 'سرپرائز دھن',
+  'Play groove': 'دھن چلائیں', 'Stop': 'روکیں', 'Make another story': 'ایک اور کہانی بنائیں',
+  'Premium unlocks three more animal sounds for your grooves.': 'پریمیم میں دھن کے لیے جانوروں کی تین مزید آوازیں کھلتی ہیں۔',
   'A little learning journey for today.': 'آج کے لیے سیکھنے کا ایک چھوٹا سفر۔',
   "Today's letter": 'آج کا حرف',
   'Meet the letter': 'حرف سے ملیں',
@@ -440,6 +490,7 @@ const urdu: Record<string, string> = Object.assign({
   'Clear': 'صاف کریں',
   'Animal Friends': 'جانور دوست',
   'Tap a friend to hear their sound!': 'جانور کی آواز سننے کے لیے اسے چھوئیں!',
+  'Tap an animal to hear its sound!': 'جانور کی آواز سننے کے لیے اسے چھوئیں!',
   'Tap an animal with 🔊 to hear its sound!': '🔊 والے جانور کو چھو کر اس کی آواز سنیں!',
   'More friends': 'مزید دوست',
   'More letters are waiting!': 'مزید حروف آپ کے منتظر ہیں!',
@@ -598,7 +649,8 @@ const urdu: Record<string, string> = Object.assign({
   'Tap an animal with 🔊 to hear its sound!': 'آواز سننے کے لیے 🔊 والے جانور کو چھوئیں!', 'Tap to feed!': 'کھلانے کے لیے چھوئیں!',
   'Trace a Letter': 'حرف لکھیں', 'Trace progress': 'حرف لکھنے کی پیش رفت', 'Trace the letter to fill it in!': 'حرف کو لکھ کر بھریں!',
   'Where does this friend live?': 'یہ دوست کہاں رہتا ہے؟', 'Wonderful tracing!': 'بہت خوب لکھا!', 'You found every animal pair!': 'آپ نے سب جانوروں کے جوڑے ڈھونڈ لیے!',
-  'You found every friend! ⭐': 'آپ نے سب دوست ڈھونڈ لیے! ⭐', 'You found it! ⭐ 🎉': 'آپ نے ڈھونڈ لیا! ⭐ 🎉', 'Your little collection': 'آپ کا چھوٹا سا مجموعہ',
+  'You found every friend!': 'آپ نے سب دوست ڈھونڈ لیے!', 'You found every friend! ⭐': 'آپ نے سب دوست ڈھونڈ لیے! ⭐',
+  'Well matched!': 'بہت خوب جوڑی ملائی!', 'You found it!': 'آپ نے ڈھونڈ لیا!', 'You found it! ⭐ 🎉': 'آپ نے ڈھونڈ لیا! ⭐ 🎉', 'Your little collection': 'آپ کا چھوٹا سا مجموعہ',
   'Could not check the code. Connect to the internet and try again.': 'کوڈ چیک نہیں ہو سکا۔ انٹرنیٹ سے منسلک ہو کر دوبارہ کوشش کریں۔',
   'This Google Play account has access to the full learning library.': 'اس Google Play اکاؤنٹ کو سیکھنے کے تمام مواد تک رسائی حاصل ہے۔',
   'Every tap makes a brand-new confetti explosion! 🎊': 'ہر بار چھونے پر رنگین کاغذوں کی نئی خوشی بکھرتی ہے! 🎊',
@@ -659,7 +711,7 @@ const wordTranslations: Record<string, string> = {
 // Prefer natural, child-friendly Urdu for common on-screen instructions.
 const naturalUrduTranslations: Record<string, string> = {
   'Sound on?': 'آواز آن کریں؟', 'Let’s play!': 'چلو، کھیلتے ہیں!',
-  'Learn ABC': 'اردو حروف سیکھیں', 'Family controls': 'گھر والوں کی سیٹنگز',
+  'Learn ABC': 'انگریزی حروف سیکھیں', 'Family controls': 'گھر والوں کی سیٹنگز',
   'Child Progress': 'بچے کی پیش رفت', 'Letters explored': 'دیکھے ہوئے حروف',
   'Letters traced': 'حروف کی مشق', 'Activities played': 'کھیلے گئے کھیل',
   'No activities completed in the last 7 days.': 'پچھلے 7 دنوں میں کوئی سرگرمی مکمل نہیں ہوئی۔',
@@ -683,6 +735,7 @@ const naturalUrduTranslations: Record<string, string> = {
   'Tap a color to find out something fun!': 'رنگ کے بارے میں مزے کی بات جاننے کے لیے اس پر دبائیں۔',
   'Tap a shape to find out something fun!': 'شکل کے بارے میں مزے کی بات جاننے کے لیے اس پر دبائیں۔',
   'Tap to feed!': 'کھانا کھلانے کے لیے یہاں دبائیں!',
+  'Hear it': 'سنیں',
   'Tap a letter, picture or animal friend': 'حرف، تصویر یا جانور دوست پر دبائیں۔',
   'Tap an animal with 🔊 to hear its sound!': 'آواز سننے کے لیے 🔊 والے جانور پر دبائیں!',
   'Pick the name of this color': 'اس رنگ کا نام بتائیں۔', 'Pick the name of this shape': 'اس شکل کا نام بتائیں۔',
@@ -733,7 +786,31 @@ const arabic: Record<string, string> = {
   'No activities completed in the last 7 days.': 'لم يكتمل أي نشاط خلال الأيام السبعة الماضية.', 'Practice suggestion': 'اقتراح للتدريب',
   'Trace this letter together:': 'تتبّعا هذا الحرف معًا:', 'Grown-up tip': 'نصيحة للكبار',
   'Trace the letter in the air together, then find something that begins with it.': 'ارسما الحرف في الهواء معًا، ثم ابحثا عن شيء يبدأ به.',
-  'All letters explored': 'تعرّفت إلى جميع الحروف', "Today's 5-minute adventure": 'مغامرة اليوم في خمس دقائق',
+  'All letters explored': 'تعرّفت إلى جميع الحروف', "Today's 5-minute adventure": 'مغامرة اليوم في خمس دقائق', 'Today’s 5-minute adventure': 'مغامرة اليوم في خمس دقائق',
+  'Animal Band': 'فرقة الحيوانات', 'Make a song with your animal friends.': 'اصنع أغنية مع أصدقائك من الحيوانات.',
+  'Build a Little Story': 'لنؤلف قصة قصيرة', 'Pick a friend, a place, and a surprise.': 'اختر صديقًا ومكانًا ومفاجأة.',
+  'You are the story maker!': 'أنت مؤلف القصة!', 'Who is your story about?': 'عن مَن تحكي قصتك؟',
+  'Where will your friend go?': 'إلى أين سيذهب صديقك؟', 'What will your friend find?': 'ماذا سيجد صديقك؟',
+  'Your very own story is ready!': 'قصتك الخاصة جاهزة!', 'Read it again': 'اقرأها مرة أخرى', 'Read my story': 'اقرأ قصتي',
+  'Make another story ✨': 'لنؤلف قصة أخرى ✨', '‹ Back': '‹ رجوع', 'PREMIUM': 'بريميوم',
+  'Sunny Garden': 'الحديقة المشمسة', 'the Sunny Garden': 'الحديقة المشمسة', 'Rainbow Lake': 'بحيرة قوس قزح', 'the Rainbow Lake': 'بحيرة قوس قزح',
+  'Moonlit Jungle': 'الغابة المقمرة', 'the Moonlit Jungle': 'الغابة المقمرة', 'a singing golden star': 'نجمة ذهبية تغني',
+  'a tiny magic drum': 'طبلة سحرية صغيرة', 'a bright red balloon': 'بالون أحمر زاهٍ',
+  'Featured activities': 'الأنشطة المميزة', 'All activities': 'جميع الأنشطة', 'FEATURED ACTIVITY': 'نشاط مميز',
+  'Teach the Lion!': 'علّم الأسد!', 'He makes silly mistakes. Can you help?': 'يرتكب الأسد أخطاءً طريفة. هل يمكنك مساعدته؟',
+  'Try again': 'حاول مرة أخرى', 'Next lesson': 'الدرس التالي', 'Finish lesson': 'إنهاء الدرس',
+  'You taught Lion!': 'لقد علّمت الأسد!', 'Try another lesson pack': 'جرّب مجموعة دروس أخرى',
+  'Play free lessons again': 'العب الدروس المجانية مرة أخرى', 'Unlock 6 more lessons': 'افتح 6 دروس أخرى',
+  'Lion learned three letters because you helped. A new lesson pack is ready!': 'تعلّم الأسد ثلاثة أحرف بمساعدتك. مجموعة دروس جديدة جاهزة!',
+  'Lion learned three letters because you helped. You can play these free lessons again.': 'تعلّم الأسد ثلاثة أحرف بمساعدتك. يمكنك لعب هذه الدروس المجانية مرة أخرى.',
+  'You are a wonderful teacher! Lion learned three new letters.': 'أنت معلم رائع! تعلّم الأسد ثلاثة أحرف جديدة.',
+  'Make a beat with animal sounds!': 'اصنع إيقاعًا بأصوات الحيوانات!',
+  'Pick at least two friends. Then tap the beat dots or generate a groove.': 'اختر صديقين على الأقل. ثم اضغط على نقاط الإيقاع أو أنشئ لحنًا.',
+  'Three animal sounds are free. Premium opens all six sounds and more ways to mix.': 'ثلاثة أصوات حيوانات مجانية. يتيح بريميوم الأصوات الستة وطرقًا أكثر لمزجها.',
+  'Your beat grid': 'شبكة الإيقاع', 'Beat kit on · Kick + snare + hats': 'مجموعة الإيقاع مفعّلة · كيك + سنير + هاي هات',
+  'Beat kit off': 'مجموعة الإيقاع متوقفة', 'Clear stage': 'أخلِ المسرح', 'Surprise groove': 'لحن مفاجئ',
+  'Play groove': 'شغّل اللحن', 'Stop': 'إيقاف', 'Make another story': 'ألّف قصة أخرى',
+  'Premium unlocks three more animal sounds for your grooves.': 'يفتح بريميوم ثلاثة أصوات حيوانات إضافية لإيقاعاتك.',
   'A little learning journey for today.': 'رحلة تعلّم صغيرة لهذا اليوم.', "Today's letter": 'حرف اليوم', 'Meet the letter': 'تعرّف على الحرف',
   'Listen & say': 'استمع وكرّر', 'Trace the letter': 'تتبّع الحرف', 'Trace this letter with your finger. Take your time!': 'تتبّع هذا الحرف بإصبعك. خذ وقتك!',
   'Start tracing': 'ابدأ التتبّع', 'Try it together': 'جرّبا معًا', 'We found it!': 'وجدناه!', 'Adventure complete!': 'اكتملت المغامرة!',
@@ -771,7 +848,8 @@ const arabic: Record<string, string> = {
   'Memory Match': 'لعبة الذاكرة والمطابقة', 'Back': 'رجوع', 'Next friend': 'الصديق التالي',
   'Next match': 'المطابقة التالية', 'Listen to the question': 'استمع إلى السؤال', 'Listen to the letter': 'استمع إلى الحرف',
   'Wonderful tracing!': 'أحسنت تتبّع الحرف!', 'You found every animal pair!': 'وجدت جميع أزواج الحيوانات!',
-  'You found every friend! ⭐': 'وجدت جميع الأصدقاء! ⭐', 'You found it! ⭐ 🎉': 'وجدته! ⭐ 🎉', 'A perfect match!': 'تطابق رائع!',
+  'You found every friend!': 'وجدت جميع الأصدقاء!', 'You found every friend! ⭐': 'وجدت جميع الأصدقاء! ⭐',
+  'Well matched!': 'أحسنت المطابقة!', 'You found it!': 'وجدته!', 'You found it! ⭐ 🎉': 'وجدته! ⭐ 🎉', 'A perfect match!': 'تطابق رائع!',
   'Hooray! You did it!': 'رائع! لقد نجحت!', 'Try another letter!': 'جرّب حرفًا آخر!', 'Please try again': 'حاول مرة أخرى',
   'Privacy policy': 'سياسة الخصوصية',
   'This Google Play account has access to the full learning library.': 'يتيح حساب Google Play هذا الوصول إلى مكتبة التعلّم كاملة.',
@@ -808,7 +886,8 @@ Object.assign(arabic, {
   'Press and hold to enter parent area': 'اضغط باستمرار للدخول إلى منطقة الوالدين', 'Premium is unlocked ⭐': 'تم فتح بريميوم ⭐',
   'Resetting progress does not refund or remove a Google Play purchase.': 'إعادة ضبط التقدّم لا تلغي عملية شراء Google Play ولا تستردّ ثمنها.',
   'Sticker collected!': 'تم جمع الملصق!', 'Stickers collected': 'الملصقات التي جُمعت', 'Tap a letter, picture or animal friend': 'اضغط على حرف أو صورة أو صديق من الحيوانات',
-  'Tap an animal with 🔊 to hear its sound!': 'اضغط على حيوان يحمل 🔊 للاستماع إلى صوته!', 'Trace a Letter': 'تتبّع حرفًا', 'Trace progress': 'تقدّم التتبّع',
+  'Tap an animal with 🔊 to hear its sound!': 'اضغط على حيوان يحمل 🔊 للاستماع إلى صوته!',
+  'Tap an animal to hear its sound!': 'اضغط على حيوان للاستماع إلى صوته!', 'Trace a Letter': 'تتبّع حرفًا', 'Trace progress': 'تقدّم التتبّع',
   'Trace the letter to fill it in!': 'تتبّع الحرف لملئه!', 'Where does this friend live?': 'أين يعيش هذا الصديق؟', 'Your little collection': 'مجموعتك الصغيرة',
   'A LITTLE LEARNING, A LOT OF JOY': 'تعلّم قليل، وفرح كثير', 'A LITTLE PEACE OF MIND': 'راحة بال للكبار',
   'A playful place for little learners to explore the alphabet, trace letters and meet animal friends—at their own pace.': 'مساحة مرحة يتعرّف فيها الصغار على الأبجدية ويتتبّعون الحروف ويلتقون أصدقاء الحيوانات، كلٌّ حسب وتيرته.',
@@ -967,6 +1046,26 @@ function translateTextValue(value: string, language: AppLanguage): string {
     const arabicDigits = (number: string) => number.replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
     const exact = arabic[key] ?? arabicWords[key] ?? arabicColorShapeNames[key];
     if (exact) return `${leading}${exact}${trailing}`;
+    const watchLetterVideo = key.match(/^Watch the Letter ([A-Z]) video$/);
+    if (watchLetterVideo) return `${leading}شاهد فيديو الحرف ${watchLetterVideo[1]}${trailing}`;
+    const letterVideo = key.match(/^Letter ([A-Z]) video$/);
+    if (letterVideo) return `${leading}فيديو الحرف ${letterVideo[1]}${trailing}`;
+    const story = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They shared the surprise with their friends, and everyone danced all the way home\.$/);
+    if (story) return `${leading}في يوم مشرق، ذهب ${arabicWords[story[1]] ?? story[1]} إلى ${arabic[story[2]] ?? story[2]}. وهناك وجد ${arabicWords[story[1]] ?? story[1]} ${arabic[story[3]] ?? story[3]}! شارك المفاجأة مع أصدقائه، ورقص الجميع في طريق عودتهم إلى المنزل.${trailing}`;
+    const lockedChoice = key.match(/^(.+), Premium choice\. Ask a grown-up to unlock\.$/);
+    if (lockedChoice) return `${leading}${arabicWords[lockedChoice[1]] ?? arabic[lockedChoice[1]] ?? lockedChoice[1]}، خيار بريميوم. اطلب مساعدة أحد الكبار لفتحه.${trailing}`;
+    const chapter = key.match(/^CHAPTER (\d+)$/i);
+    if (chapter) return `${leading}الفصل ${arabicDigits(chapter[1])}${trailing}`;
+    const lionQuestion = key.match(/^([A-Z]) is for (.+)\?$/);
+    if (lionQuestion) return `${leading}هل يبدأ ${arabicWords[lionQuestion[2]] ?? lionQuestion[2]} بالحرف ${lionQuestion[1]}؟${trailing}`;
+    const lionPrompt = key.match(/^Lion made a silly mistake! Tap the friend whose name starts with ([A-Z])\.$/);
+    if (lionPrompt) return `${leading}ارتكب الأسد خطأً طريفًا! اضغط على الصديق الذي يبدأ اسمه بالحرف ${lionPrompt[1]}.${trailing}`;
+    const lionCorrect = key.match(/^That's right! ([A-Z]) is for (.+)! 🎉$/);
+    if (lionCorrect) return `${leading}أحسنت! يبدأ ${arabicWords[lionCorrect[2]] ?? lionCorrect[2]} بالحرف ${lionCorrect[1]}! 🎉${trailing}`;
+    const lionTry = key.match(/^Good try! (?:Look for the friend whose name starts with|Find the animal whose name starts with) ([A-Z])\.$/);
+    if (lionTry) return `${leading}محاولة جيدة! ابحث عن الصديق الذي يبدأ اسمه بالحرف ${lionTry[1]}.${trailing}`;
+    const lionTaught = key.match(/^You taught me! ([A-Z]) is for (.+)\.$/);
+    if (lionTaught) return `${leading}لقد علّمتني! يبدأ ${arabicWords[lionTaught[2]] ?? lionTaught[2]} بالحرف ${lionTaught[1]}.${trailing}`;
     const factsTitle = key.match(/^(?:Fun|Interesting) facts about (.+)$/);
     if (factsTitle) return `${leading}حقائق ممتعة عن ${arabicWords[factsTitle[1]] ?? arabic[factsTitle[1]] ?? factsTitle[1]}${trailing}`;
     const letter = key.match(/^Letter ([A-Z])$/);
@@ -1016,6 +1115,26 @@ function translateTextValue(value: string, language: AppLanguage): string {
     const key = value.trim();
     const exact = korean[key] ?? koreanWords[key];
     if (exact) return `${leading}${exact}${trailing}`;
+    const watchLetterVideo = key.match(/^Watch the Letter ([A-Z]) video$/);
+    if (watchLetterVideo) return `${leading}${watchLetterVideo[1]} 글자 영상 보기${trailing}`;
+    const letterVideo = key.match(/^Letter ([A-Z]) video$/);
+    if (letterVideo) return `${leading}${letterVideo[1]} 글자 영상${trailing}`;
+    const story = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They shared the surprise with their friends, and everyone danced all the way home\.$/);
+    if (story) return `${leading}화창한 어느 날, ${koreanWords[story[1]] ?? story[1]}이(가) ${korean[story[2]] ?? story[2]}에 갔어요. 그곳에서 ${koreanWords[story[1]] ?? story[1]}이(가) ${korean[story[3]] ?? story[3]}을(를) 찾았어요! 친구들과 깜짝 선물을 나누고 모두 함께 춤추며 집으로 돌아왔어요.${trailing}`;
+    const lockedChoice = key.match(/^(.+), Premium choice\. Ask a grown-up to unlock\.$/);
+    if (lockedChoice) return `${leading}${koreanWords[lockedChoice[1]] ?? korean[lockedChoice[1]] ?? lockedChoice[1]}, 프리미엄 선택이에요. 보호자에게 잠금 해제를 부탁해요.${trailing}`;
+    const chapter = key.match(/^CHAPTER (\d+)$/i);
+    if (chapter) return `${leading}챕터 ${chapter[1]}${trailing}`;
+    const lionQuestion = key.match(/^([A-Z]) is for (.+)\?$/);
+    if (lionQuestion) return `${leading}${lionQuestion[1]}은(는) ${koreanWords[lionQuestion[2]] ?? lionQuestion[2]}의 첫 글자일까요?${trailing}`;
+    const lionPrompt = key.match(/^Lion made a silly mistake! Tap the friend whose name starts with ([A-Z])\.$/);
+    if (lionPrompt) return `${leading}사자가 엉뚱한 실수를 했어요! 이름이 ${lionPrompt[1]}로 시작하는 친구를 눌러요.${trailing}`;
+    const lionCorrect = key.match(/^That's right! ([A-Z]) is for (.+)! 🎉$/);
+    if (lionCorrect) return `${leading}맞아요! ${koreanWords[lionCorrect[2]] ?? lionCorrect[2]}은(는) ${lionCorrect[1]}로 시작해요! 🎉${trailing}`;
+    const lionTry = key.match(/^Good try! (?:Look for the friend whose name starts with|Find the animal whose name starts with) ([A-Z])\.$/);
+    if (lionTry) return `${leading}잘했어요! 이름이 ${lionTry[1]}로 시작하는 친구를 찾아봐요.${trailing}`;
+    const lionTaught = key.match(/^You taught me! ([A-Z]) is for (.+)\.$/);
+    if (lionTaught) return `${leading}저를 가르쳐 줬어요! ${koreanWords[lionTaught[2]] ?? lionTaught[2]}은(는) ${lionTaught[1]}로 시작해요.${trailing}`;
     const factsTitle = key.match(/^(?:Fun|Interesting) facts about (.+)$/);
     if (factsTitle) return `${koreanWords[factsTitle[1]] ?? factsTitle[1]}의 재미있는 이야기`;
     const unlockFacts = key.match(/^Collect the (.+) sticker to unlock facts$/);
@@ -1110,6 +1229,26 @@ function translateTextValue(value: string, language: AppLanguage): string {
   if (natural) return `${leading}${natural}${trailing}`;
   const exact = urdu[key] ?? wordTranslations[key];
   if (exact) return `${leading}${exact}${trailing}`;
+  const watchLetterVideo = key.match(/^Watch the Letter ([A-Z]) video$/);
+  if (watchLetterVideo) return `${leading}حرف ${watchLetterVideo[1]} کی ویڈیو دیکھیں${trailing}`;
+  const letterVideo = key.match(/^Letter ([A-Z]) video$/);
+  if (letterVideo) return `${leading}حرف ${letterVideo[1]} کی ویڈیو${trailing}`;
+  const story = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They shared the surprise with their friends, and everyone danced all the way home\.$/);
+  if (story) return `${leading}ایک روشن دن، ${wordTranslations[story[1]] ?? urdu[story[1]] ?? story[1]} ${urdu[story[2]] ?? story[2]} گیا۔ وہاں اسے ${urdu[story[3]] ?? story[3]} ملا! اس نے یہ خوشی اپنے دوستوں کے ساتھ بانٹی اور سب ناچتے ہوئے گھر واپس آئے۔${trailing}`;
+  const lockedChoice = key.match(/^(.+), Premium choice\. Ask a grown-up to unlock\.$/);
+  if (lockedChoice) return `${leading}${wordTranslations[lockedChoice[1]] ?? urdu[lockedChoice[1]] ?? lockedChoice[1]}، پریمیم انتخاب۔ اسے کھولنے کے لیے کسی بڑے سے کہیں۔${trailing}`;
+  const chapter = key.match(/^CHAPTER (\d+)$/i);
+  if (chapter) return `${leading}باب ${chapter[1]}${trailing}`;
+  const lionQuestion = key.match(/^([A-Z]) is for (.+)\?$/);
+  if (lionQuestion) return `${leading}کیا ${lionQuestion[2]} حرف ${lionQuestion[1]} سے شروع ہوتا ہے؟${trailing}`;
+  const lionPrompt = key.match(/^Lion made a silly mistake! Tap the friend whose name starts with ([A-Z])\.$/);
+  if (lionPrompt) return `${leading}شیر سے مزاحیہ غلطی ہوئی! اس دوست کو چنیں جس کا نام حرف ${lionPrompt[1]} سے شروع ہوتا ہے۔${trailing}`;
+  const lionCorrect = key.match(/^That's right! ([A-Z]) is for (.+)! 🎉$/);
+  if (lionCorrect) return `${leading}بالکل درست! ${lionCorrect[2]} حرف ${lionCorrect[1]} سے شروع ہوتا ہے! 🎉${trailing}`;
+  const lionTry = key.match(/^Good try! (?:Look for the friend whose name starts with|Find the animal whose name starts with) ([A-Z])\.$/);
+  if (lionTry) return `${leading}اچھی کوشش! اس دوست کو تلاش کریں جس کا نام حرف ${lionTry[1]} سے شروع ہوتا ہے۔${trailing}`;
+  const lionTaught = key.match(/^You taught me! ([A-Z]) is for (.+)\.$/);
+  if (lionTaught) return `${leading}آپ نے مجھے سکھایا! ${lionTaught[2]} حرف ${lionTaught[1]} سے شروع ہوتا ہے۔${trailing}`;
   const decorated = key.match(/^([^A-Za-z0-9]+)([A-Za-z0-9].*)$/);
   if (decorated) {
     const translatedContent = translateText(decorated[2], language);

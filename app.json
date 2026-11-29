@@ -2,7 +2,7 @@
   "expo": {
     "name": "ABC Friends",
     "slug": "abc-friends",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "orientation": "default",
     "scheme": "abckids",
     "icon": "./assets/icon.png",
@@ -22,7 +22,7 @@
     "android": {
       "package": "com.abckids.learning",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 27,
+      "versionCode": 28,
       "adaptiveIcon": {
         "backgroundColor": "#29B9F2",
         "foregroundImage": "./assets/android-icon-foreground.png"

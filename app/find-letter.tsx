@@ -11,6 +11,7 @@ import Animated, { BounceIn, FadeInUp, LinearTransition } from 'react-native-rea
 import { useWrongAnswerFeedback } from '../hooks/useWrongAnswerFeedback';
 import { playUiSound } from '../services/uiSoundEvents';
 import { createFindLetterRound } from '../domain/findLetter';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function FindLetter() {
   const { width, height } = useWindowDimensions();
@@ -41,7 +42,7 @@ export default function FindLetter() {
     <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', justifyContent: 'space-between', alignItems: 'stretch', gap: 14 }}>
     <View style={{ width: landscape ? '31%' : '100%', padding: landscape ? 14 : 24, alignItems: 'center', justifyContent: 'center', borderRadius: 30, backgroundColor: '#DDF4FF', gap: 9 }}>
       <Text style={{ fontSize: 18, fontWeight: '800', color: '#496D81' }}>{translateText('Can you find...', state.language)}</Text><Text style={{ fontSize: landscape ? 62 : 78, fontWeight: '900', color: '#224B69' }}>{target.upper}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={prompt} onPress={() => speak(prompt, true, state.language)}><Text style={{ fontSize: 27 }}>🔊 {translateText('Listen again', state.language)}</Text></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={prompt} onPress={() => speak(prompt, true, state.language)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><VisualAsset emoji="🔊" size={28} /><Text style={{ fontSize: 18 }}>{translateText('Listen again', state.language)}</Text></Pressable>
     </View>
     <View style={{ width: landscape ? '67%' : '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 14, marginTop: landscape ? 0 : 14 }}>
       {options.map((option, index) => <Animated.View key={`${option.upper}-${index}`} entering={FadeInUp.delay(index * 45).duration(220)} layout={LinearTransition.duration(180)} style={{ width: '43%' }}><Pressable accessibilityRole="button" accessibilityLabel={state.language === 'ur' ? `حرف ${option.upper}` : translateText(`Letter ${option.upper}`, state.language)} onPress={() => {
@@ -65,6 +66,6 @@ export default function FindLetter() {
     </View>
     </View>
     <WrongAnswerMessage message={message} />
-    {celebrating && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#478C5E' }}>You found it! ⭐ 🎉</Text><BigButton label={translateText('Next', state.language)} emoji="➡️" attention onPress={() => { setFindRound(createFindLetterRound(available, target.upper)); setRound(round + 1); setCelebrating(false); }} /></Animated.View>}
+    {celebrating && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#478C5E' }}>You found it!</Text><VisualAsset emoji="⭐" size={26} /><VisualAsset emoji="🎉" size={26} /></View><BigButton label={translateText('Next', state.language)} emoji="➡️" attention onPress={() => { setFindRound(createFindLetterRound(available, target.upper)); setRound(round + 1); setCelebrating(false); }} /></Animated.View>}
   </Screen>;
 }

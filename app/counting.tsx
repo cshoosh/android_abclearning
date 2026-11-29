@@ -2,13 +2,15 @@ import { Text } from '../components/AppText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated as NativeAnimated, Image, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
 import { BigButton, Header, Screen } from '../components/ui';
-import { createCountRounds } from '../data/playActivities';
+import { createCountRounds, habitatByAnimal } from '../data/playActivities';
+import { countFeedScenes } from '../data/countFeedScenes';
 import { useAppStore } from '../store/useAppStore';
 import { speak } from '../services/audio';
 import { playUiSound } from '../services/uiSoundEvents';
 import { translateText } from '../localization';
 import Animated, { ZoomIn, FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { AnimalIllustration } from '../components/AnimalIllustration';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function Counting() {
   const { width, height } = useWindowDimensions();
@@ -46,7 +48,7 @@ export default function Counting() {
     onPanResponderTerminate: () => position.setValue({ x: 0, y: 0 }),
   }), [position]);
   const activity = rounds[round];
-  const showSavanna = ['Elephant', 'Giraffe', 'Lion', 'Vulture', 'Zebra'].includes(activity.friend);
+  const habitat = habitatByAnimal[activity.friend] ?? 'grassland';
 
   useEffect(() => {
     if (!state.hydrated) return;
@@ -100,18 +102,18 @@ export default function Counting() {
       <Header title="Count & Feed" />
       <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', alignItems: 'stretch', justifyContent: 'space-between', gap: 12 }}>
       <View ref={animalTarget} collapsable={false} style={{ width: landscape ? '37%' : '100%', borderRadius: 30, padding: landscape ? 13 : 20, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF0C8', gap: landscape ? 6 : 10 }}>
-        {showSavanna && <Image source={require('../assets/scenes/count-feed-savanna.jpg')} accessible={false} style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: 30, opacity: 0.2 }} resizeMode="cover" />}
+        <Image source={countFeedScenes[habitat]} accessible={false} style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: 30, opacity: 0.24 }} resizeMode="cover" />
         <Text style={{ fontSize: 18, fontWeight: '900', color: '#35556A' }}>{translateText(`Can you feed ${activity.friend}?`, state.language)}</Text>
         <NativeAnimated.View accessibilityLabel={translateText(`${activity.friend} is hungry`, state.language)} style={{ transform: [{ scale: munchScale }] }}><AnimalIllustration name={activity.friend} emoji={activity.friendEmoji} size={landscape ? 70 : 100} /></NativeAnimated.View>
-        {count > 0 && <Animated.View key={count} entering={ZoomIn.duration(180)}><Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>{translateText('Yum yum! ⭐', state.language)}</Text></Animated.View>}
+        {count > 0 && <Animated.View key={count} entering={ZoomIn.duration(180)} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>{translateText('Yum yum!', state.language)}</Text><VisualAsset emoji="⭐" size={21} /></Animated.View>}
         <Text style={{ fontSize: 22, fontWeight: '900', color: '#244968', textAlign: 'center' }}>{translateText(`Tap ${activity.target} ${activity.food}!`, state.language)}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={translateText('Hear the counting prompt', state.language)} onPress={() => speak(`Give ${activity.friend} ${activity.target} ${activity.food}`, true, state.language)} style={{ padding: 12, backgroundColor: '#fff', borderRadius: 20 }}>
-          <Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>🔊 Hear it</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><VisualAsset emoji="🔊" size={23} /><Text style={{ fontSize: 18, fontWeight: '900', color: '#244968' }}>Hear it</Text></View>
         </Pressable>
       </View>
       <View style={{ width: landscape ? '61%' : '100%', zIndex: 2, gap: landscape ? 8 : 14, alignItems: 'center' }}>
       <View accessibilityLabel={translateText(`Plate: ${count} of ${activity.target}`, state.language)} style={{ width: '100%', minHeight: landscape ? 74 : 94, borderRadius: 28, backgroundColor: '#E1F3FF', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10, padding: 12 }}>
-        {Array.from({ length: activity.target }, (_, index) => index < count ? <Animated.View key={index} entering={ZoomIn.springify().damping(15)} layout={LinearTransition.duration(160)}><Text style={{ fontSize: 39 }}>{activity.foodEmoji}</Text></Animated.View> : <Text key={index} style={{ fontSize: 39, opacity: 0.22 }}>⚪</Text>)}
+        {Array.from({ length: activity.target }, (_, index) => index < count ? <Animated.View key={index} entering={ZoomIn.springify().damping(15)} layout={LinearTransition.duration(160)}><VisualAsset emoji={activity.foodEmoji} size={42} /></Animated.View> : <View key={index} style={{ opacity: 0.22 }}><VisualAsset emoji="⚪" size={42} /></View>)}
       </View>
       {!done && <View style={{ width: '100%', alignItems: 'center', gap: 8 }}>
         <Text style={{ color: '#35556A', fontWeight: '800', textAlign: 'center' }}>{translateText('Drag food to your friend or tap to feed!', state.language)}</Text>
@@ -121,7 +123,7 @@ export default function Counting() {
           importantForAccessibility="no-hide-descendants"
           style={{ width: 100, height: 100, borderRadius: 28, backgroundColor: '#8DD5A8', alignItems: 'center', justifyContent: 'center', transform: position.getTranslateTransform(), zIndex: 3 }}
         >
-          <Text style={{ fontSize: 62 }}>{activity.foodEmoji}</Text>
+          <VisualAsset emoji={activity.foodEmoji} size={68} />
         </NativeAnimated.View>
         <Pressable
           accessibilityRole="button"
@@ -135,7 +137,7 @@ export default function Counting() {
       </View>}
       </View>
       </View>
-      <Text accessibilityLiveRegion="polite" style={{ fontSize: 20, fontWeight: '900', color: '#46667A' }}>{done ? translateText('Yum yum! ⭐', state.language) : translateText(`${count} of ${activity.target}`, state.language)}</Text>
+      <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><Text style={{ fontSize: 20, fontWeight: '900', color: '#46667A' }}>{done ? translateText('Yum yum!', state.language) : translateText(`${count} of ${activity.target}`, state.language)}</Text>{done && <VisualAsset emoji="⭐" size={22} />}</View>
       {done && <Animated.View entering={FadeInDown.duration(220)}><BigButton label="Feed another friend" emoji="➡️" onPress={playAgain} /></Animated.View>}
       <Text style={{ color: '#607B89', textAlign: 'center', fontWeight: '700' }}>Grown-up tip: count real snacks together after the game.</Text>
     </Screen>

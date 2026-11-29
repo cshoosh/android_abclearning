@@ -11,6 +11,7 @@ import { useWrongAnswerFeedback } from '../hooks/useWrongAnswerFeedback';
 import Animated, { BounceIn, FadeInUp, LinearTransition } from 'react-native-reanimated';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { playUiSound } from '../services/uiSoundEvents';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function Matching() {
   const { width, height } = useWindowDimensions();
@@ -83,7 +84,7 @@ export default function Matching() {
       <View style={{ width: '100%', padding: 14, alignItems: 'center', justifyContent: 'center', flex: landscape ? 1 : undefined, backgroundColor: '#E8E1FF', borderRadius: 28, gap: 4 }}>
         <Text style={{ fontSize: 16, fontWeight: '800', color: '#536A80', textAlign: 'center' }}>{state.language === 'ur' ? 'اس حرف سے کس جانور کا نام شروع ہوتا ہے؟' : translateText('Which animal starts with this letter?', state.language)}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={translateText(`Hear letter ${targetLetter}`, state.language)} onPress={() => { playUiSound('pop'); speak(targetLetter, state.voice, state.language); }} style={{ minWidth: 84, minHeight: 78, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: landscape ? 64 : 84, fontWeight: '900', color: '#344E76' }}>{targetLetter}</Text></Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={state.language === 'ur' ? 'حرف اور لفظ سنیں' : translateText('Hear the letter and animal', state.language)} onPress={() => speak(state.language === 'ur' ? `${targetLetter}، ${targetAnimalName}` : `${letter.upper} is for ${animal.name}`, true, state.language)}><Text style={{ fontSize: 18 }}>🔊 Listen</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={state.language === 'ur' ? 'حرف اور لفظ سنیں' : translateText('Hear the letter and animal', state.language)} onPress={() => speak(state.language === 'ur' ? `${targetLetter}، ${targetAnimalName}` : `${letter.upper} is for ${animal.name}`, true, state.language)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><VisualAsset emoji="🔊" size={22} /><Text style={{ fontSize: 18 }}>Listen</Text></Pressable>
       </View>
       <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D', textAlign: landscape ? 'center' : 'left' }}>{state.language === 'ur' ? 'صحیح لفظ چنیں' : 'Tap the matching animal'}</Text>
     </View>
@@ -94,6 +95,6 @@ export default function Matching() {
     </View>
     </View>
     <WrongAnswerMessage message={message} />
-    {matched && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><Text style={{ fontSize: 24 }}>⭐ Well matched! ⭐</Text><BigButton label="Next match" emoji="➡️" attention onPress={advanceMatch} /></Animated.View>}
+    {matched && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><VisualAsset emoji="⭐" size={26} /><Text style={{ fontSize: 24 }}>Well matched!</Text><VisualAsset emoji="⭐" size={26} /></View><BigButton label="Next match" emoji="➡️" attention onPress={advanceMatch} /></Animated.View>}
   </Screen>;
 }

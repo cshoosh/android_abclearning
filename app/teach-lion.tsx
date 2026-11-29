@@ -8,6 +8,7 @@ import { BigButton, Header, Screen } from '../components/ui';
 import { useAppStore } from '../store/useAppStore';
 import { speak } from '../services/audio';
 import { storybook } from '../theme/tokens';
+import { translateText } from '../localization';
 
 const lessonPacks = [
   [
@@ -42,7 +43,7 @@ export default function TeachTheLion() {
     setAnswer(animal);
     const correct = animal === question.answer;
     if (correct) setSoundFriend(animal);
-    speak(correct ? `You taught me! ${question.letter} is for ${question.answer}.` : `Good try! Find the animal whose name starts with ${question.letter}.`, voice, language);
+    speak(translateText(correct ? `You taught me! ${question.letter} is for ${question.answer}.` : `Good try! Find the animal whose name starts with ${question.letter}.`, language), voice, language);
   };
 
   const next = () => {
@@ -52,7 +53,7 @@ export default function TeachTheLion() {
     else {
       setFinished(true);
       reward('teach-lion');
-      speak('You are a wonderful teacher! Lion learned three new letters.', voice, language);
+      speak(translateText('You are a wonderful teacher! Lion learned three new letters.', language), voice, language);
     }
   };
 
@@ -93,7 +94,7 @@ export default function TeachTheLion() {
               return (
                 <Pressable key={choice} accessibilityRole="button" accessibilityState={{ selected }} disabled={Boolean(answer)} onPress={() => choose(choice)} style={{ flex: 1, minHeight: 118, padding: 8, borderRadius: 25, borderWidth: 3, borderColor: selected ? correct ? storybook.success : storybook.berry : storybook.outline, backgroundColor: color, alignItems: 'center', justifyContent: 'center', gap: 5, shadowColor: storybook.outline, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 0, elevation: 3 }}>
                   <AnimalIllustration name={choice} emoji={choice === 'Bear' ? '🐻' : choice === 'Cat' ? '🐱' : choice === 'Frog' ? '🐸' : choice === 'Panda' ? '🐼' : choice === 'Rabbit' ? '🐰' : choice === 'Zebra' ? '🦓' : choice === 'Koala' ? '🐨' : '🐢'} size={54} />
-                  <Text style={{ fontSize: 13, fontWeight: '900', color: storybook.ink }}>{choice}</Text>
+                  <Text translate={language === 'ur' ? false : true} style={{ fontSize: 13, fontWeight: '900', color: storybook.ink, ...(language === 'ur' ? { writingDirection: 'ltr', textAlign: 'center' as const } : {}) }}>{choice}</Text>
                 </Pressable>
               );
             })}

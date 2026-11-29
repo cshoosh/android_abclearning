@@ -16,6 +16,17 @@ const animalByWord: Record<string, Pick<Letter, 'animal' | 'animalEmoji'>> = {
   'گھوڑے': { animal: 'Horse', animalEmoji: '🐴' },
 };
 
+const visualAssetByWord: Record<string, string> = {
+  'انار': 'pomegranate', 'آم': 'mango', 'بکری': 'goat', 'پتنگ': 'kite', 'تتلی': 'butterfly',
+  'ٹماٹر': 'tomato', 'ثمر': 'fruit-basket', 'جہاز': 'airplane', 'چڑیا': 'sparrow', 'حلوہ': 'halwa',
+  'خرگوش': 'rabbit', 'درخت': 'jungle-tree', 'ڈبہ': 'cardboard-box', 'ذہین': 'brain', 'رکشہ': 'auto-rickshaw',
+  'گاڑی': 'car', 'زرافہ': 'giraffe', 'ژالہ': 'hail-cloud', 'سیب': 'apple', 'شیر': 'lion',
+  'صابن': 'soap', 'ضد': 'stubborn-face', 'طوطا': 'parrot', 'ظرف': 'clay-pot', 'عینک': 'glasses',
+  'غبارہ': 'balloon', 'فانوس': 'lantern', 'قلم': 'fountain-pen', 'کتاب': 'storybook', 'گلاب': 'rose',
+  'لیموں': 'lemon', 'مچھلی': 'fish', 'ناک': 'nose', 'وردی': 'uniform', 'ہاتھی': 'elephant',
+  'یاقوت': 'ruby', 'گھوڑے': 'horse',
+};
+
 export const urduAlphabet: Letter[] = [
   ['ا', 'انار', '🍎'], ['آ', 'آم', '🥭'], ['ب', 'بکری', '🐐'], ['پ', 'پتنگ', '🪁'],
   ['ت', 'تتلی', '🦋'], ['ٹ', 'ٹماٹر', '🍅'], ['ث', 'ثمر', '🍇'], ['ج', 'جہاز', '✈️'],
@@ -28,11 +39,16 @@ export const urduAlphabet: Letter[] = [
   ['ن', 'ناک', '👃'], ['و', 'وردی', '🧥'], ['ہ', 'ہاتھی', '🐘'], ['ی', 'یاقوت', '💎'],
   ['ے', 'گھوڑے', '🐴'],
 ].map(([upper, word, emoji]) => {
-  return { upper, lower: upper, word, emoji, ...animalByWord[word] };
+  return { upper, lower: upper, word, emoji, visualAsset: visualAssetByWord[word], ...animalByWord[word] };
 });
 
 export function getLearningLetters(language: AppLanguage): readonly Letter[] {
   return language === 'ur' ? urduAlphabet : englishAlphabet;
+}
+
+/** The Learn ABC activity teaches A–Z in every interface language. */
+export function getLearnScreenLetters(language: AppLanguage): readonly Letter[] {
+  return language === 'ur' ? englishAlphabet : getLearningLetters(language);
 }
 
 /** Spoken Urdu letter names and vowel marks help the device voice pronounce examples clearly. */

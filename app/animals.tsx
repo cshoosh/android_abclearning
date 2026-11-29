@@ -10,6 +10,7 @@ import { canAccessAnimal, gridColumns } from '../domain/access';
 import { translateText } from '../localization';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
+import { getVisualSource, VisualAsset } from '../components/visualAssets';
 
 type Animal = (typeof animals)[number];
 
@@ -84,12 +85,12 @@ function AnimalFriendCard({
       }}
     >
       <Animated.View style={[iconMotion, { alignItems: 'center', justifyContent: 'center' }]}>
-        {locked ? <Animated.Text style={{ fontSize: cardHeight > 150 ? 58 : 53 }}>🔒</Animated.Text> : <AnimalIllustration name={animal.name} emoji={animal.emoji} size={cardHeight > 150 ? 64 : 58} />}
+        {locked ? <Animated.Image source={getVisualSource('🔒')} resizeMode="contain" style={{ width: cardHeight > 150 ? 58 : 53, height: cardHeight > 150 ? 58 : 53 }} /> : <AnimalIllustration name={animal.name} emoji={animal.emoji} size={cardHeight > 150 ? 64 : 58} />}
       </Animated.View>
       <Text style={{ fontWeight: '900', color: '#19334D', fontSize: 14, marginTop: 4 }}>
         {locked ? 'More friends' : animal.name}
       </Text>
-      <Text style={{ fontSize: 17, marginTop: 3 }}>{locked || !hasAnimalSound(animal.name) ? '' : '🔊'}</Text>
+      {!locked && hasAnimalSound(animal.name) && <VisualAsset emoji="🔊" size={20} />}
     </Pressable>
   );
 }
@@ -107,9 +108,12 @@ export default function Animals() {
   return (
     <Screen>
       <Header title="Animal Friends" />
-      <Text style={{ fontSize: 15, color: '#617989', fontWeight: '700', alignSelf: 'flex-start' }}>
-        Tap an animal with 🔊 to hear its sound!
-      </Text>
+      <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+        <VisualAsset emoji="🔊" size={20} />
+        <Text translate={false} style={{ flex: 1, fontSize: 15, color: '#617989', fontWeight: '700' }}>
+          {translateText('Tap an animal to hear its sound!', language)}
+        </Text>
+      </View>
       <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
         {animals.map((animal, index) => {
           const locked = !canAccessAnimal(index, premium);

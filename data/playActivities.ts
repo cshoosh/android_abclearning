@@ -12,8 +12,8 @@ export const homeChoices = [
   { id: 'mountains', name: 'Mountains', emoji: '⛰️' },
 ] as const;
 
-type HabitatId = (typeof homeChoices)[number]['id'];
-const habitatByAnimal: Record<string, HabitatId> = {
+export type HabitatId = (typeof homeChoices)[number]['id'];
+export const habitatByAnimal: Record<string, HabitatId> = {
   Alligator: 'pond',
   Bear: 'forest',
   Cat: 'home',

@@ -4,25 +4,28 @@ import { router } from 'expo-router';
 import { Text } from '../components/AppText';
 import { ParentPage } from '../components/ParentPage';
 import { Header } from '../components/ui';
-import { getLearningLetters } from '../data/learningLetters';
+import { getLearnScreenLetters, getLearningLetters } from '../data/learningLetters';
 import { getSuggestedPracticeLetter, getWeeklyActivitySummary } from '../domain/parentInsights';
 import { translateText } from '../localization';
 import { useAppStore } from '../store/useAppStore';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function Progress() {
   const progress = useAppStore();
   const letters = getLearningLetters(progress.language);
+  const learnLetters = getLearnScreenLetters(progress.language);
   const belongsToLanguage = (key: string) => progress.language === 'ur'
     ? key.startsWith('ur:')
     : !key.startsWith('ur:');
-  const exploredCount = progress.viewedLetters.filter(belongsToLanguage).length;
+  const exploredKeys = new Set(learnLetters.map(letter => progress.language === 'ur' ? `ur:${letter.upper}` : letter.upper));
+  const exploredCount = progress.viewedLetters.filter(key => belongsToLanguage(key) && exploredKeys.has(key)).length;
   const tracedCount = progress.tracedLetters.filter(belongsToLanguage).length;
   const weekly = getWeeklyActivitySummary(progress.activityHistory, Date.now());
   const availableLetters = progress.premium ? letters : letters.slice(0, 6);
   const practiceLetter = getSuggestedPracticeLetter(availableLetters, progress.viewedLetters, progress.tracedLetters, progress.language === 'ur' ? 'ur' : 'en');
   const isUrdu = progress.language === 'ur';
   const stats = [
-    ['Letters explored', exploredCount, letters.length, '🔤'],
+    ['Letters explored', exploredCount, learnLetters.length, '🔤'],
     ['Letters traced', tracedCount, letters.length, '✍️'],
     ['Activities played', progress.activities.length, 8, '🎮'],
     ['Stars earned', progress.stars, null, '⭐'],
@@ -35,7 +38,7 @@ export default function Progress() {
     <Header title="Child Progress" />
     <View style={{ width: '100%', padding: 18, backgroundColor: '#E8F6FF', borderRadius: 22, marginTop: 5, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
-        <Text translate={false} style={{ fontSize: 18 }}>📅</Text>
+        <VisualAsset emoji="📅" size={22} />
         <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>This week</Text>
       </View>
       {weekly.activities > 0
@@ -44,7 +47,7 @@ export default function Progress() {
     </View>
     <View style={{ width: '100%', padding: 18, backgroundColor: '#FFF4D6', borderRadius: 22, marginTop: 8, gap: 9 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
-        <Text translate={false} style={{ fontSize: 18 }}>💡</Text>
+        <VisualAsset emoji="💡" size={22} />
         <Text style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>Practice suggestion</Text>
       </View>
       {practiceLetter ? <>
@@ -55,14 +58,14 @@ export default function Progress() {
         </View>
         <View style={{ gap: 3 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <Text translate={false}>👨‍👩‍👧</Text>
+            <VisualAsset emoji="👨‍👩‍👧" size={18} />
             <Text style={{ fontSize: 13, fontWeight: '900', color: '#607989' }}>Grown-up tip</Text>
           </View>
           <Text style={{ fontSize: 14, fontWeight: '700', color: '#607989' }}>Trace the letter in the air together, then find something that begins with it.</Text>
         </View>
         <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/tracing', params: { letter: practiceLetter.upper } })} style={{ alignSelf: 'flex-start', paddingHorizontal: 16, paddingVertical: 11, borderRadius: 16, backgroundColor: '#fff' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <Text translate={false}>✍️</Text>
+            <VisualAsset emoji="✍️" size={20} />
             <Text style={{ fontSize: 14, fontWeight: '900', color: '#19334D' }}>Trace a Letter</Text>
           </View>
         </Pressable>
@@ -70,7 +73,7 @@ export default function Progress() {
     </View>
     {stats.map(([label, value, total, emoji]) => <View key={label} style={{ width: '100%', padding: 18, backgroundColor: '#fff', borderRadius: 22, marginTop: 5 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Text translate={false} style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>{emoji}  {translateText(label, progress.language)}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><VisualAsset emoji={emoji} size={24} /><Text translate={false} style={{ fontSize: 17, fontWeight: '900', color: '#19334D' }}>{translateText(label, progress.language)}</Text></View>
         <Text style={{ fontSize: 18, fontWeight: '900', color: '#50829B' }}>{value}{total ? ` / ${total}` : ''}</Text>
       </View>
       {total && <View style={{ height: 9, backgroundColor: '#E9F0F3', borderRadius: 10, marginTop: 12 }}>

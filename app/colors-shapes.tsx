@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { Header, Pill, Screen } from '../components/ui';
-import { ShapeIcon } from '../components/ShapeIcon';
+import { ColorIcon, ShapeIcon } from '../components/ShapeIcon';
 import { colorsAndShapes } from '../data/content';
 import { gridColumns } from '../domain/access';
 import { speak } from '../services/audio';
@@ -11,6 +11,7 @@ import { useAppStore } from '../store/useAppStore';
 import { translateColorShapeName, translateText } from '../localization';
 import { getColorShapeFact } from '../data/colorShapeFacts';
 import Animated, { FadeInUp } from 'react-native-reanimated';
+import { VisualAsset } from '../components/visualAssets';
 
 export default function ColorsShapes() {
   const [mode, setMode] = useState<'Colors' | 'Shapes'>('Colors');
@@ -69,9 +70,9 @@ export default function ColorsShapes() {
                 borderColor: '#fff',
               }}
             >
-              {locked ? <Text style={{ fontSize: width > 600 ? 68 : 57 }}>🔒</Text> : mode === 'Shapes' ? (
+              {locked ? <VisualAsset emoji="🔒" size={width > 600 ? 68 : 57} /> : mode === 'Shapes' ? (
                 <ShapeIcon name={value.name} size={width > 600 ? 108 : 92} />
-              ) : <Text style={{ fontSize: width > 600 ? 68 : 57 }}>{value.emoji}</Text>}
+              ) : <ColorIcon name={value.name} size={width > 600 ? 82 : 70} />}
               <Text translate={false} style={{ fontWeight: '900', fontSize: width > 600 ? 21 : 18, color: '#19334D' }}>
                 {locked ? translateText('More to explore', state.language) : translateColorShapeName(value.name, state.language)}
               </Text>
@@ -84,14 +85,14 @@ export default function ColorsShapes() {
           <View style={{ width: width > 600 ? 94 : 76, height: width > 600 ? 94 : 76, borderRadius: width > 600 ? 30 : 25, backgroundColor: '#FFFFFF', borderWidth: 3, borderColor: selectedValue.color, alignItems: 'center', justifyContent: 'center' }}>
             {mode === 'Shapes'
               ? <ShapeIcon name={selectedValue.name} size={width > 600 ? 65 : 50} />
-              : <Text style={{ fontSize: width > 600 ? 45 : 36 }}>{selectedValue.emoji}</Text>}
+              : <ColorIcon name={selectedValue.name} size={width > 600 ? 56 : 48} />}
           </View>
           <View style={{ flex: 1, gap: 5 }}>
-            <Text style={{ fontSize: 12, fontWeight: '900', color: '#9B7130', letterSpacing: 0.5 }}>💡 Did you know?</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><VisualAsset emoji="💡" size={20} /><Text style={{ fontSize: 12, fontWeight: '900', color: '#9B7130', letterSpacing: 0.5 }}>Did you know?</Text></View>
             <Text style={{ fontSize: 19, fontWeight: '900', color: '#284C65' }}>{selectedValue.name}</Text>
             <Text style={{ fontSize: 14, lineHeight: 20, fontWeight: '700', color: '#526C7B' }}>{selectedFact}</Text>
           </View>
-          <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ fontSize: 22 }}>✨</Text>
+          <VisualAsset emoji="✨" size={24} />
         </Animated.View>
       )}
     </Screen>

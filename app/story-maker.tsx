@@ -8,6 +8,8 @@ import { animals } from '../data/content';
 import { speak } from '../services/audio';
 import { useAppStore } from '../store/useAppStore';
 import { storybook } from '../theme/tokens';
+import { translateText } from '../localization';
+import { VisualAsset } from '../components/visualAssets';
 
 const friends = ['Bear', 'Rabbit', 'Frog', 'Monkey', 'Zebra', 'Panda'] as const;
 const places = [
@@ -31,6 +33,7 @@ export default function StoryMaker() {
   const story = friend && place && treasure
     ? `One bright day, ${friend} went to ${place.name}. There, ${friend} found ${treasure.name}! They shared the surprise with their friends, and everyone danced all the way home.`
     : '';
+  const localizedStory = translateText(story, language);
 
   const restart = () => { setFriend(null); setPlace(null); setTreasure(null); setRead(false); };
 
@@ -70,13 +73,13 @@ export default function StoryMaker() {
           <View style={{ alignItems: 'center', padding: 18, borderRadius: 32, backgroundColor: storybook.sky, borderWidth: 3, borderColor: storybook.outline, gap: 12, overflow: 'hidden' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 134, gap: 4 }}>
               <AnimalIllustration name={friend} emoji={animals.find(item => item.name === friend)?.emoji ?? '🐻'} size={105} />
-              <Text translate={false} style={{ fontSize: 48 }}>{treasure.emoji}</Text>
+              <VisualAsset emoji={treasure.emoji} size={58} />
             </View>
             <View style={{ width: '100%', padding: 16, borderRadius: 24, backgroundColor: storybook.paper, borderWidth: 3, borderColor: storybook.outline }}>
-              <Text style={{ fontSize: 16, lineHeight: 24, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>{story}</Text>
+              <Text style={{ fontSize: 16, lineHeight: 24, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>{localizedStory}</Text>
             </View>
-            <BigButton label={read ? 'Read it again' : 'Read my story'} emoji="🔊" color={storybook.sun} onPress={() => { setRead(true); speak(story, voice, language); if (!read) reward('story-maker'); }} />
-            <Pressable accessibilityRole="button" onPress={restart} style={{ padding: 12 }}><Text style={{ fontSize: 14, fontWeight: '900', color: storybook.ink }}>Make another story ✨</Text></Pressable>
+            <BigButton label={read ? 'Read it again' : 'Read my story'} emoji="🔊" color={storybook.sun} onPress={() => { setRead(true); speak(localizedStory, voice, language); if (!read) reward('story-maker'); }} />
+            <Pressable accessibilityRole="button" onPress={restart} style={{ flexDirection: 'row', alignItems: 'center', gap: 5, padding: 12 }}><Text style={{ fontSize: 14, fontWeight: '900', color: storybook.ink }}>Make another story</Text><VisualAsset emoji="✨" size={20} /></Pressable>
           </View>
         )}
         {step > 0 && step < 3 && <Pressable accessibilityRole="button" onPress={() => { if (step === 1) setFriend(null); if (step === 2) setPlace(null); }} style={{ alignSelf: 'center', padding: 10 }}><Text style={{ fontSize: 13, fontWeight: '800', color: '#526C7B' }}>‹ Back</Text></Pressable>}
@@ -86,8 +89,9 @@ export default function StoryMaker() {
 }
 
 function ChoiceCard({ label, emoji, locked = false, onPress }: { label: string; emoji: string; locked?: boolean; onPress: () => void }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={locked ? `${label}, Premium choice. Ask a grown-up to unlock.` : label} onPress={onPress} style={({ pressed }) => ({ width: '47%', minHeight: 116, padding: 10, borderRadius: 25, borderWidth: 3, borderColor: storybook.outline, backgroundColor: storybook.paper, alignItems: 'center', justifyContent: 'center', gap: 5, transform: [{ scale: pressed ? 0.95 : 1 }], shadowColor: storybook.outline, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.18, shadowRadius: 0, elevation: 3 })}>
-    {locked ? <Text translate={false} style={{ fontSize: 42 }}>🔒</Text> : animals.some(item => item.name === label) ? <AnimalIllustration name={label} emoji={emoji} size={60} /> : <Text translate={false} style={{ fontSize: 42 }}>{emoji}</Text>}
+  const language = useAppStore(state => state.language);
+  return <Pressable accessibilityRole="button" accessibilityLabel={translateText(locked ? `${label}, Premium choice. Ask a grown-up to unlock.` : label, language)} onPress={onPress} style={({ pressed }) => ({ width: '47%', minHeight: 116, padding: 10, borderRadius: 25, borderWidth: 3, borderColor: storybook.outline, backgroundColor: storybook.paper, alignItems: 'center', justifyContent: 'center', gap: 5, transform: [{ scale: pressed ? 0.95 : 1 }], shadowColor: storybook.outline, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.18, shadowRadius: 0, elevation: 3 })}>
+    {locked ? <VisualAsset emoji="🔒" size={48} /> : animals.some(item => item.name === label) ? <AnimalIllustration name={label} emoji={emoji} size={60} /> : <VisualAsset emoji={emoji} size={52} />}
     <Text style={{ fontSize: 13, lineHeight: 17, fontWeight: '900', color: storybook.ink, textAlign: 'center' }}>{label}</Text>
     {locked && <Text style={{ fontSize: 10, fontWeight: '900', color: '#8A6B13' }}>PREMIUM</Text>}
   </Pressable>;

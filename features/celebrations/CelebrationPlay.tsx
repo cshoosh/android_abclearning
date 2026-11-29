@@ -3,6 +3,8 @@ import { Pressable, ScrollView, View, useWindowDimensions, type GestureResponder
 import Animated, { BounceIn, cancelAnimation, Easing, FadeIn, FadeInDown, LinearTransition, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { Text } from '../../components/AppText';
 import { AnimalIllustration } from '../../components/AnimalIllustration';
+import { getVisualSource } from '../../components/visualAssets';
+import { VisualAsset } from '../../components/visualAssets';
 import { Header, Screen } from '../../components/ui';
 import { useAppStore } from '../../store/useAppStore';
 import { playUiSound } from '../../services/uiSoundEvents';
@@ -50,14 +52,14 @@ export function CelebrationPlay() {
         onPress={() => { playUiSound('pop'); setSceneId(item.id); setBurst(null); }}
         style={{ minHeight: 48, paddingHorizontal: 15, borderRadius: 19, backgroundColor: sceneId === item.id ? colors.ink : '#FFFFFF', borderWidth: 2, borderColor: sceneId === item.id ? colors.ink : '#E3EEF3', flexDirection: 'row', alignItems: 'center', gap: 7 }}
       >
-        <Text style={{ fontSize: 18 }}>{item.emoji}</Text>
+        <VisualAsset emoji={item.emoji} size={24} />
         <Text style={{ fontSize: 14, fontWeight: '900', color: sceneId === item.id ? '#FFFFFF' : colors.ink }}>{item.id === 'birthday' ? 'Birthday' : item.id === 'friendship' ? 'Friends' : 'Great job'}</Text>
       </Pressable>)}
     </ScrollView>
 
     <Animated.View key={scene.id} entering={FadeIn.duration(180)} layout={LinearTransition.duration(180)} style={{ width: '100%', height: stageHeight, borderRadius: 32, backgroundColor: scene.color, overflow: 'hidden', borderWidth: 2, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 20 }}>
       {scene.decorations.map((decoration, index) => <FloatingDecoration key={`${scene.id}-${decoration}`} emoji={decoration} index={index} />)}
-      <Text style={{ fontSize: 13, fontWeight: '900', letterSpacing: 1, color: '#607989' }}>🎉  {translateText(scene.id === 'birthday' ? 'A DAY TO CELEBRATE' : scene.id === 'friendship' ? 'SIDE BY SIDE' : 'YOU ARE A STAR', state.language)}  🎉</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><VisualAsset emoji="🎉" size={22} /><Text style={{ fontSize: 13, fontWeight: '900', letterSpacing: 1, color: '#607989' }}>{translateText(scene.id === 'birthday' ? 'A DAY TO CELEBRATE' : scene.id === 'friendship' ? 'SIDE BY SIDE' : 'YOU ARE A STAR', state.language)}</Text><VisualAsset emoji="🎉" size={22} /></View>
       <View pointerEvents="none" style={{ width: '100%', alignItems: 'center', gap: 4 }}>
         <Text style={{ fontSize: landscape ? 25 : 28, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{scene.title}</Text>
         <Text style={{ fontSize: 15, fontWeight: '700', color: '#526C7B', textAlign: 'center' }}>{scene.subtitle}</Text>
@@ -76,9 +78,9 @@ export function CelebrationPlay() {
       </View>
 
       <View pointerEvents="none" style={{ paddingHorizontal: 22, paddingVertical: 8, borderRadius: 24, backgroundColor: '#FFFFFFD9', flexDirection: 'row', alignItems: 'center', gap: 9 }}>
-        <Text style={{ fontSize: landscape ? 34 : 40 }}>{scene.emoji}</Text>
+        <VisualAsset emoji={scene.emoji} size={landscape ? 40 : 48} />
         <Text style={{ fontSize: 13, fontWeight: '900', color: '#35586B' }}>Tap for a surprise!</Text>
-        <Text style={{ fontSize: 24 }}>✨</Text>
+        <VisualAsset emoji="✨" size={28} />
       </View>
 
       <Pressable
@@ -90,9 +92,12 @@ export function CelebrationPlay() {
       {burst && <ConfettiBurst key={burst.id} x={burst.x} y={burst.y} particles={burst.particles} />}
     </Animated.View>
 
-    <Text style={{ fontSize: 13, fontWeight: '800', color: '#687B89', textAlign: 'center' }}>
-      Every tap makes a brand-new confetti explosion! 🎊
-    </Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
+      <Text style={{ fontSize: 13, fontWeight: '800', color: '#687B89', textAlign: 'center' }}>
+        Every tap makes a brand-new confetti explosion! 🎊
+      </Text>
+      <VisualAsset emoji="🎊" size={20} />
+    </View>
   </Screen>;
 }
 
@@ -101,7 +106,7 @@ const StyleSheetAbsoluteFill = { position: 'absolute' as const, top: 0, right: 0
 function ConfettiBurst({ x, y, particles }: { x: number; y: number; particles: ConfettiParticle[] }) {
   return <View pointerEvents="none" style={{ ...StyleSheetAbsoluteFill, zIndex: 4 }}>
     {particles.map((particle, index) => <ConfettiParticleView key={index} x={x} y={y} particle={particle} index={index} />)}
-    <Animated.Text entering={BounceIn.duration(280)} style={{ position: 'absolute', left: x - 18, top: y - 22, fontSize: 38 }}>✨</Animated.Text>
+    <Animated.Image source={getVisualSource('✨')} resizeMode="contain" entering={BounceIn.duration(280)} style={{ position: 'absolute', left: x - 18, top: y - 22, width: 38, height: 38 }} />
   </View>;
 }
 
@@ -139,7 +144,7 @@ function FloatingDecoration({ emoji, index }: { emoji: string; index: number }) 
     { bottom: 82, left: 19 },
     { bottom: 82, right: 20 },
   ];
-  return <Animated.Text entering={FadeInDown.delay(index * 60).duration(300)} pointerEvents="none" style={[floatStyle, { position: 'absolute', ...positions[index], fontSize: 28, zIndex: 1 }]}>{emoji}</Animated.Text>;
+  return <Animated.Image source={getVisualSource(emoji)} resizeMode="contain" entering={FadeInDown.delay(index * 60).duration(300)} style={[floatStyle, { position: 'absolute', ...positions[index], width: 28, height: 28, zIndex: 1 }]} />;
 }
 
 function getAnimalInfo(name: string) {
