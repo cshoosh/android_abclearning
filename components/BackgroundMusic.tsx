@@ -3,10 +3,11 @@ import { AppState } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { usePathname } from 'expo-router';
 import { useAppStore } from '../store/useAppStore';
+import { subscribeBackgroundMusicResume } from '../services/backgroundMusicEvents';
 
 const defaultMusic = require('../assets/music/abc-friends-gentle-loop.mp3');
 const countingMusic = require('../assets/music/count-feed-game-loop.mp3');
-const gameMusic = require('../assets/music/abc-friends-playful-theme-loop.mp3');
+const gameMusic = require('../assets/music/abc-friends-gentle-game-loop.mp3');
 const gameRoutes = new Set(['/find-letter', '/matching', '/games', '/animal-homes', '/memory', '/celebrate']);
 
 export function BackgroundMusic() {
@@ -29,7 +30,7 @@ export function BackgroundMusic() {
     countingPlayer.loop = true;
     countingPlayer.volume = 0.16;
     gamePlayer.loop = true;
-    gamePlayer.volume = 0.16;
+    gamePlayer.volume = 0.3;
   }, [defaultPlayer, countingPlayer, gamePlayer]);
 
   useEffect(() => {
@@ -62,6 +63,14 @@ export function BackgroundMusic() {
       selectedPlayer.pause();
     }
   }, [enabled, hydrated, isForeground, musicContext, defaultPlayer, countingPlayer, gamePlayer, defaultStatus.isLoaded, countingStatus.isLoaded, gameStatus.isLoaded]);
+
+  useEffect(() => subscribeBackgroundMusicResume(() => {
+    const state = useAppStore.getState();
+    if (state.hydrated && state.music && state.onboarded && AppState.currentState === 'active') {
+      const selectedPlayer = musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
+      selectedPlayer.play();
+    }
+  }), [countingPlayer, defaultPlayer, gamePlayer, musicContext]);
 
   useEffect(() => {
     const selectedPlayer = musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;

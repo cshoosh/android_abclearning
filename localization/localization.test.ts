@@ -161,6 +161,8 @@ describe('language support', () => {
   it('covers home, sticker, activity, and parent status copy that was previously missed', () => {
     for (const text of [
       'Language',
+      'Unlock every activity',
+      'Ask a grown-up to open the Parent area.',
       'Eight changing mini-games',
       'Which letter starts this word?',
       'Which letter starts this animal’s name?',

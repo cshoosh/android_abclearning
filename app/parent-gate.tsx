@@ -1,6 +1,6 @@
 import { Text } from '../components/AppText';
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
 import { useLocalSearchParams } from 'expo-router';
 import { Header, Screen } from '../components/ui';
@@ -28,7 +28,9 @@ export default function ParentGate() {
       timer.current = null;
       setReady(true);
       unlock();
-      router.replace(next === 'voice-settings' ? '/parent-settings' : next === 'premium' ? '/parent-premium' : '/parent');
+      const destination = next === 'voice-settings' ? '/parent-settings' : next === 'premium' ? '/parent-premium' : '/parent';
+      router.dismissTo(Platform.OS === 'web' ? '/play' : '/');
+      router.push(destination);
     }, 3000);
   }
 

@@ -13,6 +13,7 @@ import { translateLearningWord, translateText } from '../localization';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { animals } from '../data/content';
 import { LETTER_PROMO_VIDEO_IDS } from '../data/letterPromoVideos';
+import { requestBackgroundMusicResume } from '../services/backgroundMusicEvents';
 import { VisualAsset } from '../components/visualAssets';
 import { WebView } from 'react-native-webview';
 
@@ -84,13 +85,13 @@ export default function Learn() {
         const letterLocked = !canAccessLetter(n, premium);
         return <Pressable key={letter.upper} accessibilityRole="button" accessibilityLabel={translateText(letterLocked ? `Unlock letter ${letter.upper}` : `Letter ${letter.upper}`, language)} onPress={() => letterLocked ? router.push('/parent-gate') : setIndex(n)} style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: n === index ? colors.yellow : '#fff', alignItems: 'center', justifyContent: 'center', opacity: letterLocked ? 0.72 : 1 }}>{letterLocked ? <VisualAsset emoji="🔒" size={25} /> : <Text style={{ fontWeight: '900', color: colors.ink }}>{letter.upper}</Text>}</Pressable>;
       })}</View>}
-    <Modal visible={video !== null} transparent animationType="fade" statusBarTranslucent onRequestClose={() => setVideo(null)}>
+    <Modal visible={video !== null} transparent animationType="fade" statusBarTranslucent onRequestClose={() => { setVideo(null); requestBackgroundMusicResume(); }}>
       <View style={styles.videoBackdrop}>
-        <Pressable accessibilityRole="button" accessibilityLabel={translateText('Close', language)} onPress={() => setVideo(null)} style={StyleSheet.absoluteFill} />
+        <Pressable accessibilityRole="button" accessibilityLabel={translateText('Close', language)} onPress={() => { setVideo(null); requestBackgroundMusicResume(); }} style={StyleSheet.absoluteFill} />
         <View style={[styles.videoPanel, { width: Math.min(width - 32, 760) }]}>
           <View style={styles.videoHeader}>
             <Text style={styles.videoTitle}>{video ? translateText(video.title, language) : ''}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={translateText('Close', language)} onPress={() => setVideo(null)} style={styles.videoClose}><Text style={styles.videoCloseText}>✕</Text></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={translateText('Close', language)} onPress={() => { setVideo(null); requestBackgroundMusicResume(); }} style={styles.videoClose}><VisualAsset emoji="✕" size={20} /></Pressable>
           </View>
           {video && <View style={styles.videoFrame}>
             <WebView
@@ -122,7 +123,6 @@ const styles = StyleSheet.create({
   videoHeader: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 6 },
   videoTitle: { fontSize: 18, fontWeight: '900', color: colors.ink },
   videoClose: { width: 42, height: 42, borderRadius: 15, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
-  videoCloseText: { fontSize: 18, fontWeight: '900', color: colors.ink },
   videoFrame: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000', borderRadius: 16, overflow: 'hidden' },
   webView: { flex: 1, backgroundColor: '#000' },
 });

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, View, type ImageSourcePropType } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { SoapAsset } from './SoapAsset';
 
 const assetByEmoji: Record<string, ImageSourcePropType> = {
@@ -69,7 +70,7 @@ const assetByEmoji: Record<string, ImageSourcePropType> = {
   '✨': require('../assets/ui-icons/magic-wand.png'), '❤️': require('../assets/ui-icons/heart.png'),
   '➡️': require('../assets/ui-icons/arrow-right.png'), '⬅️': require('../assets/ui-icons/arrow-left.png'), '▶️': require('../assets/ui-icons/music.png'),
   '▶': require('../assets/ui-icons/music.png'), '⏹️': require('../assets/ui-icons/timer.png'), '⏳': require('../assets/ui-icons/timer.png'),
-  '↻': require('../assets/ui-icons/retry.png'), '✕': require('../assets/ui-icons/check.png'), '✓': require('../assets/ui-icons/check.png'), '©': require('../assets/ui-icons/gem.png'),
+  '↻': require('../assets/ui-icons/retry.png'), '✓': require('../assets/ui-icons/check.png'), '©': require('../assets/ui-icons/gem.png'),
   '☁️': require('../assets/ui-icons/cloud.png'), '✏️': require('../assets/activity-icons/pencil.png'),
 };
 
@@ -127,6 +128,13 @@ export function renderVisualText(value: string, _fontSize: number): React.ReactN
 
 export function VisualAsset({ emoji, size, assetId }: { emoji: string; size: number; assetId?: string }) {
   if (assetId === 'soap' || emoji === '🧼') return <SoapAsset size={size} />;
+  if (emoji === '✕') {
+    return (
+      <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityLabel="Close">
+        <Path d="m6 6 12 12M18 6 6 18" fill="none" stroke="#244968" strokeWidth={2.8} strokeLinecap="round" />
+      </Svg>
+    );
+  }
   if (emoji === '🔇') {
     return (
       <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>

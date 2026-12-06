@@ -8,11 +8,21 @@ The downloaded 44.1 kHz stereo WAV was encoded as a 128 kbps MP3 for a smaller o
 
 This file was generated through Stable Audio's hosted service on its free plan. Stability AI's current [commercial-use guidance](https://kb.stability.ai/knowledge-base/stable-audio-commerical-and-usage-licensing) permits generated tracks and sound effects to be embedded in mobile apps, including on the Free plan, subject to its Terms of Service and Acceptable Use Policy. A paid plan is not required for this embedded use. Keep this provenance and prompt record with the asset. Stability AI notes that users remain responsible for ensuring their use does not violate another party's rights; generated audio is not a guarantee against third-party claims.
 
-## Playful game theme
+## Gentle game theme
 
-`abc-friends-playful-theme-loop.mp3` plays quietly in the other game activities. Its source, `abc-friends-playful-theme.mp3`, is retained for provenance. The loop is an edited version of “Happy Orchestra for Animation” by JorisVermeer on Pixabay.
+`abc-friends-gentle-game-loop.mp3` is the game-activity theme. It was generated locally in ComfyUI with ACE-Step 1.5 Turbo on December 6, 2026. The 30-second stereo output was joined across its tail and beginning with a two-second crossfade to make a seamless 28-second loop. It was loudness-normalized to -18.5 LUFS with a -6 dB true-peak ceiling and encoded as a 128 kbps, 44.1 kHz MP3. Game playback volume is 0.30.
 
-Source: [Happy Orchestra for Animation by JorisVermeer](https://pixabay.com/music/cartoons-happy-orchestra-for-animation-426284/), downloaded October 20, 2026. The track is identified on Pixabay as AI-generated and free under the [Pixabay Content License](https://pixabay.com/service/license-summary/). Attribution is not required by the license; attribution is retained here for provenance. The track page did not show a Content ID registration notice at download time; check for claims if publishing it on YouTube.
+Generation prompt:
+
+> Bright, energetic and playful instrumental background music for a preschool alphabet and animal learning game. Cheerful, lively sense of discovery and forward motion, upbeat around 112 BPM in a bright major key. Bouncy wooden marimba and crisp but rounded xylophone carry a catchy simple melody, with light pizzicato strings, playful ukulele strums, warm bass, soft handclaps and a light steady percussion groove. Full, colourful and fun without sounding loud or intense; controlled even dynamics, no harsh transients, no aggressive drums or sudden accents. Instrumental only, no vocals, lyrics or speech. Seamless looping arrangement with a compatible ending, no abrupt changes.
+
+ComfyUI used `acestep_v1.5_turbo.safetensors`, `qwen_0.6b_ace15.safetensors`, `qwen_1.7b_ace15.safetensors`, and `ace_1.5_vae.safetensors`; seed `76120488317`, 8 sampler steps, G major. The original 30-second generation is retained as `abc-friends-gentle-game-source.mp3`.
+
+## Retired playful game theme
+
+`abc-friends-playful-theme-loop.mp3` is no longer used by the app. Its source, `abc-friends-playful-theme.mp3`, is retained for provenance. The loop is an edited version of “Happy Orchestra for Animation” by JorisVermeer on Pixabay.
+
+Source: [Happy Orchestra for Animation by JorisVermeer](https://pixabay.com/music/cartoons-happy-orchestra-for-animation-426284/), downloaded October 20, 2026. The track is identified on Pixabay as AI-generated and free under the [Pixabay Content License](https://pixabay.com/service/license-summary/). Attribution is not required by the license; attribution is retained here for provenance.
 
 ## Count & Feed music
 

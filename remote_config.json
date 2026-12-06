@@ -4,27 +4,19 @@
       "name": "Pakistan",
       "expression": "device.country in ['pk']",
       "tagColor": "GREEN"
-    },
-    {
-      "name": "South Korea",
-      "expression": "device.country in ['kr']",
-      "tagColor": "BLUE"
     }
   ],
   "parameters": {
     "language_selector_enabled": {
       "defaultValue": {
-        "value": "false"
+        "value": "true"
       },
       "conditionalValues": {
         "Pakistan": {
           "value": "true"
-        },
-        "South Korea": {
-          "value": "true"
         }
       },
-      "description": "Show the language selector for devices Firebase identifies as being in Pakistan or South Korea.",
+      "description": "Show the language selector for devices Firebase identifies as being in Pakistan only.",
       "valueType": "BOOLEAN"
     },
     "featured_activity_ids": {

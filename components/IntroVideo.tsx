@@ -14,6 +14,7 @@ export function IntroVideo({ language }: { language: AppLanguage }) {
   const player = useVideoPlayer(introVideo, currentPlayer => {
     currentPlayer.loop = false;
     currentPlayer.muted = false;
+    currentPlayer.audioMixingMode = 'mixWithOthers';
     currentPlayer.play();
   });
   const videoHeight = Math.min(landscape ? height * 0.28 : width * 0.52, 248);
