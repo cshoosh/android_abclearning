@@ -58,7 +58,7 @@ export const activities = [
 export const homeActivities = [
   {id:'adventure',title:'Today’s 5-minute adventure',subtitle:'A little learning journey for today.',emoji:'🌟',color:'#FFF1C7',route:'/adventure'},
   {id:'teach-lion',title:'Teach the Lion!',subtitle:'He makes silly mistakes. Can you help?',emoji:'🦁 🎓',color:'#DDF4FF',route:'/teach-lion'},
-  {id:'story-maker',title:'Build a Little Story',subtitle:'Pick a friend, a place, and a surprise.',emoji:'📖 ✨',color:'#F1E5FF',route:'/story-maker'},
+  {id:'story-quest',title:'Story Quest',subtitle:'Follow Lion across the river.',emoji:'🦁 ⭐',color:'#E2F2CB',route:'/story-quest'},
   {id:'animal-band',title:'Animal Band',subtitle:'Make a song with your animal friends.',emoji:'🎵 🐸',color:'#D9F0DE',route:'/animal-band'},
   ...activities,
 ];

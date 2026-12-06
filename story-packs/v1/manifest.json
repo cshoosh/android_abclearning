@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "content": "stories.json",
+  "stories": {
+    "star": {
+      "media": {
+        "scene": "media/lion/scene.jpg",
+        "music": "media/lion/theme.mp3",
+        "routeOne": "media/lion/boat-path.jpg",
+        "routeTwo": "media/lion/log-bridge-path.jpg"
+      }
+    },
+    "shell": {
+      "media": {
+        "scene": "media/turtle/scene.jpg",
+        "routeOne": "media/turtle/bubble-path.jpg",
+        "routeTwo": "media/turtle/lily-path.jpg",
+        "music": "media/turtle/theme.mp3"
+      }
+    },
+    "picnic": {
+      "media": {
+        "scene": "media/panda/scene.jpg",
+        "routeOne": "media/panda/lantern-path.jpg",
+        "routeTwo": "media/panda/pawprint-path.jpg",
+        "music": "media/panda/theme.mp3"
+      }
+    }
+  }
+}

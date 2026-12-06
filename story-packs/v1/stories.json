@@ -1,0 +1,212 @@
+{
+  "version": 4,
+  "locales": [
+    "en",
+    "ur",
+    "ko",
+    "ar"
+  ],
+  "stories": [
+    {
+      "id": "star",
+      "character": "Lion",
+      "title": {
+        "en": "Lion and the Lost Star",
+        "ur": "شیر اور کھویا ہوا ستارہ",
+        "ko": "사자와 길 잃은 별",
+        "ar": "الأسد والنجمة المفقودة"
+      },
+      "mission": {
+        "en": "Help Lion take the little star back to the sky",
+        "ur": "شیر کو ننھا ستارہ واپس آسمان پر پہنچانے میں مدد دو",
+        "ko": "사자가 작은 별을 하늘로 돌려보내도록 도와줘요",
+        "ar": "ساعد الأسد على إعادة النجمة الصغيرة إلى السماء"
+      },
+      "intro": {
+        "en": "A little star fell into the jungle river! Help Lion take it back to the sky.",
+        "ur": "ایک ننھا ستارہ جنگل کے دریا میں گر گیا! شیر کی مدد کرو تاکہ وہ اسے آسمان پر واپس پہنچا سکے۔",
+        "ko": "작은 별이 정글 강에 빠졌어요! 사자가 별을 하늘로 돌려보내도록 도와줘요.",
+        "ar": "سقطت نجمة صغيرة في نهر الغابة! ساعد الأسد على إعادتها إلى السماء."
+      },
+      "challenge": {
+        "en": "Choose a way across the river. Then find the first letter in its name.",
+        "ur": "دریا پار کرنے کا ایک راستہ چنو، پھر اس کے نام کا پہلا حرف ڈھونڈو۔",
+        "ko": "강을 건널 길을 골라요. 그런 다음 길 이름의 첫 글자를 찾아요.",
+        "ar": "اختر طريقًا لعبور النهر، ثم اعثر على الحرف الأول من اسمه."
+      },
+      "cluePrompt": {
+        "en": "Find the first letter in {word}.",
+        "ur": "{word} کا پہلا حرف ڈھونڈو۔",
+        "ko": "{word}의 첫 글자를 찾아요.",
+        "ar": "اعثر على الحرف الأول في {word}."
+      },
+      "clueWord": "BOAT",
+      "endings": [
+        {
+          "id": "share",
+          "title": {
+            "en": "Share the starlight",
+            "ur": "ستارے کی روشنی بانٹو",
+            "ko": "별빛을 나눠요",
+            "ar": "شارك ضوء النجمة"
+          },
+          "text": {
+            "en": "The friends carried the star up the hill. It shone in the sky again!",
+            "ur": "دوست ستارے کو پہاڑی پر لے گئے۔ وہ پھر سے آسمان میں چمکنے لگا!",
+            "ko": "친구들이 별을 언덕 위로 옮겼어요. 별이 다시 하늘에서 빛났어요!",
+            "ar": "حمل الأصدقاء النجمة إلى أعلى التل. فعادت تلمع في السماء!"
+          }
+        },
+        {
+          "id": "tree",
+          "title": {
+            "en": "Place it on the wishing tree",
+            "ur": "اسے خواہشوں کے درخت پر رکھو",
+            "ko": "소원 나무에 올려요",
+            "ar": "ضعها على شجرة الأمنيات"
+          },
+          "text": {
+            "en": "The star shone on the wishing tree. Then it floated back to the sky.",
+            "ur": "ستارہ خواہشوں کے درخت پر چمکا۔ پھر وہ اڑ کر آسمان میں واپس چلا گیا۔",
+            "ko": "별이 소원 나무를 비췄어요. 그리고 하늘로 다시 떠올랐어요.",
+            "ar": "أضاءت النجمة شجرة الأمنيات، ثم عادت تطفو إلى السماء."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "character": "Turtle",
+      "title": {
+        "en": "Turtle and the Glow Shell",
+        "ur": "کچھوا اور چمکتا خول",
+        "ko": "거북이와 빛나는 등껍질",
+        "ar": "السلحفاة والصدفة المضيئة"
+      },
+      "mission": {
+        "en": "Follow the bubbles to find Turtle’s shiny shell",
+        "ur": "کچھوے کا چمکتا خول ڈھونڈنے کے لیے بلبلوں کے پیچھے چلو",
+        "ko": "거북이의 반짝이는 등껍질을 찾으러 거품을 따라가요",
+        "ar": "اتبع الفقاعات للعثور على صدفة السلحفاة اللامعة"
+      },
+      "intro": {
+        "en": "Turtle lost her shiny shell in the moonlit pond! Follow the bubbles to find it.",
+        "ur": "کچھوے کا چمکتا خول چاندنی تالاب میں کھو گیا! اسے ڈھونڈنے کے لیے بلبلوں کے پیچھے چلو۔",
+        "ko": "거북이가 달빛 연못에서 반짝이는 등껍질을 잃어버렸어요! 거품을 따라 찾아봐요.",
+        "ar": "فقدت السلحفاة صدفتها اللامعة في بركة القمر! اتبع الفقاعات للعثور عليها."
+      },
+      "challenge": {
+        "en": "Choose a path through the pond. Then find the first letter in SHELL.",
+        "ur": "تالاب میں ایک راستہ چنو، پھر SHELL کا پہلا حرف ڈھونڈو۔",
+        "ko": "연못을 지나는 길을 골라요. 그런 다음 SHELL의 첫 글자를 찾아요.",
+        "ar": "اختر طريقًا عبر البركة، ثم اعثر على الحرف الأول في SHELL."
+      },
+      "cluePrompt": {
+        "en": "Find the first letter in {word}.",
+        "ur": "{word} کا پہلا حرف ڈھونڈو۔",
+        "ko": "{word}의 첫 글자를 찾아요.",
+        "ar": "اعثر على الحرف الأول في {word}."
+      },
+      "clueWord": "SHELL",
+      "endings": [
+        {
+          "id": "share",
+          "title": {
+            "en": "Put the glowing shell by the pond",
+            "ur": "چمکتا خول تالاب کے پاس رکھو",
+            "ko": "빛나는 등껍질을 연못 옆에 놓아요",
+            "ar": "ضع الصدفة المضيئة بجانب البركة"
+          },
+          "text": {
+            "en": "Turtle placed the shell by the pond. Its gentle glow guided the little fish safely home.",
+            "ur": "کچھوے نے خول تالاب کے پاس رکھ دیا۔ اس کی نرم روشنی ننھی مچھلیوں کو گھر لے گئی۔",
+            "ko": "거북이가 등껍질을 연못 옆에 두자 은은한 빛이 아기 물고기들을 집으로 안내했어요.",
+            "ar": "وضعت السلحفاة الصدفة قرب البركة، فأرشد ضوؤها الأسماك الصغيرة إلى بيوتها."
+          }
+        },
+        {
+          "id": "tree",
+          "title": {
+            "en": "Keep it as a night light",
+            "ur": "اسے رات کی روشنی بناؤ",
+            "ko": "밤 등불로 간직해요",
+            "ar": "احتفظ بها كمصباح ليلي"
+          },
+          "text": {
+            "en": "Turtle put the shell beside her bed. Its soft light helped her dream of the sea.",
+            "ur": "کچھوے نے خول اپنے بستر کے پاس رکھا۔ اس کی نرم روشنی میں اسے سمندر کے خواب آئے۔",
+            "ko": "거북이가 등껍질을 침대 옆에 두었어요. 부드러운 빛을 보며 바다 꿈을 꾸었어요.",
+            "ar": "وضعت السلحفاة الصدفة قرب سريرها. وساعدها ضوؤها الناعم على أن تحلم بالبحر."
+          }
+        }
+      ]
+    },
+    {
+      "id": "picnic",
+      "character": "Panda",
+      "title": {
+        "en": "Panda and the Moon Picnic",
+        "ur": "پانڈا اور چاندنی پکنک",
+        "ko": "판다와 달빛 소풍",
+        "ar": "باندا ونزهة القمر"
+      },
+      "mission": {
+        "en": "Find the picnic basket in the moonlit bamboo grove",
+        "ur": "چاندنی بانس کے باغ میں پکنک کی ٹوکری ڈھونڈو",
+        "ko": "달빛이 비치는 대나무 숲에서 피크닉 바구니를 찾아요",
+        "ar": "اعثر على سلة النزهة في غابة الخيزران المضيئة بالقمر"
+      },
+      "intro": {
+        "en": "Panda’s picnic basket rolled into the bamboo grove! Follow the lanterns and pawprints to find it.",
+        "ur": "پانڈا کی پکنک ٹوکری بانس کے باغ میں چلی گئی! اسے ڈھونڈنے کے لیے لالٹینوں اور پنجوں کے نشانوں کے پیچھے چلو۔",
+        "ko": "판다의 피크닉 바구니가 대나무 숲으로 굴러갔어요! 바구니를 찾으러 등불과 발자국을 따라가요.",
+        "ar": "تدحرجت سلة نزهة باندا إلى غابة الخيزران! اتبع الفوانيس وآثار الأقدام للعثور عليها."
+      },
+      "challenge": {
+        "en": "Choose a path to find the basket. Then find the first letter in BASKET.",
+        "ur": "بانس کے باغ کا راستہ چنو، پھر BASKET کا پہلا حرف ڈھونڈو۔",
+        "ko": "대나무 숲의 길을 고르고 BASKET의 첫 글자를 찾아요.",
+        "ar": "اختر طريقًا في غابة الخيزران، ثم اعثر على الحرف الأول من BASKET."
+      },
+      "cluePrompt": {
+        "en": "Find the first letter in {word}.",
+        "ur": "{word} کا پہلا حرف ڈھونڈو۔",
+        "ko": "{word}의 첫 글자를 찾아요.",
+        "ar": "اعثر على الحرف الأول في {word}."
+      },
+      "clueWord": "BASKET",
+      "endings": [
+        {
+          "id": "share",
+          "title": {
+            "en": "Share the picnic",
+            "ur": "پکنک سب کے ساتھ بانٹو",
+            "ko": "소풍 음식을 나눠요",
+            "ar": "شارك طعام النزهة"
+          },
+          "text": {
+            "en": "Panda found the basket and shared the treats. The forest friends watched the moon together.",
+            "ur": "پانڈا نے ٹوکری ڈھونڈی اور سب کو کھانے کی چیزیں دیں۔ سب دوستوں نے مل کر چاند دیکھا۔",
+            "ko": "판다가 바구니를 찾아 간식을 나눴어요. 숲속 친구들이 함께 달을 바라봤어요.",
+            "ar": "وجدت باندا السلة وشاركت الحلوى مع أصدقائها. وشاهدوا القمر معًا."
+          }
+        },
+        {
+          "id": "tree",
+          "title": {
+            "en": "Save a treat for Owl",
+            "ur": "الو کے لیے ایک نوالہ بچاؤ",
+            "ko": "부엉이에게 간식을 남겨요",
+            "ar": "احتفظ بحلوى للبومة"
+          },
+          "text": {
+            "en": "Panda saved a sweet bun for Owl. They shared it under the moon.",
+            "ur": "پانڈا نے الو کے لیے ایک میٹھا بن بچایا۔ دونوں نے چاند کے نیچے اسے بانٹا۔",
+            "ko": "판다가 부엉이를 위해 달콤한 빵을 남겼어요. 둘은 달빛 아래에서 빵을 나눠 먹었어요.",
+            "ar": "أبقت باندا كعكة حلوة للبومة. وتقاسمتاها تحت ضوء القمر."
+          }
+        }
+      ]
+    }
+  ]
+}
