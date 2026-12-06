@@ -5,7 +5,7 @@ const shapeAssets: Record<string, number> = {
   Circle: require('../assets/shapes/red-circle.png'),
   Square: require('../assets/shapes/blue-square.png'),
   Triangle: require('../assets/shapes/yellow-triangle.png'),
-  Star: require('../assets/shapes/star.png'),
+  Star: require('../assets/shapes/star-shape.png'),
   Rectangle: require('../assets/shapes/green-rectangle.png'),
   Heart: require('../assets/shapes/heart.png'),
 };

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import LottieView from 'lottie-react-native';
 import { Text } from '../components/AppText';
@@ -13,8 +13,8 @@ import type { MiniGameId, MiniGameOption } from '../domain/miniGames';
 import { translateText } from '../localization';
 import { playUiSound } from '../services/uiSoundEvents';
 import { AnimalIllustration } from '../components/AnimalIllustration';
-import { getVisualSource, VisualAsset } from '../components/visualAssets';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { VisualAsset } from '../components/visualAssets';
+import { ShapeIcon } from '../components/ShapeIcon';
 import { getLearningLetters, getSpokenLetterName } from '../data/learningLetters';
 
 const letterChoiceGames = new Set(['balloon-pop', 'first-letter', 'letter-bubbles']);
@@ -153,7 +153,9 @@ export default function Games() {
       </View>;
     }
     return <View style={{ minHeight: 62, justifyContent: 'center', alignItems: 'center', flexDirection: 'row', gap: 8 }}>
-      {round.visual.name
+      {game.id === 'shape-hunt'
+        ? <ShapeIcon name={round.targetId} size={52} />
+        : round.visual.name
         ? <AnimalIllustration name={round.visual.name} emoji={round.visual.emoji ?? '🐾'} size={52} />
         : round.visual.emoji && <VisualAsset emoji={round.visual.emoji} size={game.id === 'first-letter' ? 38 : 48} />}
       {round.visual.text && <Text style={{ fontSize: game.id === 'first-letter' ? 26 : 46, fontWeight: '900', color: '#244968', textAlign: 'center' }}>{round.visual.text}</Text>}
@@ -208,10 +210,9 @@ export default function Games() {
           onPress={() => answer(option)}
           style={({ pressed }) => ({ width: '48%', flexGrow: 1, minHeight: landscape ? Math.min(78, height * 0.23) : 70, maxHeight: landscape ? Math.min(112, height * 0.31) : undefined, borderRadius: 24, padding: 8, backgroundColor: optionBackground(option, index), alignItems: 'center', justifyContent: 'center', gap: 3, opacity: pressed ? 0.82 : 1, borderWidth: done && option.id === round.answerId ? 3 : 0, borderColor: '#4C9561' })}
         >
-          {(game.id === 'balloon-pop' || game.id === 'letter-bubbles') && poppingOptionId === option.id
-            ? done
-              ? <VisualAsset emoji="✨" size={42} />
-              : <LottieView
+          <View style={{ width: 82, height: 70, alignItems: 'center', justifyContent: 'center' }}>
+            {(game.id === 'balloon-pop' || game.id === 'letter-bubbles') && popping && poppingOptionId === option.id
+              ? <LottieView
                 key={`${game.id}-${round.targetId}`}
                 source={game.id === 'balloon-pop' ? balloonPopAnimation : bubblePopAnimation}
                 autoPlay
@@ -223,7 +224,19 @@ export default function Games() {
                 }}
                 style={{ width: 76, height: 76 }}
               />
-            : optionEmoji(option) && <AnimalIllustration name={option.name ?? ''} emoji={optionEmoji(option)!} size={50} />}
+              : game.id === 'shape-hunt'
+                ? <ShapeIcon name={option.name ?? option.label} size={50} />
+                : optionEmoji(option) && <AnimalIllustration name={option.name ?? ''} emoji={optionEmoji(option)!} size={50} />}
+            {done && option.id === round.answerId && <View pointerEvents="none" style={{ position: 'absolute' }}>
+              <LottieView
+                key={`success-${game.id}-${round.targetId}`}
+                source={game.id === 'balloon-pop' ? balloonPopAnimation : bubblePopAnimation}
+                autoPlay
+                loop={false}
+                style={{ width: 82, height: 82 }}
+              />
+            </View>}
+          </View>
           {game.id === 'count-stars' && <VisualAsset emoji="⭐" size={34} />}
           <Text style={{ fontSize: game.id === 'count-stars' ? 28 : 19, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{option.label}</Text>
         </Pressable>
@@ -235,26 +248,5 @@ export default function Games() {
       <WrongAnswerMessage message={message} />
       {done && <BigButton label="Next" emoji="➡️" attention onPress={advance} />}
     </View>
-    {done && <ConfettiOverlay width={width} height={height} />}
   </Screen>;
-}
-
-const confetti = ['🎉', '✨', '⭐', '🎊', '💛', '🌟', '🎈', '🟣', '🔵', '🟢', '🎉', '✨', '⭐', '🎊', '💛', '🌟', '🎈', '🟣', '🔵', '🟢'];
-function ConfettiOverlay({ width, height }: { width: number; height: number }) {
-  const [visible, setVisible] = React.useState(true);
-  useEffect(() => {
-    const timeout = setTimeout(() => setVisible(false), 2600);
-    return () => clearTimeout(timeout);
-  }, []);
-  if (!visible) return null;
-  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { zIndex: 10, overflow: 'hidden' }]}>
-    {confetti.map((item, index) => <AnimatedConfetti key={`${item}-${index}`} item={item} index={index} width={width} height={height} />)}
-  </View>;
-}
-
-function AnimatedConfetti({ item, index, width, height }: { item: string; index: number; width: number; height: number }) {
-  const left = (index * 47 + 13) % Math.max(1, width - 32);
-  const top = (index * 83 + 5) % Math.max(1, height - 40);
-  const size = index % 3 === 0 ? 30 : 24;
-  return <Animated.Image source={getVisualSource(item)} resizeMode="contain" entering={FadeInDown.delay((index % 10) * 50).duration(420)} style={{ position: 'absolute', left, top, width: size, height: size }} />;
 }

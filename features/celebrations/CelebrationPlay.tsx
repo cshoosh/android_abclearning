@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
+import LottieView from 'lottie-react-native';
 import Animated, { BounceIn, cancelAnimation, Easing, FadeIn, FadeInDown, LinearTransition, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { Text } from '../../components/AppText';
 import { AnimalIllustration } from '../../components/AnimalIllustration';
@@ -12,6 +13,8 @@ import { speak } from '../../services/audio';
 import { translateText } from '../../localization';
 import { colors } from '../../theme/tokens';
 import { createConfettiBurst, celebrationScenes, type CelebrationScene, type ConfettiParticle } from './celebrationData';
+
+const celebrationBurstAnimation = require('../../assets/lottie/celebration-burst.json');
 
 type Burst = { id: number; x: number; y: number; particles: ConfettiParticle[] };
 
@@ -89,7 +92,7 @@ export function CelebrationPlay() {
         onPress={celebrate}
         style={{ ...StyleSheetAbsoluteFill }}
       />
-      {burst && <ConfettiBurst key={burst.id} x={burst.x} y={burst.y} particles={burst.particles} />}
+      {burst && <ConfettiBurst key={burst.id} x={burst.x} y={burst.y} width={width} height={stageHeight} particles={burst.particles} />}
     </Animated.View>
 
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
@@ -103,8 +106,11 @@ export function CelebrationPlay() {
 
 const StyleSheetAbsoluteFill = { position: 'absolute' as const, top: 0, right: 0, bottom: 0, left: 0 };
 
-function ConfettiBurst({ x, y, particles }: { x: number; y: number; particles: ConfettiParticle[] }) {
+function ConfettiBurst({ x, y, width, height, particles }: { x: number; y: number; width: number; height: number; particles: ConfettiParticle[] }) {
+  const burstWidth = Math.max(width * 1.45, 420);
+  const burstHeight = Math.max(height * 1.3, 440);
   return <View pointerEvents="none" style={{ ...StyleSheetAbsoluteFill, zIndex: 4 }}>
+    <LottieView source={celebrationBurstAnimation} autoPlay loop={false} resizeMode="cover" style={{ position: 'absolute', left: x - burstWidth / 2, top: y - burstHeight / 2, width: burstWidth, height: burstHeight }} />
     {particles.map((particle, index) => <ConfettiParticleView key={index} x={x} y={y} particle={particle} index={index} />)}
     <Animated.Image source={getVisualSource('✨')} resizeMode="contain" entering={BounceIn.duration(280)} style={{ position: 'absolute', left: x - 18, top: y - 22, width: 38, height: 38 }} />
   </View>;
