@@ -7,6 +7,7 @@ import { useAppStore } from '../store/useAppStore';
 const defaultMusic = require('../assets/music/abc-friends-gentle-loop.mp3');
 const countingMusic = require('../assets/music/count-feed-game-loop.mp3');
 const gameMusic = require('../assets/music/abc-friends-playful-theme-loop.mp3');
+const lionMusic = require('../assets/music/teach-lion-kalimba-adventure-loop.mp3');
 const gameRoutes = new Set(['/find-letter', '/matching', '/games', '/animal-homes', '/memory', '/celebrate']);
 
 export function BackgroundMusic() {
@@ -16,12 +17,14 @@ export function BackgroundMusic() {
   const defaultPlayer = useAudioPlayer(defaultMusic, { updateInterval: 1000 });
   const countingPlayer = useAudioPlayer(countingMusic, { updateInterval: 1000 });
   const gamePlayer = useAudioPlayer(gameMusic, { updateInterval: 1000 });
+  const lionPlayer = useAudioPlayer(lionMusic, { updateInterval: 1000 });
   const defaultStatus = useAudioPlayerStatus(defaultPlayer);
   const countingStatus = useAudioPlayerStatus(countingPlayer);
   const gameStatus = useAudioPlayerStatus(gamePlayer);
+  const lionStatus = useAudioPlayerStatus(lionPlayer);
   const [isForeground, setIsForeground] = useState(AppState.currentState === 'active');
   const lastMusicContext = useRef<string | null>(null);
-  const musicContext = pathname === '/counting' ? 'counting' : gameRoutes.has(pathname) ? 'game' : 'default';
+  const musicContext = pathname === '/teach-lion' ? 'lion' : pathname === '/counting' ? 'counting' : gameRoutes.has(pathname) ? 'game' : 'default';
 
   useEffect(() => {
     defaultPlayer.loop = true;
@@ -30,7 +33,9 @@ export function BackgroundMusic() {
     countingPlayer.volume = 0.16;
     gamePlayer.loop = true;
     gamePlayer.volume = 0.16;
-  }, [defaultPlayer, countingPlayer, gamePlayer]);
+    lionPlayer.loop = true;
+    lionPlayer.volume = 0.4;
+  }, [defaultPlayer, countingPlayer, gamePlayer, lionPlayer]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', nextState => {
@@ -41,9 +46,9 @@ export function BackgroundMusic() {
   }, []);
 
   useEffect(() => {
-    const selectedPlayer = musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
-    const isLoaded = musicContext === 'counting' ? countingStatus.isLoaded : musicContext === 'game' ? gameStatus.isLoaded : defaultStatus.isLoaded;
-    for (const player of [defaultPlayer, countingPlayer, gamePlayer]) {
+    const selectedPlayer = musicContext === 'lion' ? lionPlayer : musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
+    const isLoaded = musicContext === 'lion' ? lionStatus.isLoaded : musicContext === 'counting' ? countingStatus.isLoaded : musicContext === 'game' ? gameStatus.isLoaded : defaultStatus.isLoaded;
+    for (const player of [defaultPlayer, countingPlayer, gamePlayer, lionPlayer]) {
       if (player !== selectedPlayer) player.pause();
     }
     if (hydrated && enabled && isForeground && isLoaded) {
@@ -61,16 +66,16 @@ export function BackgroundMusic() {
     } else {
       selectedPlayer.pause();
     }
-  }, [enabled, hydrated, isForeground, musicContext, defaultPlayer, countingPlayer, gamePlayer, defaultStatus.isLoaded, countingStatus.isLoaded, gameStatus.isLoaded]);
+  }, [enabled, hydrated, isForeground, musicContext, defaultPlayer, countingPlayer, gamePlayer, lionPlayer, defaultStatus.isLoaded, countingStatus.isLoaded, gameStatus.isLoaded, lionStatus.isLoaded]);
 
   useEffect(() => {
-    const selectedPlayer = musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
-    const selectedStatus = musicContext === 'counting' ? countingStatus : musicContext === 'game' ? gameStatus : defaultStatus;
+    const selectedPlayer = musicContext === 'lion' ? lionPlayer : musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
+    const selectedStatus = musicContext === 'lion' ? lionStatus : musicContext === 'counting' ? countingStatus : musicContext === 'game' ? gameStatus : defaultStatus;
     if (!selectedStatus.didJustFinish || !hydrated || !enabled || !isForeground) return;
     void selectedPlayer.seekTo(0).then(() => {
       if (useAppStore.getState().music && useAppStore.getState().onboarded) selectedPlayer.play();
     }).catch(() => undefined);
-  }, [countingPlayer, countingStatus.didJustFinish, defaultPlayer, defaultStatus.didJustFinish, enabled, gamePlayer, gameStatus.didJustFinish, hydrated, isForeground, musicContext]);
+  }, [countingPlayer, countingStatus.didJustFinish, defaultPlayer, defaultStatus.didJustFinish, enabled, gamePlayer, gameStatus.didJustFinish, hydrated, isForeground, lionPlayer, lionStatus.didJustFinish, musicContext]);
 
   return null;
 }

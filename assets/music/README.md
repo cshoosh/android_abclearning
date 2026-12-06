@@ -8,6 +8,16 @@ The downloaded 44.1 kHz stereo WAV was encoded as a 128 kbps MP3 for a smaller o
 
 This file was generated through Stable Audio's hosted service on its free plan. Stability AI's current [commercial-use guidance](https://kb.stability.ai/knowledge-base/stable-audio-commerical-and-usage-licensing) permits generated tracks and sound effects to be embedded in mobile apps, including on the Free plan, subject to its Terms of Service and Acceptable Use Policy. A paid plan is not required for this embedded use. Keep this provenance and prompt record with the asset. Stability AI notes that users remain responsible for ensuring their use does not violate another party's rights; generated audio is not a guarantee against third-party claims.
 
+## Teach the Lion adventure music
+
+`teach-lion-kalimba-adventure-loop.mp3` is a new, distinct 28-second instrumental generated locally in ComfyUI with ACE-Step 1.5 Turbo on December 6, 2026. Its sound is intentionally different from the main game track: a curious four-note kalimba/thumb-piano motif answered by soft airy flute, with warm plucked bass, sparse wooden marimba accents, seed-pod shaker and low frame-drum taps. The lilting 6/8 groove at 96 BPM in D major gives Teach the Lion its own jungle-adventure identity while keeping the beat soft. A two-second tail-to-head crossfade makes the loop seamless; loudness is normalized to -16.5 LUFS with a -4 dB true-peak ceiling and encoded as 128 kbps, 44.1 kHz stereo MP3. It plays only on Teach the Lion at volume 0.4 and follows the app's Music setting.
+
+Generation prompt:
+
+> Original, lively but gentle instrumental theme for a preschool lion alphabet adventure. Give it a distinctive curious four-note thumb-piano and kalimba melody, with a soft airy flute answering the phrase. Use warm plucked bass, a few rounded wooden marimba accents, a delicate seed-pod shaker and soft low frame-drum taps. A lilting 6/8 sway at 96 BPM in D major, playful forward motion and a cozy jungle-exploration feeling. Make the melody memorable, simple and clearly distinct from typical ukulele-and-xylophone children's game music. No ukulele, no handclaps, no bright xylophone lead, no heavy percussion. Instrumental only, no vocals, words, roars or sound effects. Seamless 30-second loop with compatible opening and ending, even soft dynamics, no abrupt accents. Entirely original; do not imitate or reference any existing song, artist, brand or character.
+
+ComfyUI used `acestep_v1.5_turbo.safetensors`, `qwen_0.6b_ace15.safetensors`, `qwen_1.7b_ace15.safetensors`, and `ace_1.5_vae.safetensors`; seed `9438172046`, 8 sampler steps. The 30-second generation is retained in the local ComfyUI output directory.
+
 ## Playful game theme
 
 `abc-friends-playful-theme-loop.mp3` plays quietly in the other game activities. Its source, `abc-friends-playful-theme.mp3`, is retained for provenance. The loop is an edited version of “Happy Orchestra for Animation” by JorisVermeer on Pixabay.

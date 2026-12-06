@@ -1,6 +1,7 @@
 import * as Speech from 'expo-speech';
 import { AppLanguage, speechLocale, translateText } from '../localization';
 let latestSpeechRequest = 0;
+let resolveActiveSpeech: (() => void) | null = null;
 let availableVoices: Promise<Speech.Voice[]> | undefined;
 
 type SpeechStyle = 'default' | 'encouraging';
@@ -22,12 +23,22 @@ export function prepareSpeechVoice(language: AppLanguage) {
   void getUrduVoice().catch(() => undefined);
 }
 
-export function speak(text: string, enabled = true, language: AppLanguage = 'en', style: SpeechStyle = 'default') {
-  if (!enabled) return;
+export function speak(text: string, enabled = true, language: AppLanguage = 'en', style: SpeechStyle = 'default'): Promise<void> {
+  if (!enabled) return Promise.resolve();
 
   const requestId = ++latestSpeechRequest;
+  resolveActiveSpeech?.();
   const phrase = translateText(text, language);
   const isUrdu = language === 'ur';
+  let resolveCompletion!: () => void;
+  const completion = new Promise<void>(resolve => {
+    resolveCompletion = resolve;
+  });
+  resolveActiveSpeech = resolveCompletion;
+  const finish = () => {
+    if (resolveActiveSpeech === resolveCompletion) resolveActiveSpeech = null;
+    resolveCompletion();
+  };
   const options = {
     language: speechLocale(language),
     rate: style === 'encouraging' ? (isUrdu ? 1.03 : 0.98) : (isUrdu ? 0.9 : 0.82),
@@ -37,17 +48,37 @@ export function speak(text: string, enabled = true, language: AppLanguage = 'en'
 
   // Stop the old utterance immediately. Urdu must wait for voice discovery before
   // speaking: otherwise the first intro can start on the engine's English default.
-  void Speech.stop().catch(() => undefined);
+  const stopped = Speech.stop().catch(() => undefined);
+  const speakWithVoice = (voice?: string) => {
+    if (requestId !== latestSpeechRequest) {
+      finish();
+      return;
+    }
+    // Never let Android silently speak Urdu copy with its English default voice.
+    if (isUrdu && !voice) {
+      finish();
+      return;
+    }
+    try {
+      Speech.speak(phrase, {
+        ...options,
+        ...(voice ? { voice } : {}),
+        onDone: finish,
+        onError: finish,
+      });
+    } catch {
+      finish();
+    }
+  };
+
   if (isUrdu) {
-    void getUrduVoice().then(voice => {
-      if (requestId !== latestSpeechRequest) return;
-      // Never let Android silently speak Urdu copy with its English default voice.
-      if (!voice) return;
-      Speech.speak(phrase, { ...options, voice });
-    }).catch(() => undefined);
-    return;
+    void Promise.all([stopped, getUrduVoice()]).then(([, voice]) => {
+      speakWithVoice(voice);
+    }).catch(finish);
+  } else {
+    void stopped.then(() => speakWithVoice());
   }
-  if (requestId === latestSpeechRequest) Speech.speak(phrase, options);
+  return completion;
 }
 
 export type SpeechCheckResult = 'available' | 'unavailable' | 'unknown';
@@ -64,6 +95,8 @@ export function testSpeechVoice(language: AppLanguage): Promise<SpeechCheckResul
     };
     const timeout = setTimeout(() => finish('unknown'), 7000);
     const requestId = ++latestSpeechRequest;
+    resolveActiveSpeech?.();
+    resolveActiveSpeech = null;
     void Speech.stop().catch(() => undefined);
     const playSample = (voice?: string) => {
       if (requestId !== latestSpeechRequest) {
