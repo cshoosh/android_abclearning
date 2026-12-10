@@ -1,71 +1,92 @@
-import { useEffect, useState } from 'react';
-import { AppState, Image, Platform, StyleSheet, View } from 'react-native';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { PlayfulBuddy } from './PlayfulBuddy';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, AppState, Easing, Image, Platform, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
-const portraits = {
+const artwork = {
   Lion: {
-    peek: require('../../assets/first-play/lion-peek.jpg'),
-    hello: require('../../assets/first-play/lion-hello.jpg'),
-    greeting: require('../../assets/first-play/lion-greeting.mp4'),
+    background: require('../../assets/scenes/count-feed-savanna.jpg'),
+    poses: require('../../assets/first-play/lion-poses.png'),
   },
   Rabbit: {
-    peek: require('../../assets/first-play/rabbit-peek.jpg'),
-    hello: require('../../assets/first-play/rabbit-hello.jpg'),
-    greeting: require('../../assets/first-play/rabbit-greeting.mp4'),
+    background: require('../../assets/scenes/count-feed-forest.jpg'),
+    poses: require('../../assets/first-play/rabbit-poses.png'),
   },
 };
 
-export type Buddy = keyof typeof portraits;
+export type Buddy = keyof typeof artwork;
 
-function Greeting({ friend, onEnd }: { friend: Buddy; onEnd: () => void }) {
-  const [ready, setReady] = useState(false);
-  const player = useVideoPlayer(portraits[friend].greeting, instance => {
-    instance.muted = true;
-    instance.loop = false;
-    instance.audioMixingMode = 'mixWithOthers';
-  });
+// Four 16-frame actions from the Blender timeline share an open-eyed rest pose.
+const actionLength = 16;
+const columns = 8;
+const wave = 3;
+
+function useBuddyFrame(shown: boolean, animated: boolean) {
+  const [frame, setFrame] = useState(0);
+  const cursor = useRef({ action: 0, step: 0, wavePending: false });
+
+  useEffect(() => { cursor.current.wavePending = shown; }, [shown]);
 
   useEffect(() => {
-    const syncPlayback = () => {
-      if (AppState.currentState === 'active') player.play();
-      else player.pause();
+    if (!animated) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const pose = cursor.current;
+      if (pose.step === 0) {
+        pose.action = pose.wavePending ? wave : (pose.action + 1 + Math.floor(Math.random() * 3)) % 4;
+        pose.wavePending = false;
+      }
+      setFrame(pose.action * actionLength + pose.step);
+      pose.step = (pose.step + 1) % actionLength;
+      // Finish a pending gesture promptly when the child asks for a wave.
+      timer = setTimeout(tick, pose.wavePending ? 28 : 65);
     };
-    const foreground = AppState.addEventListener('change', syncPlayback);
-    const ended = player.addListener('playToEnd', onEnd);
-    syncPlayback();
-    return () => {
-      foreground.remove();
-      ended.remove();
+    const sync = () => {
+      clearTimeout(timer);
+      if (AppState.currentState === 'active') tick();
     };
-  }, [player, onEnd]);
+    const subscription = AppState.addEventListener('change', sync);
+    sync();
+    return () => { clearTimeout(timer); subscription.remove(); };
+  }, [animated]);
 
-  return <>
-    <VideoView player={player} nativeControls={false} playsInline contentFit="cover"
-      surfaceType={Platform.OS === 'android' ? 'textureView' : 'surfaceView'}
-      onFirstFrameRender={() => setReady(true)} style={styles.video} />
-    {!ready && <Image accessible={false} source={portraits[friend].peek} style={styles.poster} />}
-  </>;
-}
-
-function RevealedBuddy({ friend }: { friend: Buddy }) {
-  const [ended, setEnded] = useState(false);
-  return ended ? <PlayfulBuddy friend={friend} shown /> : <Greeting friend={friend} onEnd={() => setEnded(true)} />;
+  return animated ? frame : 0;
 }
 
 export function BuddyPortrait({ friend, shown }: { friend: Buddy; shown: boolean }) {
   const reducedMotion = useReducedMotion();
+  const rise = useRef(new Animated.Value(0)).current;
+  const [size, setSize] = useState(0);
+  const frame = useBuddyFrame(shown, !reducedMotion);
+  const { background, poses } = artwork[friend];
 
-  return <View pointerEvents="none" style={styles.scene}>
-    {!reducedMotion
-      ? (shown ? <RevealedBuddy friend={friend} /> : <PlayfulBuddy friend={friend} shown={false} />)
-      : <Image accessible={false} source={shown ? portraits[friend].hello : portraits[friend].peek} style={styles.poster} />}
+  useEffect(() => {
+    const target = shown ? 1 : 0;
+    if (reducedMotion) {
+      rise.setValue(target);
+      return;
+    }
+    const animation = Animated.timing(rise, {
+      toValue: target, duration: 680, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== 'web',
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [reducedMotion, rise, shown]);
+
+  return <View pointerEvents="none" style={styles.scene} onLayout={e => setSize(e.nativeEvent.layout.width)}>
+    <Image accessible={false} source={background} style={styles.background} />
+    {size > 0 && <Animated.View style={[styles.viewport, {
+      transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [size * 0.35, 0] }) }],
+    }]}>
+      <Image accessible={false} resizeMode="stretch" fadeDuration={0} source={poses} style={{
+        position: 'absolute', left: -(frame % columns) * size, top: -Math.floor(frame / columns) * size,
+        width: columns * size, height: columns * size,
+      }} />
+    </Animated.View>}
   </View>;
 }
 
 const styles = StyleSheet.create({
   scene: { width: '100%', aspectRatio: 1, overflow: 'hidden' },
-  video: { position: 'absolute', width: '100%', height: '100%' },
-  poster: { width: '100%', height: '100%' },
+  background: { width: '100%', height: '100%' },
+  viewport: { ...StyleSheet.absoluteFill, overflow: 'hidden', direction: 'ltr' },
 });
