@@ -32,7 +32,7 @@ function Greeting({ friend }: { friend: Buddy }) {
     <VideoView player={player} nativeControls={false} playsInline contentFit="cover"
       surfaceType={Platform.OS === 'android' ? 'textureView' : 'surfaceView'}
       onFirstFrameRender={() => setReady(true)} style={styles.video} />
-    {!ready && <Image accessible={false} source={portraits[friend].hello} style={styles.poster} />}
+    {!ready && <Image accessible={false} source={portraits[friend].peek} style={styles.poster} />}
   </>;
 }
 
