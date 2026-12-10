@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, AppState, Easing, Image, Platform, StyleSheet, View } from 'react-native';
+import { Animated, AppState, Easing, Image, PixelRatio, Platform, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 const artwork = {
   Lion: {
     background: require('../../assets/scenes/count-feed-savanna.jpg'),
     poses: require('../../assets/first-play/lion-poses.png'),
+    detailedPoses: require('../../assets/first-play/lion-poses-detail.png'),
   },
   Rabbit: {
     background: require('../../assets/scenes/count-feed-forest.jpg'),
     poses: require('../../assets/first-play/rabbit-poses.png'),
+    detailedPoses: require('../../assets/first-play/rabbit-poses-detail.png'),
   },
 };
 
@@ -19,6 +21,7 @@ export type Buddy = keyof typeof artwork;
 const actionLength = 16;
 const columns = 8;
 const wave = 3;
+const standardFramePixels = 224;
 
 function useBuddyFrame(shown: boolean, animated: boolean) {
   const [frame, setFrame] = useState(0);
@@ -57,7 +60,8 @@ export function BuddyPortrait({ friend, shown }: { friend: Buddy; shown: boolean
   const rise = useRef(new Animated.Value(0)).current;
   const [size, setSize] = useState(0);
   const frame = useBuddyFrame(shown, !reducedMotion);
-  const { background, poses } = artwork[friend];
+  const { background, poses, detailedPoses } = artwork[friend];
+  const sheet = PixelRatio.getPixelSizeForLayoutSize(size) > standardFramePixels ? detailedPoses : poses;
 
   useEffect(() => {
     const target = shown ? 1 : 0;
@@ -77,7 +81,7 @@ export function BuddyPortrait({ friend, shown }: { friend: Buddy; shown: boolean
     {size > 0 && <Animated.View style={[styles.viewport, {
       transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [size * 0.35, 0] }) }],
     }]}>
-      <Image accessible={false} resizeMode="stretch" fadeDuration={0} source={poses} style={{
+      <Image accessible={false} resizeMode="stretch" fadeDuration={0} source={sheet} style={{
         position: 'absolute', left: -(frame % columns) * size, top: -Math.floor(frame / columns) * size,
         width: columns * size, height: columns * size,
       }} />
