@@ -8,6 +8,11 @@ import { getColorShapeFact } from '../data/colorShapeFacts';
 import { getStickerFact } from '../data/stickerFacts';
 
 describe('language support', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes the first-play prompt in %s', language => {
+    const prompt = 'Tap a friend to play peekaboo!';
+    expect(translateText(prompt, language)).not.toBe(prompt);
+  });
+
   it('localizes the lion mascot accessibility label', () => {
     const label = 'A friendly lion mascot';
     for (const language of ['ur', 'ko', 'ar'] as const) {
