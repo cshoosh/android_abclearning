@@ -5,13 +5,13 @@ Android purchases use Google Play Billing through RevenueCat's native SDK and se
 ## Product decision
 
 - Sell one non-consumable, one-time Premium unlock for the full learning library. The product does not auto-renew.
-- Standard Pakistan price is PKR 1,299 and launch price is PKR 999. Google Play price charming currently rounds these to PKR 1,300 and PKR 1,000 in the buyer-facing checkout. The app uses store-returned prices so it never advertises an amount different from checkout.
+- The Pakistan launch price is PKR 300; the standard comparison price is PKR 1,300 in the buyer-facing checkout. The app uses store-returned prices so it never advertises an amount different from checkout.
 - RevenueCat does not apply Google Play discount offers to one-time products. Keep a regular product and a lower-priced launch product attached to the same entitlement, and switch the current offering when the promotion ends.
 - Existing buyers of the previous subscription product keep access while RevenueCat reports the same entitlement as active. Do not remove or detach the legacy subscription product from `premium_access` while existing customers may still be active.
 
 ## Store and RevenueCat catalog
 
-1. Create and activate the Google Play one-time, non-consumable products `abc_friends_premium_lifetime` (standard) and `abc_friends_premium_launch_999` (launch price). Both are Pakistan-only and have a single Buy purchase option. The existing subscription cannot be converted into a one-time product.
+1. Create and activate the Google Play one-time, non-consumable products `abc_friends_premium_lifetime` (standard) and `abc_friends_premium_launch_999` (launch price). Both have a single Buy purchase option; manage availability and regional prices in Play Console. The existing subscription cannot be converted into a one-time product.
 2. Keep the existing RevenueCat Android app for package `com.abckids.learning` and its Google Play Developer API connection.
 3. Import both one-time products into RevenueCat as non-consumables and attach each to the existing `premium_access` entitlement. Keep legacy subscription products attached for already-active customers.
 4. The active `default` offering has the launch product as its `Lifetime` package. The `premium_standard` offering retains the regular lifetime product as the comparison price and as the standard price to switch back to when the promotion ends.

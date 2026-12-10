@@ -8,6 +8,13 @@ import { getColorShapeFact } from '../data/colorShapeFacts';
 import { getStickerFact } from '../data/stickerFacts';
 
 describe('language support', () => {
+  it('localizes the lion mascot accessibility label', () => {
+    const label = 'A friendly lion mascot';
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      expect(translateText(label, language)).not.toBe(label);
+    }
+  });
+
   it('localizes the animal sound hint in every supported language', () => {
     const copy = 'Tap an animal to hear its sound!';
     for (const language of ['ur', 'ko', 'ar'] as const) {
