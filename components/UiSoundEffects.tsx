@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useAudioPlayer } from 'expo-audio';
+import { usePathname } from 'expo-router';
 import { useAppStore } from '../store/useAppStore';
 import { subscribeUiSounds } from '../services/uiSoundEvents';
 
@@ -11,13 +12,16 @@ const feedSound = require('../assets/sounds/feed-eat.mp3');
 const feedMissSound = require('../assets/sounds/feed-miss.mp3');
 
 export function UiSoundEffects() {
+  const pathname = usePathname();
+  const onboarded = useAppStore(state => state.onboarded);
+  const selectingFriend = !onboarded && (pathname === '/' || pathname === '/play');
   const popPlayer = useAudioPlayer(popSound);
   const successPlayer = useAudioPlayer(successSound);
   const bubblePopPlayer = useAudioPlayer(bubblePopSound);
   const balloonPopPlayer = useAudioPlayer(balloonPopSound);
   const feedPlayer = useAudioPlayer(feedSound);
   const feedMissPlayer = useAudioPlayer(feedMissSound);
-  const enabled = useAppStore(state => state.hydrated && state.effects);
+  const enabled = useAppStore(state => state.hydrated && state.effects) && !selectingFriend;
   const stars = useAppStore(state => state.stars);
   const hydrated = useAppStore(state => state.hydrated);
   const previousStars = useRef<number | null>(null);
@@ -33,7 +37,7 @@ export function UiSoundEffects() {
 
   useEffect(() => subscribeUiSounds(sound => {
     const state = useAppStore.getState();
-    if (!state.hydrated || !state.effects) return;
+    if (!state.hydrated || !state.effects || selectingFriend) return;
     const player = sound === 'pop'
       ? popPlayer
       : sound === 'success'
@@ -45,7 +49,7 @@ export function UiSoundEffects() {
     void player.seekTo(0).catch(() => undefined);
     const current = useAppStore.getState();
     if (current.hydrated && current.effects) player.play();
-  }), [popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer, feedPlayer, feedMissPlayer]);
+  }), [popPlayer, successPlayer, bubblePopPlayer, balloonPopPlayer, feedPlayer, feedMissPlayer, selectingFriend]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -56,7 +60,7 @@ export function UiSoundEffects() {
     if (stars > previousStars.current) {
       previousStars.current = stars;
       const state = useAppStore.getState();
-      if (state.effects) {
+      if (state.effects && !selectingFriend) {
         successPlayer.volume = 0.38;
         void successPlayer.seekTo(0).catch(() => undefined);
         successPlayer.play();
@@ -64,7 +68,7 @@ export function UiSoundEffects() {
     } else {
       previousStars.current = stars;
     }
-  }, [hydrated, stars, successPlayer]);
+  }, [hydrated, stars, successPlayer, selectingFriend]);
 
   useEffect(() => {
     if (!enabled) {

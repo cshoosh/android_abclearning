@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { AnimalSoundPlayback } from '../../components/AnimalSoundPlayback';
 import { Text } from '../../components/AppText';
 import { GooglePlayDownloadButton } from '../../components/GooglePlayDownloadButton';
 import { BigButton, LanguageSwitcher, Screen } from '../../components/ui';
 import { avatarOptions } from '../../data/content';
 import { translateText } from '../../localization';
 import { useAppStore } from '../../store/useAppStore';
+import { requestBackgroundMusicResume } from '../../services/backgroundMusicEvents';
 import { colors, radius, space } from '../../theme/tokens';
 import { BuddyPortrait, type Buddy } from './BuddyPortrait';
 
@@ -14,17 +14,16 @@ const friends = avatarOptions.filter((animal): animal is typeof animal & { name:
   animal.name === 'Lion' || animal.name === 'Rabbit');
 
 export function BuddyWelcome() {
-  const { language, effects, music, voice, patch } = useAppStore();
-  const [turn, setTurn] = useState<{ friend: Buddy; avatar: string; shown: boolean; audible: boolean; count: number } | null>(null);
-  const sound = effects || music || voice;
+  const { language, music, patch } = useAppStore();
+  const [turn, setTurn] = useState<{ friend: Buddy; avatar: string; shown: boolean } | null>(null);
 
   return <Screen>
     <View style={styles.controls}>
       <View style={styles.language}><LanguageSwitcher inline /></View>
-      <BigButton small emoji={sound ? '🔊' : '🔇'} label={sound ? 'Sound off' : 'Sound on'}
+      <BigButton small emoji={music ? '🎵' : '🔇'} label={music ? 'Music off' : 'Music on'}
         onPress={() => {
-          setTurn(previous => previous && { ...previous, audible: false });
-          patch({ effects: !sound, music: !sound, voice: !sound });
+          patch({ music: !music });
+          requestBackgroundMusicResume();
         }} />
     </View>
     <View style={styles.stage}>
@@ -36,12 +35,11 @@ export function BuddyWelcome() {
           return <Pressable key={name} accessibilityRole="button" accessibilityState={{ selected }}
             accessibilityLabel={translateText(name, language)}
             onPress={() => {
+              requestBackgroundMusicResume();
               setTurn(previous => ({
                 friend: name,
                 avatar: emoji,
-                audible: effects,
                 shown: previous?.friend === name ? !previous.shown : true,
-                count: (previous?.count ?? 0) + 1,
               }));
             }}
             style={({ pressed }) => [styles.friend, selected && styles.selected, pressed && styles.pressed]}>
@@ -53,7 +51,6 @@ export function BuddyWelcome() {
       {turn && <BigButton label="Let’s play!" emoji="➡️" onPress={() => patch({ avatar: turn.avatar, onboarded: true })} />}
     </View>
     <GooglePlayDownloadButton />
-    {turn?.audible && effects && <AnimalSoundPlayback key={turn.count} animalName={turn.friend} enabled={effects} maxDurationMs={1200} />}
   </Screen>;
 }
 

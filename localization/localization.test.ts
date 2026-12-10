@@ -8,6 +8,12 @@ import { getColorShapeFact } from '../data/colorShapeFacts';
 import { getStickerFact } from '../data/stickerFacts';
 
 describe('language support', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes the selection-screen music toggle in %s', language => {
+    for (const label of ['Music on', 'Music off']) {
+      expect(translateText(label, language)).not.toBe(label);
+    }
+  });
+
   it.each(['ur', 'ko', 'ar'] as const)('localizes the first-play prompt in %s', language => {
     const prompt = 'Tap a friend to play peekaboo!';
     expect(translateText(prompt, language)).not.toBe(prompt);
