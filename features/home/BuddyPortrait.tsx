@@ -1,59 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, AppState, Easing, Image, PixelRatio, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Image, PixelRatio, Platform, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
+import { useBuddyFrame } from './useBuddyFrame';
 
 const artwork = {
   Lion: {
     background: require('../../assets/scenes/count-feed-savanna.jpg'),
-    poses: require('../../assets/first-play/lion-poses.png'),
-    detailedPoses: require('../../assets/first-play/lion-poses-detail.png'),
+    poses: require('../../assets/first-play/lion-sprites.png'),
+    detailedPoses: require('../../assets/first-play/lion-sprites-detail.png'),
   },
   Rabbit: {
     background: require('../../assets/scenes/count-feed-forest.jpg'),
-    poses: require('../../assets/first-play/rabbit-poses.png'),
-    detailedPoses: require('../../assets/first-play/rabbit-poses-detail.png'),
+    poses: require('../../assets/first-play/rabbit-sprites.png'),
+    detailedPoses: require('../../assets/first-play/rabbit-sprites-detail.png'),
   },
 };
 
 export type Buddy = keyof typeof artwork;
 
-// Four 16-frame actions from the Blender timeline share an open-eyed rest pose.
-const actionLength = 16;
-const columns = 8;
-const wave = 3;
+// ImageGen idle and greeting poses share one atlas and an open-eyed rest frame.
+const columns = 4;
 const standardFramePixels = 224;
-
-function useBuddyFrame(shown: boolean, animated: boolean) {
-  const [frame, setFrame] = useState(0);
-  const cursor = useRef({ action: 0, step: 0, wavePending: false });
-
-  useEffect(() => { cursor.current.wavePending = shown; }, [shown]);
-
-  useEffect(() => {
-    if (!animated) return;
-    let timer: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      const pose = cursor.current;
-      if (pose.step === 0) {
-        pose.action = pose.wavePending ? wave : (pose.action + 1 + Math.floor(Math.random() * 3)) % 4;
-        pose.wavePending = false;
-      }
-      setFrame(pose.action * actionLength + pose.step);
-      pose.step = (pose.step + 1) % actionLength;
-      // Finish a pending gesture promptly when the child asks for a wave.
-      timer = setTimeout(tick, pose.wavePending ? 28 : 65);
-    };
-    const sync = () => {
-      clearTimeout(timer);
-      if (AppState.currentState === 'active') tick();
-    };
-    const subscription = AppState.addEventListener('change', sync);
-    sync();
-    return () => { clearTimeout(timer); subscription.remove(); };
-  }, [animated]);
-
-  return animated ? frame : 0;
-}
 
 export function BuddyPortrait({ friend, shown }: { friend: Buddy; shown: boolean }) {
   const reducedMotion = useReducedMotion();
