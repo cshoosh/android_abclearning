@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { AnimalSoundPlayback } from '../../components/AnimalSoundPlayback';
 import { Text } from '../../components/AppText';
 import { GooglePlayDownloadButton } from '../../components/GooglePlayDownloadButton';
@@ -8,24 +8,14 @@ import { avatarOptions } from '../../data/content';
 import { translateText } from '../../localization';
 import { useAppStore } from '../../store/useAppStore';
 import { colors, radius, space } from '../../theme/tokens';
+import { BuddyPortrait, type Buddy } from './BuddyPortrait';
 
-const portraits = {
-  Lion: {
-    hello: require('../../assets/first-play/lion-hello.jpg'),
-    peek: require('../../assets/first-play/lion-peek.jpg'),
-  },
-  Rabbit: {
-    hello: require('../../assets/first-play/rabbit-hello.jpg'),
-    peek: require('../../assets/first-play/rabbit-peek.jpg'),
-  },
-};
-type Friend = keyof typeof portraits;
-const friends = avatarOptions.filter((animal): animal is typeof animal & { name: Friend } =>
+const friends = avatarOptions.filter((animal): animal is typeof animal & { name: Buddy } =>
   animal.name === 'Lion' || animal.name === 'Rabbit');
 
 export function BuddyWelcome() {
   const { language, effects, music, voice, patch } = useAppStore();
-  const [turn, setTurn] = useState<{ friend: Friend; avatar: string; shown: boolean; audible: boolean; count: number } | null>(null);
+  const [turn, setTurn] = useState<{ friend: Buddy; avatar: string; shown: boolean; audible: boolean; count: number } | null>(null);
   const sound = effects || music || voice;
 
   return <Screen>
@@ -55,7 +45,7 @@ export function BuddyWelcome() {
               }));
             }}
             style={({ pressed }) => [styles.friend, selected && styles.selected, pressed && styles.pressed]}>
-            <Image accessible={false} source={portraits[name][selected && turn.shown ? 'hello' : 'peek']} style={styles.portrait} />
+            <BuddyPortrait friend={name} shown={selected && turn.shown} />
             <Text style={styles.name}>{name}</Text>
           </Pressable>;
         })}
@@ -77,6 +67,5 @@ const styles = StyleSheet.create({
   friend: { flex: 1, overflow: 'hidden', backgroundColor: colors.white, borderRadius: radius.lg, borderWidth: 4, borderColor: colors.white },
   selected: { borderColor: colors.navy },
   pressed: { opacity: 0.9 },
-  portrait: { width: '100%', aspectRatio: 1 },
   name: { textAlign: 'center', paddingVertical: space.sm, fontSize: 20, fontWeight: '800', color: colors.ink },
 });
