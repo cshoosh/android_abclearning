@@ -21,10 +21,12 @@ Install Expo Go on a device and scan the development QR code, or run `npm run an
 ## Quality checks
 
 ```sh
-npm run lint
+npm run lint          # Includes the automatic translation gate
 npm run typecheck
 npm test
 ```
+
+Every feature must include Urdu, Korean and Arabic translations with its English copy. Follow [the localization workflow](docs/LOCALIZATION.md); missing covered source copy fails lint, tests and the web build. GitHub Actions runs the same checks on pushes and pull requests.
 
 ## Activities
 

@@ -43,7 +43,7 @@ export default function Stickers() {
         </View>
       </View>
 
-      <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars)} />
+      <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars, language)} />
 
       <View style={{ width: '100%', maxWidth: 760, gap: 11, alignSelf: 'center' }}>
         {visibleAnimals.map(animal => {
@@ -102,7 +102,7 @@ export default function Stickers() {
             <Text style={{ width: '100%', padding: 16, borderRadius: 20, backgroundColor: '#FFF0C5', fontSize: 16, lineHeight: 23, fontWeight: '800', color: '#35586B', textAlign: 'center' }}>
               {getStickerFact(selectedAnimal.name, language)}
             </Text>
-            <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars)} />
+            <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars, language)} />
           </View>;
         })()}
       </BottomSheet>

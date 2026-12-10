@@ -1,3 +1,5 @@
+import { messages, translateMessage } from './messages';
+
 export const languageMetadata = {
   en: { label: 'English', nativeLabel: 'English', direction: 'ltr', speechLocale: 'en-US' },
   ar: { label: 'Arabic', nativeLabel: 'العربية', direction: 'rtl', speechLocale: 'ar-SA' },
@@ -1063,12 +1065,13 @@ Object.assign(arabic, {
 });
 
 /**
- * Shared source-copy catalog for all currently translated UI. Keep this as the
- * single coverage baseline when adding copy or a locale. Locale maps can still
- * contain language-specific variants, but every source string in this catalog
- * should have an entry in each supported locale.
+ * Dictionary inventory for coverage diagnostics. This cannot discover new UI
+ * copy: source-copy.test.ts independently scans application source for that.
+ * Locale maps can contain language-specific variants; new copy belongs in the
+ * typed messages registry, with all supported translations together.
  */
 export const translationCatalog: readonly string[] = Array.from(new Set([
+  ...Object.keys(messages),
   ...Object.keys(korean),
   ...Object.keys(koreanWords),
   ...Object.keys(koreanColorShapeNames),
@@ -1087,7 +1090,7 @@ const localeTranslations: Record<Exclude<AppLanguage, 'en'>, Record<string, stri
 
 export function getMissingTranslationKeys(language: AppLanguage): string[] {
   if (language === 'en') return [];
-  const translations = localeTranslations[language];
+  const translations = { ...localeTranslations[language], ...Object.fromEntries(Object.entries(messages).map(([key, translations]) => [key, translations[language]])) };
   return translationCatalog.filter(key => !translations[key]);
 }
 
@@ -1099,6 +1102,8 @@ export function getTranslationCoverage(language: AppLanguage): { translated: num
 
 function translateTextValue(value: string, language: AppLanguage): string {
   if (language === 'en') return value;
+  const additional = translateMessage(value, language, parameter => translateText(parameter, language));
+  if (additional) return additional;
   if (language === 'ar') {
     const leading = value.match(/^\s*/)?.[0] ?? '';
     const trailing = value.match(/\s*$/)?.[0] ?? '';
@@ -1426,9 +1431,9 @@ export function speechLocale(language: AppLanguage): string {
 }
 
 export function translateLearningWord(value: string, language: AppLanguage): string {
-  if (language === 'ar') return arabicWords[value] ?? value;
-  if (language === 'ko') return koreanWords[value] ?? value;
-  return language === 'ur' ? wordTranslations[value] ?? urdu[value] ?? value : value;
+  if (language === 'ar') return arabicWords[value] ?? translateText(value, language);
+  if (language === 'ko') return koreanWords[value] ?? translateText(value, language);
+  return language === 'ur' ? wordTranslations[value] ?? urdu[value] ?? translateText(value, language) : value;
 }
 
 export function translateColorShapeName(value: string, language: AppLanguage): string {

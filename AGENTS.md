@@ -45,3 +45,15 @@ Build and sign Google Play Android App Bundles locally with Android Studio, the 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Translation completion gate (required for every feature)
+
+A feature is incomplete until every new or changed user-facing string is localized in English, Urdu, Korean, and Arabic in the same change. This includes visible text, accessibility labels/hints, loading/error/empty/success messages, alerts, speech prompts, and native share sheets.
+
+- Read [docs/LOCALIZATION.md](docs/LOCALIZATION.md) and use the `abckids-localization` skill before changing copy.
+- Add new English source copy to `localization/messages.ts` with `ur`, `ko`, and `ar` together. Its type requires every supported locale. Existing dictionary entries can still be edited in `localization/index.ts`. Never leave new text relying on the English fallback.
+- Render text through the shared `components/AppText` `Text`. Native accessibility props, alerts, speech and share messages must call `translateText` explicitly with the selected language. A translation entry alone does not localize a native prop.
+- For dynamic phrases, add a `{named}` message template with the same placeholders in every locale and representative generated samples in `localization/dynamic-copy.json`. Include conditional variants, names, letters and counts. Keep runtime variables intact.
+- `localization/source-copy.test.ts` scans app source independently of the translation catalog. Do not add missing translations to its exceptions or skip the check to finish a feature. Exceptions are for documented brands, learning targets and technical values only.
+- Run `npm run lint`, `npm run typecheck`, and `npm test`. Lint and the web production build run the localization gate automatically; GitHub Actions runs all quality checks on pushes and pull requests.
+- If copy comes from remote content, computed concatenation, a new source directory or a new rendering wrapper, extend the source gate or add explicit content/rendering regression coverage in the same change. The scanner cannot prove arbitrary runtime text is translated.

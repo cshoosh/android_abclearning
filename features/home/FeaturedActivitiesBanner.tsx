@@ -136,7 +136,7 @@ export function FeaturedActivitiesBanner() {
       {activityPages.map((activity, index) => <Pressable
         key={activity.id}
         accessibilityRole="button"
-        accessibilityLabel={`Show activity ${index + 1} of ${activityPages.length}: ${translateText(activity.title, language)}`}
+        accessibilityLabel={translateText(`Show activity ${index + 1} of ${activityPages.length}: ${translateText(activity.title, language)}`, language)}
         accessibilityState={{ selected: index === activePage }}
         onPress={() => {
           playUiSound('pop');

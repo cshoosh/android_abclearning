@@ -1,3 +1,5 @@
+import { useAppStore } from '../store/useAppStore';
+import { translateText } from '../localization';
 import React from 'react';
 import { Image, View, type ImageSourcePropType } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -128,13 +130,7 @@ export function renderVisualText(value: string, _fontSize: number): React.ReactN
 
 export function VisualAsset({ emoji, size, assetId }: { emoji: string; size: number; assetId?: string }) {
   if (assetId === 'soap' || emoji === '🧼') return <SoapAsset size={size} />;
-  if (emoji === '✕') {
-    return (
-      <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityLabel="Close">
-        <Path d="m6 6 12 12M18 6 6 18" fill="none" stroke="#244968" strokeWidth={2.8} strokeLinecap="round" />
-      </Svg>
-    );
-  }
+  if (emoji === '✕') return <CloseIcon size={size} />;
   if (emoji === '🔇') {
     return (
       <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
@@ -145,4 +141,13 @@ export function VisualAsset({ emoji, size, assetId }: { emoji: string; size: num
   }
   const source = getVisualSource(assetId ?? emoji) ?? getVisualSource(emoji) ?? require('../assets/ui-icons/magic-wand.png');
   return <Image source={source} resizeMode="contain" style={{ width: size, height: size }} />;
+}
+
+function CloseIcon({ size }: { size: number }) {
+  const language = useAppStore(state => state.language);
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityLabel={translateText('Close', language)}>
+      <Path d="m6 6 12 12M18 6 6 18" fill="none" stroke="#244968" strokeWidth={2.8} strokeLinecap="round" />
+    </Svg>
+  );
 }

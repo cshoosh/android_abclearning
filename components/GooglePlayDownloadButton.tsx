@@ -1,16 +1,19 @@
+import { useAppStore } from '../store/useAppStore';
+import { translateText } from '../localization';
 import { Linking, Platform, Pressable, View } from 'react-native';
 import { Text } from './AppText';
 import { googlePlayStoreUrl } from '../services/sharing';
 import { colors } from '../theme/tokens';
 
 export function GooglePlayDownloadButton() {
+  const language = useAppStore(state => state.language);
   if (Platform.OS !== 'web') return null;
 
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel="Download ABC Friends from Google Play"
-      accessibilityHint="Opens the ABC Friends listing on Google Play"
+      accessibilityLabel={translateText('Download ABC Friends from Google Play', language)}
+      accessibilityHint={translateText('Opens the ABC Friends listing on Google Play', language)}
       onPress={() => void Linking.openURL(googlePlayStoreUrl)}
       style={({ pressed }) => ({
         minHeight: 58,
