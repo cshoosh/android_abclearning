@@ -1,4 +1,8 @@
 {
+  "FRIEND ${index + 1} OF ${total}": ["FRIEND 1 OF 26", "FRIEND 26 OF 26"],
+  "FRIEND ${game.index + 1} OF ${game.total}": ["FRIEND 1 OF 26", "FRIEND 26 OF 26"],
+  "Help ${round.animal} find a home!": ["Help Lion find a home!", "Help X-ray fish find a home!"],
+  "Hooray! ${round.animal} is home!": ["Hooray! Lion is home!", "Hooray! X-ray fish is home!"],
   "${friend.name}, Premium animal sound. Ask a grown-up to unlock.": [
     "Frog, Premium animal sound. Ask a grown-up to unlock."
   ],

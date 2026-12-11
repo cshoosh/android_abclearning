@@ -4,6 +4,21 @@ import type { AppLanguage } from '.';
 
 export type MessageTranslations = Record<Exclude<AppLanguage, 'en'>, string>;
 export const messages = {
+  'Help {animal} find a home!': {
+    ur: '{animal} کو گھر ڈھونڈنے میں مدد دیں!',
+    ko: '{animal}의 집을 찾아 줘요!',
+    ar: 'ساعد {animal} في العثور على بيت!',
+  },
+  'Hooray! {animal} is home!': {
+    ur: 'واہ! {animal} گھر پہنچ گیا!',
+    ko: '야호! {animal}이 집에 도착했어요!',
+    ar: 'مرحى! وصل {animal} إلى بيته!',
+  },
+  'Look! A little clue. Try this home.': {
+    ur: 'دیکھو! ایک چھوٹا سا اشارہ۔ یہ گھر آزما کر دیکھو۔',
+    ko: '여기 작은 힌트가 있어요! 이 집을 눌러 봐요.',
+    ar: 'انظر! إليك تلميحًا صغيرًا. جرّب هذا البيت.',
+  },
   Kick: {
     ur: 'کِک',
     ko: '킥',
