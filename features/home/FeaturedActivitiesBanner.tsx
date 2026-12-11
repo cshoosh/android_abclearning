@@ -1,3 +1,4 @@
+import { ActivityIcon, hasActivityIcon } from '../../components/ActivityIcon';
 import { Text } from '../../components/AppText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, Text as NativeText, View } from 'react-native';
@@ -92,7 +93,7 @@ export function FeaturedActivitiesBanner() {
         </View>
       </View>
       <View accessibilityElementsHidden style={{ width: 112, flexShrink: 1, minWidth: 70, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
-        {visuals.map((emoji, index) => <VisualAsset
+        {hasActivityIcon(activity.id) ? <ActivityIcon id={activity.id} size={88} /> : visuals.map((emoji, index) => <VisualAsset
           key={`${emoji}-${index}`}
           emoji={emoji}
           size={visuals.length > 1 ? 44 : 60}

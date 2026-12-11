@@ -90,7 +90,7 @@ export default function Home() {
         </Pressable>}
         <FeaturedActivitiesBanner />
         <SectionTitle>All activities</SectionTitle>
-        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
+        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} activityId={item.id} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
         <GooglePlayDownloadButton />
       </View>
     </View>

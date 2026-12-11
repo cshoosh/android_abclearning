@@ -1,4 +1,5 @@
 import { Text } from './AppText';
+import { ActivityIcon, hasActivityIcon } from './ActivityIcon';
 import { AnimalIllustration } from './AnimalIllustration';
 import { VisualAsset } from './visualAssets';
 import React, { useEffect } from 'react';
@@ -53,11 +54,11 @@ function AttentionPulse({children}:React.PropsWithChildren) {
   const pulseStyle = useAnimatedStyle(() => ({transform:[{scale:scale.value}]}));
   return <Animated.View style={pulseStyle}>{children}</Animated.View>;
 }
-export function ActivityTile({title,subtitle,emoji,color,onPress,index=0,animalName}: {title:string;subtitle?:string;emoji:string;color:string;onPress:()=>void;index?:number;animalName?:string}) {
+export function ActivityTile({title,subtitle,emoji,color,onPress,index=0,animalName,activityId}: {title:string;subtitle?:string;emoji:string;color:string;onPress:()=>void;index?:number;animalName?:string;activityId?:string}) {
   const {width,height}=useWindowDimensions(); const columns=gridColumns(width); const language=useAppStore(state=>state.language); const landscape=width>height;
   return <Animated.View entering={FadeInUp.delay(Math.min(index, 8)*35).duration(240)} exiting={FadeOut.duration(120)} layout={LinearTransition.duration(180)} style={{width:`${100/columns-2}%`,minHeight:landscape?145:width>600?182:148,margin:'1%'}}>
     <Pressable accessibilityRole="button" accessibilityLabel={translateText(title,language)} onPress={()=>{playUiSound('pop');onPress();}} onLongPress={()=>speak(title,true,language)} style={({pressed})=>[s.tile,{backgroundColor:color,flex:1,transform:[{scale:pressed?0.97:1}]}]}>
-      <View style={s.tileArt}>{animalName ? <AnimalIllustration name={animalName} emoji={emoji} size={width>600?64:56} /> : <VisualAsset emoji={emoji} size={width>600?68:60} />}</View><Text style={s.tileTitle}>{title}</Text>{subtitle&&<Text style={s.tileSubtitle}>{subtitle}</Text>}
+      <View style={s.tileArt}>{activityId && hasActivityIcon(activityId) ? <ActivityIcon id={activityId} size={width>600?68:60} /> : animalName ? <AnimalIllustration name={animalName} emoji={emoji} size={width>600?64:56} /> : <VisualAsset emoji={emoji} size={width>600?68:60} />}</View><Text style={s.tileTitle}>{title}</Text>{subtitle&&<Text style={s.tileSubtitle}>{subtitle}</Text>}
     </Pressable>
   </Animated.View>;
 }
