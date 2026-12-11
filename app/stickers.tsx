@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../components/AppText';
@@ -43,7 +44,7 @@ export default function Stickers() {
         </View>
       </View>
 
-      <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars)} />
+      <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars, language)} />
 
       <View style={{ width: '100%', maxWidth: 760, gap: 11, alignSelf: 'center' }}>
         {visibleAnimals.map(animal => {
@@ -75,7 +76,7 @@ export default function Stickers() {
                   accessibilityLabel={translateText(earned ? `Interesting facts about ${animal.name}` : `Collect the ${animal.name} sticker to unlock facts`, language)}
                   accessibilityState={{ disabled: !earned }}
                   disabled={!earned}
-                  onPress={() => setSelectedAnimal(animal)}
+                  onPress={() => { activityAnalytics.action('sticker_open'); setSelectedAnimal(animal); }}
                   style={{ alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 16, backgroundColor: earned ? '#DFF3FC' : '#F0F3F4' }}
                 >
                   {earned
@@ -102,7 +103,7 @@ export default function Stickers() {
             <Text style={{ width: '100%', padding: 16, borderRadius: 20, backgroundColor: '#FFF0C5', fontSize: 16, lineHeight: 23, fontWeight: '800', color: '#35586B', textAlign: 'center' }}>
               {getStickerFact(selectedAnimal.name, language)}
             </Text>
-            <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars)} />
+            <BigButton label="Celebrate with friends" emoji="🎉" color="#DDF4E8" onPress={() => void shareCelebration(stars, language)} />
           </View>;
         })()}
       </BottomSheet>

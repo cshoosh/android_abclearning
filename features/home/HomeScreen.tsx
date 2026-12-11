@@ -1,45 +1,30 @@
+import { activityAnalytics } from '../../services/analytics';
 import { Text } from '../../components/AppText';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { router } from 'expo-router';
-import { ActivityTile, BigButton, LanguageSwitcher, RewardBanner, Screen, SectionTitle } from '../../components/ui';
+import { ActivityTile, LanguageSwitcher, RewardBanner, Screen, SectionTitle } from '../../components/ui';
 import { avatarOptions, homeActivities } from '../../data/content';
-import { AvatarPicker } from '../../components/AvatarPicker';
+import { BuddyWelcome } from './BuddyWelcome';
 import { useAppStore } from '../../store/useAppStore';
 import { colors } from '../../theme/tokens';
 import { speak } from '../../services/audio';
 import { AnimalIllustration } from '../../components/AnimalIllustration';
 import { GooglePlayDownloadButton } from '../../components/GooglePlayDownloadButton';
 import { isRTL, translateText } from '../../localization';
-import { IntroVideo } from '../../components/IntroVideo';
 import { LaunchSplash } from '../../components/LaunchSplash';
 import { VisualAsset } from '../../components/visualAssets';
 import { FeaturedActivitiesBanner } from './FeaturedActivitiesBanner';
 
 export default function Home() {
   const state = useAppStore();
-  const [page, setPage] = useState(0);
-  const [splashMinimumElapsed, setSplashMinimumElapsed] = useState(false);
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const soundEnabled = state.voice || state.music || state.effects;
   const avatarAnimal = avatarOptions.find(animal => animal.emoji === state.avatar);
-  useEffect(() => {
-    if (!state.hydrated) return;
-    const timeout = setTimeout(() => setSplashMinimumElapsed(true), 5000);
-    return () => clearTimeout(timeout);
-  }, [state.hydrated]);
-  if (!state.hydrated || !splashMinimumElapsed) return <LaunchSplash />;
-  if (!state.onboarded) return <Screen scroll={false}><LanguageSwitcher /><View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', width: '100%', gap: 22 }}>
-    {page === 0 ? <IntroVideo language={state.language} /> : avatarAnimal ? <AnimalIllustration name={avatarAnimal.name} emoji={avatarAnimal.emoji} size={108} /> : <VisualAsset emoji={state.avatar} size={94} />}
-    <Text style={{ fontSize: 34, fontWeight: '900', color: colors.ink, textAlign: 'center' }}>{page === 0 ? "Let’s Learn!" : page === 1 ? 'Choose a friend' : 'Sound on?'}</Text>
-    <Text style={{ fontSize: 17, color: colors.muted, textAlign: 'center', fontWeight: '700' }}>{page === 0 ? 'A happy little world of letters and animals. Tap the speaker to watch quietly.' : page === 1 ? 'Pick an animal to be your little buddy.' : 'You can change this later with a grown-up.'}</Text>
-    {page === 1 && <AvatarPicker selectedAvatar={state.avatar} onSelect={avatar => state.patch({ avatar })} />}
-    {page === 2 && <View style={{ flexDirection: 'row', gap: 12 }}><BigButton label="Sound on" emoji="🔊" onPress={() => state.patch({ voice: true, music: true, effects: true })} color={colors.green} /><BigButton label="Sound off" emoji="🔇" onPress={() => state.patch({ voice: false, music: false, effects: false })} color="#D9EAF2" /></View>}
-    <BigButton label={page < 2 ? 'Next' : 'Let’s play!'} emoji={page < 2 ? '✨' : '🎉'} onPress={() => page < 2 ? setPage(page + 1) : state.patch({ onboarded: true })} color={colors.yellow} attention />
-    <GooglePlayDownloadButton />
-  </View></Screen>;
+  if (!state.hydrated) return <LaunchSplash />;
+  if (!state.onboarded) return <BuddyWelcome />;
   return <Screen>
     <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
       <View style={{ flex: 1, minWidth: 0 }}><LanguageSwitcher inline /></View>
@@ -55,7 +40,7 @@ export default function Home() {
         {(!state.premium || __DEV__) && <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${translateText('Unlock every activity', state.language)}. ${translateText('Ask a grown-up to open the Parent area.', state.language)}`}
-          onPress={() => router.push('/parent-gate?next=premium')}
+          onPress={() => { activityAnalytics.locked(); router.push('/parent-gate?next=premium'); }}
           style={({ pressed }) => ({
             width: '100%',
             minHeight: 74,
@@ -90,7 +75,7 @@ export default function Home() {
         </Pressable>}
         <FeaturedActivitiesBanner />
         <SectionTitle>All activities</SectionTitle>
-        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} activityId={item.id} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
+        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} activityId={item.id} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => { activityAnalytics.selectActivity(item.route, 'home_grid'); router.push(item.route as never); }} />)}</View>
         <GooglePlayDownloadButton />
       </View>
     </View>

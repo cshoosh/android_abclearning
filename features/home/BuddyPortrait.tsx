@@ -1,0 +1,63 @@
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Image, PixelRatio, Platform, StyleSheet, View } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
+import { useBuddyFrame } from './useBuddyFrame';
+
+const artwork = {
+  Lion: {
+    background: require('../../assets/scenes/count-feed-savanna.jpg'),
+    poses: require('../../assets/first-play/lion-sprites.png'),
+    detailedPoses: require('../../assets/first-play/lion-sprites-detail.png'),
+  },
+  Rabbit: {
+    background: require('../../assets/scenes/count-feed-forest.jpg'),
+    poses: require('../../assets/first-play/rabbit-sprites.png'),
+    detailedPoses: require('../../assets/first-play/rabbit-sprites-detail.png'),
+  },
+};
+
+export type Buddy = keyof typeof artwork;
+
+// ImageGen idle and greeting poses share one atlas and an open-eyed rest frame.
+const columns = 4;
+const standardFramePixels = 224;
+
+export function BuddyPortrait({ friend, shown }: { friend: Buddy; shown: boolean }) {
+  const reducedMotion = useReducedMotion();
+  const rise = useRef(new Animated.Value(0)).current;
+  const [size, setSize] = useState(0);
+  const frame = useBuddyFrame(shown, !reducedMotion);
+  const { background, poses, detailedPoses } = artwork[friend];
+  const sheet = PixelRatio.getPixelSizeForLayoutSize(size) > standardFramePixels ? detailedPoses : poses;
+
+  useEffect(() => {
+    const target = shown ? 1 : 0;
+    if (reducedMotion) {
+      rise.setValue(target);
+      return;
+    }
+    const animation = Animated.timing(rise, {
+      toValue: target, duration: 680, easing: Easing.inOut(Easing.sin), useNativeDriver: Platform.OS !== 'web',
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [reducedMotion, rise, shown]);
+
+  return <View pointerEvents="none" style={styles.scene} onLayout={e => setSize(e.nativeEvent.layout.width)}>
+    <Image accessible={false} source={background} style={styles.background} />
+    {size > 0 && <Animated.View style={[styles.viewport, {
+      transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [size * 0.35, 0] }) }],
+    }]}>
+      <Image accessible={false} resizeMode="stretch" fadeDuration={0} source={sheet} style={{
+        position: 'absolute', left: -(frame % columns) * size, top: -Math.floor(frame / columns) * size,
+        width: columns * size, height: columns * size,
+      }} />
+    </Animated.View>}
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  scene: { width: '100%', aspectRatio: 1, overflow: 'hidden' },
+  background: { width: '100%', height: '100%' },
+  viewport: { ...StyleSheet.absoluteFill, overflow: 'hidden', direction: 'ltr' },
+});

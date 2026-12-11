@@ -2,7 +2,7 @@
   "expo": {
     "name": "ABC Friends",
     "slug": "abc-friends",
-    "version": "1.0.9",
+    "version": "1.0.10",
     "orientation": "default",
     "scheme": "abckids",
     "icon": "./assets/icon.png",
@@ -22,7 +22,7 @@
     "android": {
       "package": "com.abckids.learning",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 28,
+      "versionCode": 29,
       "adaptiveIcon": {
         "backgroundColor": "#29B9F2",
         "foregroundImage": "./assets/android-icon-foreground.png"
@@ -32,7 +32,11 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.ACCESS_ADSERVICES_AD_ID",
+        "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+        "android.permission.ACCESS_ADSERVICES_TOPICS"
       ],
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -85,7 +89,15 @@
       "@react-native-firebase/app",
       "./plugins/withPlayUploadSigning.js",
       "expo-secure-store",
-      "expo-video"
+      "expo-video",
+      [
+        "@react-native-firebase/analytics",
+        {
+          "ios": {
+            "withoutAdIdSupport": true
+          }
+        }
+      ]
     ]
   }
 }

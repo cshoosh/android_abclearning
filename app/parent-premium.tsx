@@ -116,7 +116,7 @@ export default function Premium() {
       <View style={{ width: '100%', borderRadius: 28, backgroundColor: '#FFF0C4', padding: 24, alignItems: 'center', gap: 11 }}>
         <VisualAsset emoji="🌟" size={76} />
         <Text style={{ fontSize: 26, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>Open the whole jungle</Text>
-        {['All 26 letters and tracing', '26 animal friends', 'All games, colors and shapes', 'Every sticker', 'All story maker choices', 'All Animal Band sounds', 'Bonus Teach the Lion lessons'].map(row => (
+        {['All 26 letters and tracing', '26 animal friends', 'All games, colors and shapes', 'Every sticker', 'Every Story Quest adventure', 'All Animal Band sounds', 'Bonus Teach the Lion lessons'].map(row => (
           <View key={row} style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><VisualAsset emoji="✓" size={18} /><Text style={{ fontSize: 15, fontWeight: '700', color: '#4D687A' }}>{translateText(row, state.language)}</Text></View>
         ))}
       </View>

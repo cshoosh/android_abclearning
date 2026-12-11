@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { Text } from '../components/AppText';
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
@@ -22,11 +23,13 @@ export default function ParentGate() {
 
   function start() {
     if (timer.current) return;
+    activityAnalytics.gate('hold_start');
     setHolding(true);
     setReady(false);
     timer.current = setTimeout(() => {
       timer.current = null;
       setReady(true);
+      activityAnalytics.gate('unlocked');
       unlock();
       const destination = next === 'voice-settings' ? '/parent-settings' : next === 'premium' ? '/parent-premium' : '/parent';
       router.dismissTo(Platform.OS === 'web' ? '/play' : '/');
@@ -37,6 +40,7 @@ export default function ParentGate() {
   function stop() {
     setHolding(false);
     if (timer.current) {
+      activityAnalytics.gate('hold_cancel');
       clearTimeout(timer.current);
       timer.current = null;
     }

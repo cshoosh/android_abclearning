@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../../services/analytics';
 import React, { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import LottieView from 'lottie-react-native';
@@ -34,6 +35,7 @@ export function CelebrationPlay() {
   }, [burst]);
 
   function celebrate(event: GestureResponderEvent) {
+    activityAnalytics.action('confetti');
     const { locationX, locationY } = event.nativeEvent;
     setBurst({ id: Date.now(), x: locationX, y: locationY, particles: createConfettiBurst() });
     playUiSound('pop');

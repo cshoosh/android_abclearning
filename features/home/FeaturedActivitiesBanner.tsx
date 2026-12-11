@@ -1,4 +1,5 @@
 import { ActivityIcon, hasActivityIcon } from '../../components/ActivityIcon';
+import { activityAnalytics } from '../../services/analytics';
 import { Text } from '../../components/AppText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, Text as NativeText, View } from 'react-native';
@@ -72,7 +73,7 @@ export function FeaturedActivitiesBanner() {
     return <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${translateText(activity.title, language)}. ${translateText(activity.subtitle, language)}`}
-      onPress={() => { playUiSound('pop'); router.push(activity.route as never); }}
+      onPress={() => { playUiSound('pop'); activityAnalytics.selectActivity(activity.route, 'featured'); router.push(activity.route as never); }}
       style={({ pressed }) => ({
         width: viewportWidth,
         minHeight: 230,
@@ -137,7 +138,7 @@ export function FeaturedActivitiesBanner() {
       {activityPages.map((activity, index) => <Pressable
         key={activity.id}
         accessibilityRole="button"
-        accessibilityLabel={`Show activity ${index + 1} of ${activityPages.length}: ${translateText(activity.title, language)}`}
+        accessibilityLabel={translateText(`Show activity ${index + 1} of ${activityPages.length}: ${translateText(activity.title, language)}`, language)}
         accessibilityState={{ selected: index === activePage }}
         onPress={() => {
           playUiSound('pop');

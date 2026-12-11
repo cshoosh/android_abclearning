@@ -1,3 +1,5 @@
+import { useAppStore } from '../store/useAppStore';
+import { translateText } from '../localization';
 import { Image, Platform, View, useWindowDimensions } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Text } from './AppText';
@@ -7,6 +9,7 @@ const mascotPoster = require('../assets/splash-poster.jpg');
 const mascotIntro = require('../assets/videos/ltx-abc-friends-mascot-intro.mp4');
 
 export function LaunchSplash() {
+  const language = useAppStore(state => state.language);
   const { width } = useWindowDimensions();
   const player = useVideoPlayer(mascotIntro, currentPlayer => {
     currentPlayer.loop = true;
@@ -16,7 +19,7 @@ export function LaunchSplash() {
 
   return (
     <View
-      accessibilityLabel="ABC Friends is getting ready"
+      accessibilityLabel={translateText('ABC Friends is getting ready', language)}
       style={{
         flex: 1,
         alignItems: 'center',

@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { GestureResponderEvent, Image, View, useWindowDimensions } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -138,6 +139,7 @@ export default function Tracing() {
   }
 
   function clearTrace() {
+    if (pointsRef.current.length > 0 && !doneRef.current) activityAnalytics.action('trace_clear');
     pointsRef.current = [];
     paintedRef.current = new Uint8Array(64 * 64);
     doneRef.current = false;
@@ -147,11 +149,13 @@ export default function Tracing() {
   }
 
   function nextLetter() {
+    activityAnalytics.action('trace_next');
     setIndex(current => (current + 1) % alphabet.length);
     clearTrace();
   }
 
   function selectCase(value: boolean) {
+    if (value !== lower) activityAnalytics.action('case_change');
     setLower(value);
     clearTrace();
   }
@@ -164,7 +168,7 @@ export default function Tracing() {
     {locked
       ? <View style={{ height: 330, width: '100%', backgroundColor: '#FFF1C7', borderRadius: 28, alignItems: 'center', justifyContent: 'center', gap: 14 }}>
         <VisualAsset emoji="🔒" size={78} />
-        <BigButton label="Ask a grown-up" onPress={() => router.push('/parent-gate')} />
+        <BigButton label="Ask a grown-up" onPress={() => { activityAnalytics.locked(); router.push('/parent-gate'); }} />
       </View>
       : landscape
         ? <View style={{ width: '100%', flexDirection: 'row', alignItems: 'stretch', justifyContent: 'space-between', gap: 14 }}>

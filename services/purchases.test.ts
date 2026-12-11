@@ -1,3 +1,4 @@
+import { activityAnalytics } from './analytics';
 import { Platform } from 'react-native';
 import Purchases, { PACKAGE_TYPE, PURCHASES_ERROR_CODE } from 'react-native-purchases';
 import {
@@ -7,6 +8,8 @@ import {
   purchasePremium,
   restorePremium,
 } from './purchases';
+
+jest.mock('./analytics', () => ({ activityAnalytics: { purchase: jest.fn() } }));
 
 jest.mock('react-native-purchases', () => ({
   __esModule: true,
@@ -74,10 +77,26 @@ describe('verified lifetime purchase provider', () => {
     const product = { identifier: 'abc_friends_premium_lifetime' } as never;
     await expect(purchasePremium(product)).resolves.toMatchObject({ active: true });
     await expect(restorePremium()).resolves.toMatchObject({ active: true });
+    expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['success'], ['restore_start'], ['restore_success']]);
   });
 
   test('treats a canceled purchase as a normal result', async () => {
     (Purchases.purchasePackage as jest.Mock).mockRejectedValue({ code: PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR });
     await expect(purchasePremium({ identifier: 'abc_friends_premium_lifetime' } as never)).resolves.toMatchObject({ active: false, cancelled: true });
+    expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['cancelled']]);
   });
+});
+
+it('reports billing failures without forwarding exception contents', async () => {
+  (Purchases.purchasePackage as jest.Mock).mockRejectedValue(new Error('private billing details'));
+  await expect(purchasePremium({ identifier: 'abc_friends_premium_lifetime' } as never)).rejects.toThrow();
+  expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['error']]);
+});
+it('does not label an unverified entitlement or empty restore as purchase success', async () => {
+  const info = { entitlements: { active: {} } };
+  (Purchases.purchasePackage as jest.Mock).mockResolvedValue({ customerInfo: info });
+  (Purchases.restorePurchases as jest.Mock).mockResolvedValue(info);
+  await purchasePremium({ identifier: 'abc_friends_premium_lifetime' } as never);
+  await restorePremium();
+  expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['pending'], ['restore_start'], ['restore_empty']]);
 });

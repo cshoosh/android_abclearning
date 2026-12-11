@@ -13,7 +13,7 @@ const gameRoutes = new Set(['/find-letter', '/matching', '/games', '/animal-home
 
 export function BackgroundMusic() {
   const hydrated = useAppStore(state => state.hydrated);
-  const enabled = useAppStore(state => state.music && state.onboarded);
+  const enabled = useAppStore(state => state.music);
   const pathname = usePathname();
   const defaultPlayer = useAudioPlayer(defaultMusic, { updateInterval: 1000 });
   const countingPlayer = useAudioPlayer(countingMusic, { updateInterval: 1000 });
@@ -59,7 +59,7 @@ export function BackgroundMusic() {
         lastMusicContext.current = musicContext;
         void selectedPlayer.seekTo(0).then(() => {
           const current = useAppStore.getState();
-          if (current.music && current.onboarded && AppState.currentState === 'active') selectedPlayer.play();
+          if (current.music && current.hydrated && AppState.currentState === 'active') selectedPlayer.play();
         }).catch(() => undefined);
       } else {
         selectedPlayer.play();
@@ -71,7 +71,7 @@ export function BackgroundMusic() {
 
   useEffect(() => subscribeBackgroundMusicResume(() => {
     const state = useAppStore.getState();
-    if (state.hydrated && state.music && state.onboarded && AppState.currentState === 'active') {
+    if (state.hydrated && state.music && AppState.currentState === 'active') {
       const selectedPlayer = musicContext === 'lion' ? lionPlayer : musicContext === 'counting' ? countingPlayer : musicContext === 'game' ? gamePlayer : defaultPlayer;
       selectedPlayer.play();
     }
@@ -82,7 +82,8 @@ export function BackgroundMusic() {
     const selectedStatus = musicContext === 'lion' ? lionStatus : musicContext === 'counting' ? countingStatus : musicContext === 'game' ? gameStatus : defaultStatus;
     if (!selectedStatus.didJustFinish || !hydrated || !enabled || !isForeground) return;
     void selectedPlayer.seekTo(0).then(() => {
-      if (useAppStore.getState().music && useAppStore.getState().onboarded) selectedPlayer.play();
+      const current = useAppStore.getState();
+      if (current.music && current.hydrated && AppState.currentState === 'active') selectedPlayer.play();
     }).catch(() => undefined);
   }, [countingPlayer, countingStatus.didJustFinish, defaultPlayer, defaultStatus.didJustFinish, enabled, gamePlayer, gameStatus.didJustFinish, hydrated, isForeground, lionPlayer, lionStatus.didJustFinish, musicContext]);
 

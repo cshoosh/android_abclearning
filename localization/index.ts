@@ -1,3 +1,5 @@
+import { messages, translateMessage } from './messages';
+
 export const languageMetadata = {
   en: { label: 'English', nativeLabel: 'English', direction: 'ltr', speechLocale: 'en-US' },
   ar: { label: 'Arabic', nativeLabel: 'العربية', direction: 'rtl', speechLocale: 'ar-SA' },
@@ -19,9 +21,11 @@ const korean: Record<string, string> = Object.assign({
   'HELLO, LITTLE EXPLORER': '안녕, 꼬마 탐험가!',
   'Welcome to ABC Friends!': 'ABC Friends에 오신 것을 환영해요!',
   'Let’s Learn!': '함께 배워요!', 'A happy little world of letters and animals.': '글자와 동물이 가득한 즐거운 세상이에요.',
+  'Tap a friend to play peekaboo!': '친구를 눌러 까꿍 놀이를 해요!',
   'Choose a friend': '친구를 골라요', 'Pick an animal to be your little buddy.': '나의 동물 친구를 골라요.',
   'Sound on?': '소리를 켤까요?', 'You can change this later with a grown-up.': '나중에 어른과 함께 바꿀 수 있어요.',
   'Next': '다음', 'Let’s play!': '함께 놀아요!', 'Sound on': '소리 켜기', 'Sound off': '소리 끄기',
+  'Music on': '음악 켜기', 'Music off': '음악 끄기',
   'Welcome': '환영해요', 'Choose an activity': '활동을 골라요', 'Tap a picture and let’s play.': '그림을 눌러 놀이를 시작해요.',
   'Animal Homes': '동물의 집', 'Which letter starts this word?': '이 단어는 어떤 글자로 시작할까요?',
   'Which letter starts this animal’s name?': '이 동물 이름은 어떤 글자로 시작할까요?',
@@ -53,9 +57,26 @@ const korean: Record<string, string> = Object.assign({
   'Trace the letter in the air together, then find something that begins with it.': '함께 공중에 글자를 그린 다음, 이 글자로 시작하는 것을 찾아보세요.',
   'All letters explored': '모든 글자를 살펴봤어요', "Today's 5-minute adventure": '오늘의 5분 모험', 'Today’s 5-minute adventure': '오늘의 5분 모험', 'A little learning journey for today.': '오늘의 즐거운 배움 여행이에요.',
   'Animal Band': '동물 밴드', 'Make a song with your animal friends.': '동물 친구들과 노래를 만들어요.',
+  'Story Quest': '이야기 모험', 'Follow Lion across the river.': '사자와 함께 강을 건너요.',
+  'A trail of tiny bubbles leads to the glowing shell. Follow it through the pond!': '작은 거품 길이 빛나는 등껍질로 이어져요. 연못을 따라가요!', 'The picnic basket is hidden in the bamboo grove. Follow the lanterns to find it!': '피크닉 바구니가 대나무 숲에 숨었어요. 등불을 따라 찾아봐요!', 'Find the first letter in SHELL.': 'SHELL의 첫 글자를 찾아요.', 'Find the first letter in MOON.': 'MOON의 첫 글자를 찾아요.', 'The bubbles lead to Turtle’s glowing shell.': '거품 길이 거북이의 빛나는 등껍질로 이어져요.', 'Follow the lanterns to Panda’s lost picnic basket.': '등불을 따라 판다의 잃어버린 피크닉 바구니를 찾아요.',
+  'Every Story Quest adventure': '모든 이야기 모험', 'Find the first letter in BOAT.': 'BOAT의 첫 글자를 찾아요.', 'Find the first letter in LOG.': 'LOG의 첫 글자를 찾아요.', 'Choose an ending for your story.': '이야기의 결말을 골라요.', 'You found the first letter!': '첫 글자를 찾았어요!', 'Getting your story ready…': '이야기를 준비하고 있어요…', 'Follow the bubble trail': '거품 길을 따라가요', 'Step across the lily pads': '연잎을 밟고 건너가요', 'Follow the lanterns': '등불을 따라가요', 'Follow the pawprints': '발자국을 따라가요',
+  'Choose a jungle story to play!': '플레이할 정글 이야기를 골라요!', 'PICK AN ADVENTURE': '모험을 골라요', 'Start this story': '이 이야기 시작하기', 'Choose another story': '다른 이야기 고르기',
+  'Lion and the Lost Star': '사자와 사라진 별', 'Help Lion bring his star home.': '사자가 별을 집으로 가져가도록 도와줘요.',
+  'Turtle and the Glow Shell': '거북이와 빛나는 조개', 'Find Turtle’s glowing shell.': '거북이의 빛나는 조개를 찾아요.', 'Turtle lost a glowing shell. Will you help find it?': '거북이가 빛나는 조개를 잃어버렸어요. 함께 찾아볼까요?', 'The glow shell is across the river! Which way should we go?': '빛나는 조개가 강 건너에 있어요! 어느 길로 갈까요?',
+  'We found the glow shell! What should Turtle do with it?': '빛나는 조개를 찾았어요! 거북이는 어떻게 하면 좋을까요?', 'Share the shell light with friends': '조개의 빛을 친구들과 나누기', 'Set it on the wishing tree': '소원 나무에 놓기', 'Turtle shared the shell light. The jungle sparkled all night!': '거북이가 조개의 빛을 친구들과 나눴어요. 밤새 정글이 반짝였어요!', 'The glow shell lit the wishing tree. Everyone made a wish!': '빛나는 조개가 소원 나무를 밝혔어요. 모두가 소원을 빌었어요!',
+  'Panda and the Moon Picnic': '판다와 달빛 소풍', 'Bring Panda’s picnic basket back.': '판다의 소풍 바구니를 찾아줘요.', 'Panda’s picnic basket floated across the river. Can you bring it back?': '판다의 소풍 바구니가 강 건너로 떠내려갔어요. 다시 가져올 수 있나요?', 'The picnic basket is across the river! Which way should we go?': '소풍 바구니가 강 건너에 있어요! 어느 길로 갈까요?', 'We found the picnic basket! What should Panda do?': '소풍 바구니를 찾았어요! 판다는 어떻게 하면 좋을까요?', 'Share the picnic with friends': '소풍 음식을 친구들과 나누기', 'Save a treat for Owl': '부엉이를 위해 간식 남겨두기', 'Panda shared the picnic. All the jungle friends had a feast!': '판다가 소풍 음식을 나눠서 정글 친구들이 함께 맛있는 식사를 했어요!', 'Panda saved a treat for Owl. They watched the moon together!': '판다가 부엉이를 위해 간식을 남겼어요. 둘은 함께 달을 바라봤어요!',
+  'STORY QUEST • JUNGLE MISSION': '이야기 모험 • 정글 임무', 'Lion lost a little star. Will you help him find it?': '사자가 작은 별을 잃어버렸어요. 함께 찾아볼까요?',
+  'The star is across the river! Which way should we go?': '별이 강 건너에 있어요! 어느 길로 갈까요?', 'A firefly left a letter clue. Find the first letter in STAR.': '반딧불이가 글자 힌트를 남겼어요. STAR의 첫 글자를 찾아요.',
+  'A firefly says: find the first letter in BOAT.': '반딧불이가 말해요: BOAT의 첫 글자를 찾아요.', 'A firefly says: find the first letter in LOG.': '반딧불이가 말해요: LOG의 첫 글자를 찾아요.',
+  'B is the first letter in BOAT! You found it!': 'BOAT의 첫 글자는 B예요! 찾았어요!', 'L is the first letter in LOG! You found it!': 'LOG의 첫 글자는 L이에요! 찾았어요!',
+  'The leaf boat brought us to a sleepy turtle.': '나뭇잎 배를 타고 졸린 거북이에게 도착했어요.', 'We hopped across and met a friendly frog.': '폴짝 건너가 다정한 개구리를 만났어요.',
+  'We found the star! What should Lion do with it?': '별을 찾았어요! 사자는 별을 어떻게 하면 좋을까요?', 'You shared the starlight! The whole jungle shines tonight.': '별빛을 친구들과 나눴어요! 오늘 밤 정글이 환하게 빛나요.',
+  'You placed the star on the wishing tree. Everyone gets a wish!': '소원 나무에 별을 올렸어요. 모두가 소원을 빌 수 있어요!', 'Leave Story Quest': '이야기 모험 나가기', 'Adventure progress': '모험 진행 상황', 'Hear the story': '이야기 듣기',
+  'Start the adventure': '모험 시작하기', 'Sail in the leaf boat': '나뭇잎 배 타기', 'Hop across the log bridge': '통나무 다리 건너기', 'Find the first letter in STAR.': 'STAR의 첫 글자를 찾아요!', 'You found the star letter!': '별의 첫 글자를 찾았어요!',
+  'Share the light with friends': '친구들과 빛 나누기', 'Put it on the wishing tree': '소원 나무에 걸기', 'Play the adventure again': '모험 다시 하기',
   'Build a Little Story': '짧은 이야기 만들기', 'Pick a friend, a place, and a surprise.': '친구와 장소, 깜짝 선물을 골라요.',
   'You are the story maker!': '이야기를 만들어 봐요!', 'Who is your story about?': '누구의 이야기인가요?',
-  'Where will your friend go?': '친구가 어디로 갈까요?', 'What will your friend find?': '친구가 무엇을 찾을까요?',
+  'Where will your friend go?': '친구가 어디로 갈까요?', 'What will your friend find?': '친구가 무엇을 찾을까요?', 'What should your friend do?': '친구는 무엇을 하면 좋을까요?', 'What did your friend find?': '친구가 무엇을 찾았나요?', 'Share it with friends': '친구들과 나누기', 'Keep it safe': '잘 간직하기', 'You remembered!': '기억했어요!',
   'Your very own story is ready!': '나만의 이야기가 완성됐어요!', 'Read it again': '다시 읽기', 'Read my story': '내 이야기 읽기',
   'Make another story ✨': '새 이야기 만들기 ✨', '‹ Back': '‹ 뒤로', 'PREMIUM': '프리미엄',
   'Sunny Garden': '햇살 정원', 'the Sunny Garden': '햇살 정원', 'Rainbow Lake': '무지개 호수', 'the Rainbow Lake': '무지개 호수',
@@ -242,7 +263,7 @@ const korean: Record<string, string> = Object.assign({
   'Information saved on the device remains there until a parent resets the relevant app data, clears ABC Friends from the device, or uninstalls the app. “Reset all progress” clears learning activity, stars, and stickers; the child’s nickname, avatar, and preferences remain. To remove all app data, use the device’s app-storage settings or uninstall ABC Friends. A device backup may keep a copy according to the device provider’s settings.': '기기에 저장된 정보는 보호자가 해당 앱 데이터를 초기화하거나 기기에서 ABC Friends 데이터를 삭제하거나 앱을 제거할 때까지 기기에 남아 있습니다. “모든 진행 상황 초기화”는 학습 활동, 별 및 스티커를 삭제하지만 아이의 별명, 아바타 및 환경설정은 유지합니다. 앱 데이터를 모두 삭제하려면 기기의 앱 저장 공간 설정을 사용하거나 ABC Friends를 제거하세요. 기기 제공자의 설정에 따라 백업에 사본이 남을 수 있습니다.',
   'You can ask us to delete a support email or other information we control by writing to info@021labs.online. We keep support emails only as long as needed to respond and follow up, or to meet legal and security obligations.': 'info@021labs.online로 이메일을 보내 지원 이메일이나 당사가 관리하는 기타 정보를 삭제해 달라고 요청할 수 있습니다. 당사는 답변과 후속 조치 또는 법적·보안상 의무 이행에 필요한 기간 동안만 지원 이메일을 보관합니다.',
   '7. Children and parents’ choices': '7. 어린이와 보호자의 선택',
-  'Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.': '어린이는 개인정보를 공유하거나 온라인 계정을 만들지 않고 학습 활동을 이용할 수 있습니다. 현재 앱을 통해 ABC Friends는 어린이의 개인정보를 온라인으로 고의 수집하지 않습니다. 보호자는 앱 설정에서 언제든 음성을 끄고 아이의 학습 진행 상황을 초기화할 수 있습니다. 아이가 개인정보를 보냈다고 생각되면 당사에 문의해 주세요. 요청을 검토하고 적절한 경우 해당 정보를 삭제하겠습니다. 개인정보 권리는 지역에 따라 다르며 정보 열람, 정정, 삭제 또는 개인정보 감독 기관에 대한 민원 등이 포함될 수 있습니다.',
+  'Children can use the learning activities without sharing personal information or creating an online account. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.': '어린이는 개인정보를 공유하거나 온라인 계정을 만들지 않고 학습 활동을 이용할 수 있습니다. 보호자는 앱 설정에서 언제든 음성을 끄고 아이의 학습 진행 상황을 초기화할 수 있습니다. 아이가 개인정보를 보냈다고 생각되면 당사에 문의해 주세요. 요청을 검토하고 적절한 경우 해당 정보를 삭제하겠습니다. 개인정보 권리는 지역에 따라 다르며 정보 열람, 정정, 삭제 또는 개인정보 감독 기관에 대한 민원 등이 포함될 수 있습니다.',
   '8. Security and changes': '8. 보안 및 변경 사항',
   'We limit the information the app needs and use reasonable safeguards to protect it. A child’s profile and learning information stay on the device. Parents should keep the device up to date and use its screen lock. If a future feature needs to collect or share a child’s personal information, we will update this policy and seek parental permission where required before enabling it. We will update the date above when this policy changes and provide an in-app notice for important changes.': '당사는 앱에 필요한 정보를 제한하고 이를 보호하기 위해 합리적인 안전 조치를 취합니다. 아이의 프로필과 학습 정보는 기기에 저장됩니다. 보호자는 기기를 최신 상태로 유지하고 화면 잠금을 사용해야 합니다. 향후 기능에서 어린이 개인정보를 수집하거나 공유해야 하는 경우 이 방침을 업데이트하고, 필요한 경우 해당 기능을 활성화하기 전에 보호자의 동의를 받겠습니다. 방침이 변경되면 위 날짜를 업데이트하고 중요한 변경 사항은 앱에서 안내합니다.',
   'Privacy questions or requests': '개인정보 관련 질문 또는 요청', 'A parent or guardian can contact ABC Friends at:': '부모 또는 보호자는 다음 주소로 ABC Friends에 문의할 수 있습니다:',
@@ -294,6 +315,7 @@ const urdu: Record<string, string> = Object.assign({
   'Welcome to ABC Friends!': 'ABC Friends میں خوش آمدید!',
   'Let’s Learn!': 'آؤ سیکھیں!',
   'A happy little world of letters and animals.': 'حروف اور جانوروں کی پیاری سی دنیا۔',
+  'Tap a friend to play peekaboo!': 'چھپن چھپائی کھیلنے کے لیے کسی دوست کو چھوئیں!',
   'Choose a friend': 'اپنا دوست چنیں',
   'Pick an animal to be your little buddy.': 'اپنا جانور دوست چنیں۔',
   'Sound on?': 'آواز سنیں؟',
@@ -302,6 +324,8 @@ const urdu: Record<string, string> = Object.assign({
   'Let’s play!': 'چلو کھیلیں!',
   'Sound on': 'آواز چلائیں',
   'Sound off': 'آواز بند کریں',
+  'Music on': 'موسیقی چلائیں',
+  'Music off': 'موسیقی بند کریں',
   'Welcome': 'خوش آمدید',
   'Choose an activity': 'سرگرمی منتخب کریں',
   'Tap a picture and let’s play.': 'تصویر چھوئیں اور کھیلیں۔',
@@ -364,9 +388,26 @@ const urdu: Record<string, string> = Object.assign({
   'All letters explored': 'تمام حروف دیکھ لیے گئے',
   "Today's 5-minute adventure": 'آج کا 5 منٹ کا مہم جو کھیل', 'Today’s 5-minute adventure': 'آج کی پانچ منٹ کی مہم',
   'Animal Band': 'جانوروں کا بینڈ', 'Make a song with your animal friends.': 'اپنے جانور دوستوں کے ساتھ گانا بنائیں۔',
+  'Story Quest': 'کہانی کی مہم', 'Follow Lion across the river.': 'شیر کے ساتھ دریا پار کریں۔',
+  'A trail of tiny bubbles leads to the glowing shell. Follow it through the pond!': 'ننھے بلبلوں کا راستہ چمکتے خول تک جاتا ہے۔ تالاب میں اس راستے پر چلو!', 'The picnic basket is hidden in the bamboo grove. Follow the lanterns to find it!': 'پکنک کی ٹوکری بانس کے باغ میں چھپی ہے۔ لالٹینوں کے پیچھے چل کر اسے ڈھونڈو!', 'Find the first letter in SHELL.': 'SHELL کا پہلا حرف تلاش کرو۔', 'Find the first letter in MOON.': 'MOON کا پہلا حرف تلاش کرو۔', 'The bubbles lead to Turtle’s glowing shell.': 'بلبلوں کا راستہ کچھوے کے چمکتے خول تک جاتا ہے۔', 'Follow the lanterns to Panda’s lost picnic basket.': 'لالٹینوں کے پیچھے چل کر پانڈا کی کھوئی ہوئی پکنک ٹوکری ڈھونڈو۔',
+  'Every Story Quest adventure': 'کہانی کی ہر مہم', 'Find the first letter in BOAT.': 'BOAT کا پہلا حرف تلاش کرو۔', 'Find the first letter in LOG.': 'LOG کا پہلا حرف تلاش کرو۔', 'Choose an ending for your story.': 'اپنی کہانی کا اختتام چنو۔', 'You found the first letter!': 'تم نے پہلا حرف ڈھونڈ لیا!', 'Getting your story ready…': 'آپ کی کہانی تیار ہو رہی ہے…', 'Follow the bubble trail': 'بلبلوں کے راستے پر چلو', 'Step across the lily pads': 'کنول کے پتوں پر قدم رکھو', 'Follow the lanterns': 'لالٹینوں کے پیچھے چلو', 'Follow the pawprints': 'پنجوں کے نشانوں کے پیچھے چلو',
+  'Choose a jungle story to play!': 'کھیلنے کے لیے جنگل کی کہانی چنیں!', 'PICK AN ADVENTURE': 'ایک مہم چنیں', 'Start this story': 'یہ کہانی شروع کریں', 'Choose another story': 'ایک اور کہانی چنیں',
+  'Lion and the Lost Star': 'شیر اور کھویا ہوا ستارہ', 'Help Lion bring his star home.': 'شیر کو ستارہ گھر پہنچانے میں مدد کریں۔',
+  'Turtle and the Glow Shell': 'کچھوا اور چمکتا خول', 'Find Turtle’s glowing shell.': 'کچھوے کا چمکتا خول تلاش کریں۔', 'Turtle lost a glowing shell. Will you help find it?': 'کچھوے کا چمکتا خول کھو گیا ہے۔ کیا آپ اسے تلاش کریں گے؟', 'The glow shell is across the river! Which way should we go?': 'چمکتا خول دریا کے پار ہے! ہم کس راستے سے جائیں؟',
+  'We found the glow shell! What should Turtle do with it?': 'ہمیں چمکتا خول مل گیا! کچھوے کو اس کے ساتھ کیا کرنا چاہیے؟', 'Share the shell light with friends': 'خول کی روشنی دوستوں میں بانٹیں', 'Set it on the wishing tree': 'خواہشوں کے درخت پر رکھیں', 'Turtle shared the shell light. The jungle sparkled all night!': 'کچھوے نے خول کی روشنی دوستوں میں بانٹی۔ ساری رات جنگل چمکتا رہا!', 'The glow shell lit the wishing tree. Everyone made a wish!': 'چمکتے خول نے خواہشوں کے درخت کو روشن کر دیا۔ سب نے ایک خواہش مانگی!',
+  'Panda and the Moon Picnic': 'پانڈا اور چاندنی کی پکنک', 'Bring Panda’s picnic basket back.': 'پانڈا کی پکنک کی ٹوکری واپس لائیں۔', 'Panda’s picnic basket floated across the river. Can you bring it back?': 'پانڈا کی پکنک کی ٹوکری دریا کے پار بہہ گئی۔ کیا آپ اسے واپس لا سکتے ہیں؟', 'The picnic basket is across the river! Which way should we go?': 'پکنک کی ٹوکری دریا کے پار ہے! ہم کس راستے سے جائیں؟', 'We found the picnic basket! What should Panda do?': 'ہمیں پکنک کی ٹوکری مل گئی! پانڈا کو کیا کرنا چاہیے؟', 'Share the picnic with friends': 'پکنک دوستوں کے ساتھ بانٹیں', 'Save a treat for Owl': 'اُلو کے لیے کچھ کھانا بچائیں', 'Panda shared the picnic. All the jungle friends had a feast!': 'پانڈا نے پکنک بانٹی۔ جنگل کے سب دوستوں نے مل کر دعوت کی!', 'Panda saved a treat for Owl. They watched the moon together!': 'پانڈا نے اُلو کے لیے کھانا بچایا۔ دونوں نے مل کر چاند دیکھا!',
+  'STORY QUEST • JUNGLE MISSION': 'کہانی کی مہم • جنگل کا مشن', 'Lion lost a little star. Will you help him find it?': 'شیر کا ایک ننھا ستارہ کھو گیا ہے۔ کیا آپ اسے ڈھونڈنے میں مدد کریں گے؟',
+  'The star is across the river! Which way should we go?': 'ستارہ دریا کے پار ہے! ہم کس راستے سے جائیں؟', 'A firefly left a letter clue. Find the first letter in STAR.': 'جگنو نے حرف کا اشارہ چھوڑا ہے۔ STAR کا پہلا حرف تلاش کریں۔',
+  'A firefly says: find the first letter in BOAT.': 'جگنو کہتا ہے: BOAT کا پہلا حرف تلاش کریں۔', 'A firefly says: find the first letter in LOG.': 'جگنو کہتا ہے: LOG کا پہلا حرف تلاش کریں۔',
+  'B is the first letter in BOAT! You found it!': 'BOAT کا پہلا حرف B ہے! آپ نے ڈھونڈ لیا!', 'L is the first letter in LOG! You found it!': 'LOG کا پہلا حرف L ہے! آپ نے ڈھونڈ لیا!',
+  'The leaf boat brought us to a sleepy turtle.': 'پتے کی کشتی ہمیں ایک اونگھتے کچھوے کے پاس لے آئی۔', 'We hopped across and met a friendly frog.': 'ہم اچھل کر پار پہنچے اور ایک پیارے مینڈک سے ملے۔',
+  'We found the star! What should Lion do with it?': 'ہمیں ستارہ مل گیا! شیر کو اس کے ساتھ کیا کرنا چاہیے؟', 'You shared the starlight! The whole jungle shines tonight.': 'آپ نے ستارے کی روشنی دوستوں میں بانٹی! آج رات پورا جنگل چمکے گا۔',
+  'You placed the star on the wishing tree. Everyone gets a wish!': 'آپ نے ستارہ خواہشوں کے درخت پر رکھ دیا۔ اب سب ایک خواہش مانگ سکتے ہیں!', 'Leave Story Quest': 'کہانی کی مہم سے نکلیں', 'Adventure progress': 'مہم کی پیش رفت', 'Hear the story': 'کہانی سنیں',
+  'Start the adventure': 'مہم شروع کریں', 'Sail in the leaf boat': 'پتے کی کشتی میں چلیں', 'Hop across the log bridge': 'لکڑی کے پل سے پار جائیں', 'Find the first letter in STAR.': 'STAR کا پہلا حرف تلاش کریں!', 'You found the star letter!': 'آپ نے ستارے کا پہلا حرف ڈھونڈ لیا!',
+  'Share the light with friends': 'دوستوں کے ساتھ روشنی بانٹیں', 'Put it on the wishing tree': 'خواہشوں کے درخت پر رکھیں', 'Play the adventure again': 'مہم دوبارہ کھیلیں',
   'Build a Little Story': 'ایک چھوٹی کہانی بنائیں', 'Pick a friend, a place, and a surprise.': 'ایک دوست، جگہ اور سرپرائز چنیں۔',
   'You are the story maker!': 'آپ کہانی بنائیں گے!', 'Who is your story about?': 'آپ کی کہانی کس کے بارے میں ہے؟',
-  'Where will your friend go?': 'آپ کا دوست کہاں جائے گا؟', 'What will your friend find?': 'آپ کے دوست کو کیا ملے گا؟',
+  'Where will your friend go?': 'آپ کا دوست کہاں جائے گا؟', 'What will your friend find?': 'آپ کے دوست کو کیا ملے گا؟', 'What should your friend do?': 'آپ کے دوست کو کیا کرنا چاہیے؟', 'What did your friend find?': 'آپ کے دوست کو کیا ملا؟', 'Share it with friends': 'دوستوں کے ساتھ بانٹیں', 'Keep it safe': 'اسے سنبھال کر رکھیں', 'You remembered!': 'آپ کو یاد رہا!',
   'Your very own story is ready!': 'آپ کی اپنی کہانی تیار ہے!', 'Read it again': 'دوبارہ پڑھیں', 'Read my story': 'میری کہانی پڑھیں',
   'Make another story ✨': 'ایک اور کہانی بنائیں ✨', '‹ Back': '‹ واپس', 'PREMIUM': 'پریمیم',
   'Sunny Garden': 'دھوپ بھرا باغ', 'the Sunny Garden': 'دھوپ بھرا باغ', 'Rainbow Lake': 'قوسِ قزح کی جھیل', 'the Rainbow Lake': 'قوسِ قزح کی جھیل',
@@ -762,9 +803,11 @@ const arabic: Record<string, string> = {
   'HELLO, LITTLE EXPLORER': 'مرحبًا أيها المستكشف الصغير!',
   'Welcome to ABC Friends!': 'مرحبًا بك في أصدقاء الأبجدية!',
   'Let’s Learn!': 'هيا نتعلّم!', 'A happy little world of letters and animals.': 'عالم صغير مليء بالحروف والحيوانات الممتعة.',
+  'Tap a friend to play peekaboo!': 'المس صديقًا لتلعب معه الغمّيضة!',
   'Choose a friend': 'اختر صديقًا', 'Pick an animal to be your little buddy.': 'اختر حيوانًا ليكون صديقك الصغير.',
   'Sound on?': 'هل تريد تشغيل الصوت؟', 'You can change this later with a grown-up.': 'يمكنك تغيير ذلك لاحقًا بمساعدة أحد الكبار.',
   'Next': 'التالي', 'Let’s play!': 'هيا نلعب!', 'Sound on': 'تشغيل الصوت', 'Sound off': 'إيقاف الصوت',
+  'Music on': 'تشغيل الموسيقى', 'Music off': 'إيقاف الموسيقى',
   'Welcome': 'مرحبًا', 'Choose an activity': 'اختر نشاطًا', 'Tap a picture and let’s play.': 'اضغط على صورة لنبدأ اللعب.',
   'Animal Homes': 'بيوت الحيوانات', 'Which letter starts this word?': 'بأي حرف تبدأ هذه الكلمة؟',
   'Which letter starts this animal’s name?': 'بأي حرف يبدأ اسم هذا الحيوان؟',
@@ -792,9 +835,26 @@ const arabic: Record<string, string> = {
   'Trace the letter in the air together, then find something that begins with it.': 'ارسما الحرف في الهواء معًا، ثم ابحثا عن شيء يبدأ به.',
   'All letters explored': 'تعرّفت إلى جميع الحروف', "Today's 5-minute adventure": 'مغامرة اليوم في خمس دقائق', 'Today’s 5-minute adventure': 'مغامرة اليوم في خمس دقائق',
   'Animal Band': 'فرقة الحيوانات', 'Make a song with your animal friends.': 'اصنع أغنية مع أصدقائك من الحيوانات.',
+  'Story Quest': 'مغامرة القصة', 'Follow Lion across the river.': 'اعبر النهر مع الأسد.',
+  'A trail of tiny bubbles leads to the glowing shell. Follow it through the pond!': 'يقودك درب الفقاعات الصغيرة إلى الصدفة المضيئة. اتبعه عبر البركة!', 'The picnic basket is hidden in the bamboo grove. Follow the lanterns to find it!': 'سلة النزهة مخبأة في غابة الخيزران. اتبع الفوانيس للعثور عليها!', 'Find the first letter in SHELL.': 'اعثر على الحرف الأول في SHELL.', 'Find the first letter in MOON.': 'اعثر على الحرف الأول في MOON.', 'The bubbles lead to Turtle’s glowing shell.': 'تقود الفقاعات إلى صدفة السلحفاة المضيئة.', 'Follow the lanterns to Panda’s lost picnic basket.': 'اتبع الفوانيس للعثور على سلة نزهة باندا المفقودة.',
+  'Every Story Quest adventure': 'كل مغامرات القصة', 'Find the first letter in BOAT.': 'اعثر على الحرف الأول في BOAT.', 'Find the first letter in LOG.': 'اعثر على الحرف الأول في LOG.', 'Choose an ending for your story.': 'اختر نهاية قصتك.', 'You found the first letter!': 'لقد وجدت الحرف الأول!', 'Getting your story ready…': 'نجهز قصتك…', 'Follow the bubble trail': 'اتبع درب الفقاعات', 'Step across the lily pads': 'اعبر فوق أوراق الزنبق', 'Follow the lanterns': 'اتبع الفوانيس', 'Follow the pawprints': 'اتبع آثار الأقدام',
+  'Choose a jungle story to play!': 'اختر قصة من قصص الغابة!', 'PICK AN ADVENTURE': 'اختر مغامرة', 'Start this story': 'ابدأ هذه القصة', 'Choose another story': 'اختر قصة أخرى',
+  'Lion and the Lost Star': 'الأسد والنجمة المفقودة', 'Help Lion bring his star home.': 'ساعد الأسد ليعيد نجمته إلى المنزل.',
+  'Turtle and the Glow Shell': 'السلحفاة والصدفة المضيئة', 'Find Turtle’s glowing shell.': 'اعثر على صدفة السلحفاة المضيئة.', 'Turtle lost a glowing shell. Will you help find it?': 'فقدت السلحفاة صدفتها المضيئة. هل تساعد في العثور عليها؟', 'The glow shell is across the river! Which way should we go?': 'الصدفة المضيئة على الضفة الأخرى! أي طريق نسلك؟',
+  'We found the glow shell! What should Turtle do with it?': 'وجدنا الصدفة المضيئة! ماذا تفعل بها السلحفاة؟', 'Share the shell light with friends': 'شارك ضوء الصدفة مع الأصدقاء', 'Set it on the wishing tree': 'ضعها على شجرة الأمنيات', 'Turtle shared the shell light. The jungle sparkled all night!': 'شاركت السلحفاة ضوء الصدفة، فتألقت الغابة طوال الليل!', 'The glow shell lit the wishing tree. Everyone made a wish!': 'أضاءت الصدفة المضيئة شجرة الأمنيات. وتمنى الجميع أمنية!',
+  'Panda and the Moon Picnic': 'باندا ونزهة تحت ضوء القمر', 'Bring Panda’s picnic basket back.': 'أعد سلة نزهة باندا.', 'Panda’s picnic basket floated across the river. Can you bring it back?': 'عبرت سلة نزهة باندا النهر. هل تستطيع إعادتها؟', 'The picnic basket is across the river! Which way should we go?': 'سلة النزهة على الضفة الأخرى! أي طريق نسلك؟', 'We found the picnic basket! What should Panda do?': 'وجدنا سلة النزهة! ماذا تفعل باندا؟', 'Share the picnic with friends': 'شارك النزهة مع الأصدقاء', 'Save a treat for Owl': 'احتفظ بحلوى للبومة', 'Panda shared the picnic. All the jungle friends had a feast!': 'شاركت باندا النزهة، فأقام أصدقاء الغابة وليمة!', 'Panda saved a treat for Owl. They watched the moon together!': 'احتفظت باندا بحلوى للبومة. وشاهدا القمر معًا!',
+  'STORY QUEST • JUNGLE MISSION': 'مغامرة القصة • مهمة الغابة', 'Lion lost a little star. Will you help him find it?': 'فقد الأسد نجمة صغيرة. هل تساعده في العثور عليها؟',
+  'The star is across the river! Which way should we go?': 'النجمة على الضفة الأخرى! أي طريق نسلك؟', 'A firefly left a letter clue. Find the first letter in STAR.': 'تركت اليراعة دليلًا من حرف. اعثر على أول حرف في كلمة STAR.',
+  'A firefly says: find the first letter in BOAT.': 'تقول اليراعة: اعثر على أول حرف في BOAT.', 'A firefly says: find the first letter in LOG.': 'تقول اليراعة: اعثر على أول حرف في LOG.',
+  'B is the first letter in BOAT! You found it!': 'أول حرف في BOAT هو B! لقد وجدته!', 'L is the first letter in LOG! You found it!': 'أول حرف في LOG هو L! لقد وجدته!',
+  'The leaf boat brought us to a sleepy turtle.': 'أوصلنا قارب الورقة إلى سلحفاة نعسانة.', 'We hopped across and met a friendly frog.': 'قفزنا إلى الضفة الأخرى وقابلنا ضفدعًا ودودًا.',
+  'We found the star! What should Lion do with it?': 'وجدنا النجمة! ماذا يفعل بها الأسد؟', 'You shared the starlight! The whole jungle shines tonight.': 'شاركت ضوء النجمة مع الأصدقاء! ستضيء الغابة كلها الليلة.',
+  'You placed the star on the wishing tree. Everyone gets a wish!': 'وضعت النجمة على شجرة الأمنيات. صار لكل واحد أمنية!', 'Leave Story Quest': 'غادر مغامرة القصة', 'Adventure progress': 'تقدم المغامرة', 'Hear the story': 'استمع إلى القصة',
+  'Start the adventure': 'ابدأ المغامرة', 'Sail in the leaf boat': 'أبحر في قارب الورقة', 'Hop across the log bridge': 'اعبر جسر الجذع', 'Find the first letter in STAR.': 'اعثر على أول حرف في STAR!', 'You found the star letter!': 'وجدت حرف النجمة!',
+  'Share the light with friends': 'شارك الضوء مع الأصدقاء', 'Put it on the wishing tree': 'ضعها على شجرة الأمنيات', 'Play the adventure again': 'العب المغامرة مرة أخرى',
   'Build a Little Story': 'لنؤلف قصة قصيرة', 'Pick a friend, a place, and a surprise.': 'اختر صديقًا ومكانًا ومفاجأة.',
   'You are the story maker!': 'أنت مؤلف القصة!', 'Who is your story about?': 'عن مَن تحكي قصتك؟',
-  'Where will your friend go?': 'إلى أين سيذهب صديقك؟', 'What will your friend find?': 'ماذا سيجد صديقك؟',
+  'Where will your friend go?': 'إلى أين سيذهب صديقك؟', 'What will your friend find?': 'ماذا سيجد صديقك؟', 'What should your friend do?': 'ماذا ينبغي لصديقك أن يفعل؟', 'What did your friend find?': 'ماذا وجد صديقك؟', 'Share it with friends': 'شارك المفاجأة مع الأصدقاء', 'Keep it safe': 'احتفظ بها بأمان', 'You remembered!': 'لقد تذكرت!',
   'Your very own story is ready!': 'قصتك الخاصة جاهزة!', 'Read it again': 'اقرأها مرة أخرى', 'Read my story': 'اقرأ قصتي',
   'Make another story ✨': 'لنؤلف قصة أخرى ✨', '‹ Back': '‹ رجوع', 'PREMIUM': 'بريميوم',
   'Sunny Garden': 'الحديقة المشمسة', 'the Sunny Garden': 'الحديقة المشمسة', 'Rainbow Lake': 'بحيرة قوس قزح', 'the Rainbow Lake': 'بحيرة قوس قزح',
@@ -997,7 +1057,7 @@ Object.assign(arabic, {
   'Information saved on the device remains there until a parent resets the relevant app data, clears ABC Friends from the device, or uninstalls the app. “Reset all progress” clears learning activity, stars, and stickers; the child’s nickname, avatar, and preferences remain. To remove all app data, use the device’s app-storage settings or uninstall ABC Friends. A device backup may keep a copy according to the device provider’s settings.': 'تبقى المعلومات المحفوظة على الجهاز إلى أن يعيد أحد الوالدين ضبط بيانات التطبيق المعنية أو يمسح بيانات أصدقاء الأبجدية من الجهاز أو يزيل التطبيق. يمسح خيار «إعادة ضبط كل التقدّم» الأنشطة التعليمية والنجوم والملصقات، بينما يبقي الاسم المستعار للطفل وصورته الرمزية وتفضيلاته. لحذف جميع بيانات التطبيق، استخدم إعدادات مساحة التطبيقات في الجهاز أو أزل تطبيق أصدقاء الأبجدية. وقد تحتفظ نسخة احتياطية من الجهاز بنسخة وفق إعدادات مزوّد الجهاز.',
   'You can ask us to delete a support email or other information we control by writing to info@021labs.online. We keep support emails only as long as needed to respond and follow up, or to meet legal and security obligations.': 'يمكنك طلب حذف رسالة بريد إلكتروني أُرسلت إلى الدعم أو أي معلومات أخرى نتحكم بها، عبر مراسلتنا على info@021labs.online. ونحتفظ برسائل الدعم للمدة اللازمة للرد والمتابعة فقط، أو للوفاء بالالتزامات القانونية والأمنية.',
   '7. Children and parents’ choices': '7. خيارات الأطفال والوالدين',
-  'Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.': 'يمكن للأطفال استخدام الأنشطة التعليمية دون مشاركة معلومات شخصية أو إنشاء حساب عبر الإنترنت. لا يجمع تطبيق أصدقاء الأبجدية عن علم معلومات شخصية عن الطفل عبر الإنترنت من خلال التطبيق الحالي. ويمكن للوالدين إيقاف الصوت من إعدادات التطبيق وإعادة ضبط تقدّم الطفل التعليمي في أي وقت. إذا اعتقدت أن طفلًا أرسل إلينا معلومات شخصية، فتواصل معنا وسنراجع الطلب ونحذف المعلومات عند الاقتضاء. قد تختلف حقوق الخصوصية حسب الموقع، وقد تشمل الوصول إلى المعلومات أو تصحيحها أو حذفها أو تقديم شكوى إلى جهة تنظيم الخصوصية.',
+  'Children can use the learning activities without sharing personal information or creating an online account. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.': 'يمكن للأطفال استخدام الأنشطة التعليمية دون مشاركة معلومات شخصية أو إنشاء حساب عبر الإنترنت. ويمكن للوالدين إيقاف الصوت من إعدادات التطبيق وإعادة ضبط تقدّم الطفل التعليمي في أي وقت. إذا اعتقدت أن طفلًا أرسل إلينا معلومات شخصية، فتواصل معنا وسنراجع الطلب ونحذف المعلومات عند الاقتضاء. قد تختلف حقوق الخصوصية حسب الموقع، وقد تشمل الوصول إلى المعلومات أو تصحيحها أو حذفها أو تقديم شكوى إلى جهة تنظيم الخصوصية.',
   '8. Security and changes': '8. الأمان والتغييرات',
   'We limit the information the app needs and use reasonable safeguards to protect it. A child’s profile and learning information stay on the device. Parents should keep the device up to date and use its screen lock. If a future feature needs to collect or share a child’s personal information, we will update this policy and seek parental permission where required before enabling it. We will update the date above when this policy changes and provide an in-app notice for important changes.': 'نحدّ من المعلومات التي يحتاج إليها التطبيق ونستخدم تدابير حماية معقولة لصونها. يبقى الملف الشخصي للطفل ومعلومات تعلّمه على الجهاز. ينبغي للوالدين تحديث الجهاز واستخدام قفل الشاشة. إذا احتاجت ميزة مستقبلية إلى جمع معلومات شخصية عن الطفل أو مشاركتها، فسنحدّث هذه السياسة ونطلب إذن الوالدين عند الحاجة قبل تفعيلها. وسنحدّث التاريخ أعلاه عند تغيير السياسة، ونقدّم إشعارًا داخل التطبيق بالتغييرات المهمة.',
   'Privacy questions or requests': 'استفسارات أو طلبات الخصوصية', 'A parent or guardian can contact ABC Friends at:': 'يمكن للوالد أو الوصي التواصل مع أصدقاء الأبجدية عبر:',
@@ -1008,13 +1068,39 @@ Object.assign(arabic, {
   'No child account, precise location, contacts, recordings, camera access, behavioral ads or chat. Learning and progress work offline. Purchases and family settings are behind the Parent Gate.': 'لا يوجد حساب للطفل أو تحديد دقيق للموقع أو وصول إلى جهات الاتصال أو تسجيلات أو كاميرا، ولا إعلانات سلوكية أو محادثات. تعمل الأنشطة التعليمية وحفظ التقدّم دون إنترنت. وتتطلب المشتريات وإعدادات العائلة اجتياز بوابة الوالدين.',
 });
 
+Object.assign(urdu, {
+  "Optional usage analytics": "اختیاری استعمال کے اعداد و شمار",
+  "Share usage analytics": "استعمال کے اعداد و شمار شیئر کریں",
+  "Usage analytics is off": "استعمال کے اعداد و شمار بند ہیں",
+  "Usage analytics is on": "استعمال کے اعداد و شمار فعال ہیں",
+  "On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.": "اینڈرائیڈ پر والدین ایپ کو بہتر بنانے کے لیے سرگرمیوں کے درمیان آمدورفت، فعال استعمال کا وقت، استعمال اور دوبارہ کوششوں کی تعداد، مکمل راؤنڈز اور انعامات کی تعداد، زبان اور آواز کی ترتیبات، مفت، آزمائشی یا Premium رسائی کی حالت، والدین کے حصے اور خریداری کے مراحل اور کہانی کی میڈیا فائلیں لوڈ ہونے کے نتائج Google Firebase Analytics کے ساتھ شیئر کر سکتے ہیں۔ یہ پہلے سے بند ہے۔ Firebase ایپ کی انسٹالیشن کی شناخت اور ڈیوائس کی بنیادی معلومات استعمال کرتا ہے۔ ہم نام، اوتار، جوابات یا محفوظ تعلیمی پیش رفت نہیں بھیجتے اور اشتہاری سہولتیں بند ہیں۔ اسے بند کرنے سے آئندہ معلومات جمع ہونا رک جاتا ہے اور اس ڈیوائس کے اینالیٹکس مٹ جاتے ہیں؛ Google کو پہلے موصول معلومات حذف نہیں ہوتیں۔ سیکھنے کے لیے اینالیٹکس ضروری نہیں۔",
+  "Last updated: December 10, 2026": "آخری بار اپ ڈیٹ: 10 دسمبر 2026"
+});
+Object.assign(korean, {
+  "Optional usage analytics": "선택적 사용 분석",
+  "Share usage analytics": "사용 분석 공유",
+  "Usage analytics is off": "사용 분석이 꺼져 있어요",
+  "Usage analytics is on": "사용 분석이 켜져 있어요",
+  "On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.": "Android에서는 보호자가 앱 개선을 위해 활동 간 이동, 활성 사용 시간, 상호작용 및 재시도 횟수, 완료한 라운드 및 보상 횟수, 언어 및 소리 설정, 무료·체험·프리미엄 이용 상태, 보호자 영역 및 구매 진행 단계, 이야기 미디어 로딩 결과를 Google Firebase Analytics와 공유하도록 선택할 수 있습니다. 기본값은 꺼짐입니다. Firebase는 앱 설치 식별자와 기본 기기 정보를 처리합니다. 별명, 아바타, 답변 또는 저장된 학습 진행 상황은 전송하지 않으며 광고 기능은 비활성화되어 있습니다. 이 기능을 끄면 향후 수집이 중지되고 이 기기의 분석 데이터가 삭제되지만 Google이 이미 받은 데이터는 삭제되지 않습니다. 분석 없이도 학습할 수 있습니다.",
+  "Last updated: December 10, 2026": "최종 업데이트: 2026년 12월 10일"
+});
+Object.assign(arabic, {
+  "Optional usage analytics": "تحليلات الاستخدام الاختيارية",
+  "Share usage analytics": "مشاركة تحليلات الاستخدام",
+  "Usage analytics is off": "تحليلات الاستخدام متوقفة",
+  "Usage analytics is on": "تحليلات الاستخدام مفعّلة",
+  "On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.": "على Android، يمكن للوالد اختيار مشاركة التنقّل بين الأنشطة ووقت الاستخدام النشط وعدد التفاعلات والمحاولات المتكررة والجولات المكتملة والمكافآت وإعدادات اللغة والصوت وحالة الوصول المجاني أو التجريبي أو Premium ومراحل قسم الوالدين والشراء ونتائج تحميل وسائط القصص مع Google Firebase Analytics للمساعدة في تحسين التطبيق. تكون هذه الميزة متوقفة افتراضياً. يعالج Firebase معرّف تثبيت التطبيق ومعلومات الجهاز الأساسية. لا نرسل الأسماء المستعارة أو الصور الرمزية أو الإجابات أو تقدّم التعلّم المحفوظ، وميزات الإعلانات معطّلة. يؤدي إيقاف هذه الميزة إلى وقف الجمع مستقبلاً ومسح بيانات التحليلات على هذا الجهاز؛ ولا يحذف البيانات التي تلقّتها Google بالفعل. يعمل التعلّم دون تحليلات.",
+  "Last updated: December 10, 2026": "آخر تحديث: 10 ديسمبر 2026"
+});
+
 /**
- * Shared source-copy catalog for all currently translated UI. Keep this as the
- * single coverage baseline when adding copy or a locale. Locale maps can still
- * contain language-specific variants, but every source string in this catalog
- * should have an entry in each supported locale.
+ * Dictionary inventory for coverage diagnostics. This cannot discover new UI
+ * copy: source-copy.test.ts independently scans application source for that.
+ * Locale maps can contain language-specific variants; new copy belongs in the
+ * typed messages registry, with all supported translations together.
  */
 export const translationCatalog: readonly string[] = Array.from(new Set([
+  ...Object.keys(messages),
   ...Object.keys(korean),
   ...Object.keys(koreanWords),
   ...Object.keys(koreanColorShapeNames),
@@ -1033,7 +1119,7 @@ const localeTranslations: Record<Exclude<AppLanguage, 'en'>, Record<string, stri
 
 export function getMissingTranslationKeys(language: AppLanguage): string[] {
   if (language === 'en') return [];
-  const translations = localeTranslations[language];
+  const translations = { ...localeTranslations[language], ...Object.fromEntries(Object.entries(messages).map(([key, translations]) => [key, translations[language]])) };
   return translationCatalog.filter(key => !translations[key]);
 }
 
@@ -1045,6 +1131,8 @@ export function getTranslationCoverage(language: AppLanguage): { translated: num
 
 function translateTextValue(value: string, language: AppLanguage): string {
   if (language === 'en') return value;
+  const additional = translateMessage(value, language, parameter => translateText(parameter, language));
+  if (additional) return additional;
   if (language === 'ar') {
     const leading = value.match(/^\s*/)?.[0] ?? '';
     const trailing = value.match(/\s*$/)?.[0] ?? '';
@@ -1058,6 +1146,8 @@ function translateTextValue(value: string, language: AppLanguage): string {
     if (letterVideo) return `${leading}فيديو الحرف ${letterVideo[1]}${trailing}`;
     const story = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They shared the surprise with their friends, and everyone danced all the way home\.$/);
     if (story) return `${leading}في يوم مشرق، ذهب ${arabicWords[story[1]] ?? story[1]} إلى ${arabic[story[2]] ?? story[2]}. وهناك وجد ${arabicWords[story[1]] ?? story[1]} ${arabic[story[3]] ?? story[3]}! شارك المفاجأة مع أصدقائه، ورقص الجميع في طريق عودتهم إلى المنزل.${trailing}`;
+    const quietStory = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They kept the surprise safe and told their friends a happy story on the way home\.$/);
+    if (quietStory) return `${leading}في يوم مشرق، ذهب ${arabicWords[quietStory[1]] ?? quietStory[1]} إلى ${arabic[quietStory[2]] ?? quietStory[2]}. وهناك وجد ${arabicWords[quietStory[1]] ?? quietStory[1]} ${arabic[quietStory[3]] ?? quietStory[3]}! احتفظ بالمفاجأة بأمان وحكى لأصدقائه قصة سعيدة في طريق العودة.${trailing}`;
     const lockedChoice = key.match(/^(.+), Premium choice\. Ask a grown-up to unlock\.$/);
     if (lockedChoice) return `${leading}${arabicWords[lockedChoice[1]] ?? arabic[lockedChoice[1]] ?? lockedChoice[1]}، خيار بريميوم. اطلب مساعدة أحد الكبار لفتحه.${trailing}`;
     const chapter = key.match(/^CHAPTER (\d+)$/i);
@@ -1127,6 +1217,8 @@ function translateTextValue(value: string, language: AppLanguage): string {
     if (letterVideo) return `${leading}${letterVideo[1]} 글자 영상${trailing}`;
     const story = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They shared the surprise with their friends, and everyone danced all the way home\.$/);
     if (story) return `${leading}화창한 어느 날, ${koreanWords[story[1]] ?? story[1]}이(가) ${korean[story[2]] ?? story[2]}에 갔어요. 그곳에서 ${koreanWords[story[1]] ?? story[1]}이(가) ${korean[story[3]] ?? story[3]}을(를) 찾았어요! 친구들과 깜짝 선물을 나누고 모두 함께 춤추며 집으로 돌아왔어요.${trailing}`;
+    const quietStory = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They kept the surprise safe and told their friends a happy story on the way home\.$/);
+    if (quietStory) return `${leading}화창한 어느 날, ${koreanWords[quietStory[1]] ?? quietStory[1]}이(가) ${korean[quietStory[2]] ?? quietStory[2]}에 갔어요. 그곳에서 ${koreanWords[quietStory[1]] ?? quietStory[1]}이(가) ${korean[quietStory[3]] ?? quietStory[3]}을(를) 찾았어요! 깜짝 선물을 잘 간직하고 집에 가는 길에 친구들에게 즐거운 이야기를 들려줬어요.${trailing}`;
     const lockedChoice = key.match(/^(.+), Premium choice\. Ask a grown-up to unlock\.$/);
     if (lockedChoice) return `${leading}${koreanWords[lockedChoice[1]] ?? korean[lockedChoice[1]] ?? lockedChoice[1]}, 프리미엄 선택이에요. 보호자에게 잠금 해제를 부탁해요.${trailing}`;
     const chapter = key.match(/^CHAPTER (\d+)$/i);
@@ -1241,6 +1333,8 @@ function translateTextValue(value: string, language: AppLanguage): string {
   if (letterVideo) return `${leading}حرف ${letterVideo[1]} کی ویڈیو${trailing}`;
   const story = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They shared the surprise with their friends, and everyone danced all the way home\.$/);
   if (story) return `${leading}ایک روشن دن، ${wordTranslations[story[1]] ?? urdu[story[1]] ?? story[1]} ${urdu[story[2]] ?? story[2]} گیا۔ وہاں اسے ${urdu[story[3]] ?? story[3]} ملا! اس نے یہ خوشی اپنے دوستوں کے ساتھ بانٹی اور سب ناچتے ہوئے گھر واپس آئے۔${trailing}`;
+  const quietStory = key.match(/^One bright day, (.+) went to (.+)\. There, \1 found (.+)! They kept the surprise safe and told their friends a happy story on the way home\.$/);
+  if (quietStory) return `${leading}ایک روشن دن، ${wordTranslations[quietStory[1]] ?? urdu[quietStory[1]] ?? quietStory[1]} ${urdu[quietStory[2]] ?? quietStory[2]} گیا۔ وہاں اسے ${urdu[quietStory[3]] ?? quietStory[3]} ملا! اس نے سرپرائز سنبھال کر رکھا اور گھر جاتے ہوئے دوستوں کو ایک خوش گوار کہانی سنائی۔${trailing}`;
   const lockedChoice = key.match(/^(.+), Premium choice\. Ask a grown-up to unlock\.$/);
   if (lockedChoice) return `${leading}${wordTranslations[lockedChoice[1]] ?? urdu[lockedChoice[1]] ?? lockedChoice[1]}، پریمیم انتخاب۔ اسے کھولنے کے لیے کسی بڑے سے کہیں۔${trailing}`;
   const chapter = key.match(/^CHAPTER (\d+)$/i);
@@ -1366,9 +1460,9 @@ export function speechLocale(language: AppLanguage): string {
 }
 
 export function translateLearningWord(value: string, language: AppLanguage): string {
-  if (language === 'ar') return arabicWords[value] ?? value;
-  if (language === 'ko') return koreanWords[value] ?? value;
-  return language === 'ur' ? wordTranslations[value] ?? urdu[value] ?? value : value;
+  if (language === 'ar') return arabicWords[value] ?? translateText(value, language);
+  if (language === 'ko') return koreanWords[value] ?? translateText(value, language);
+  return language === 'ur' ? wordTranslations[value] ?? urdu[value] ?? translateText(value, language) : value;
 }
 
 export function translateColorShapeName(value: string, language: AppLanguage): string {

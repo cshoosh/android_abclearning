@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { Text } from '../components/AppText';
 import React, { useRef, useState } from 'react';
 import { Animated, type DimensionValue, Pressable, View, useWindowDimensions } from 'react-native';
@@ -126,8 +127,8 @@ export default function Animals() {
               cardHeight={cardHeight}
               language={language}
               onSelect={() => {
-                if (locked) router.push('/parent-gate');
-                else if (hasAnimalSound(animal.name)) setSoundRequest({ animalName: animal.name, key: nextSoundRequest.current++ });
+                if (locked) { activityAnalytics.locked(); router.push('/parent-gate'); }
+                else if (hasAnimalSound(animal.name)) { activityAnalytics.interact('animals'); setSoundRequest({ animalName: animal.name, key: nextSoundRequest.current++ }); }
               }}
             />
           );

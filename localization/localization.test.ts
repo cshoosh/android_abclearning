@@ -1,3 +1,4 @@
+import { privacyPolicyContent } from '../data/privacyPolicy';
 import { isRTL, speechLocale, translateColorShapeName, translateLearningWord, translateText } from '.';
 import { alphabet, animals } from '../data/content';
 import { getLearnScreenLetters, getLearningLetters } from '../data/learningLetters';
@@ -8,6 +9,24 @@ import { getColorShapeFact } from '../data/colorShapeFacts';
 import { getStickerFact } from '../data/stickerFacts';
 
 describe('language support', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes the selection-screen music toggle in %s', language => {
+    for (const label of ['Music on', 'Music off']) {
+      expect(translateText(label, language)).not.toBe(label);
+    }
+  });
+
+  it.each(['ur', 'ko', 'ar'] as const)('localizes the first-play prompt in %s', language => {
+    const prompt = 'Tap a friend to play peekaboo!';
+    expect(translateText(prompt, language)).not.toBe(prompt);
+  });
+
+  it('localizes the lion mascot accessibility label', () => {
+    const label = 'A friendly lion mascot';
+    for (const language of ['ur', 'ko', 'ar'] as const) {
+      expect(translateText(label, language)).not.toBe(label);
+    }
+  });
+
   it('localizes the animal sound hint in every supported language', () => {
     const copy = 'Tap an animal to hear its sound!';
     for (const language of ['ur', 'ko', 'ar'] as const) {
@@ -292,4 +311,24 @@ describe('language support', () => {
     }
     for (const game of miniGames) expect(translateText(game.tab, 'ko')).toMatch(/[가-힣]/);
   });
+});
+
+it('localizes analytics controls and disclosure in every supported language', () => {
+  const strings = [
+  "Optional usage analytics",
+  "Share usage analytics",
+  "Usage analytics is off",
+  "Usage analytics is on",
+  "On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.",
+  "Last updated: December 10, 2026"
+];
+  for (const language of ['ur', 'ko', 'ar'] as const) {
+    for (const value of strings) expect(translateText(value, language)).not.toBe(value);
+  }
+});
+
+it('localizes the revised parent choices policy', () => {
+  const paragraph = privacyPolicyContent.sections.find(section => section.title.en === '7. Children and parents’ choices')!.paragraphs[0];
+  expect(paragraph.ur).not.toBe(paragraph.en);
+  for (const language of ['ko', 'ar'] as const) expect(translateText(paragraph.en, language)).not.toBe(paragraph.en);
 });

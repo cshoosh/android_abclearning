@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { translateText, type AppLanguage } from '../localization';
 import { playWrongAnswerFeedback, WRONG_ANSWER_MESSAGE } from '../services/feedback';
@@ -10,6 +11,7 @@ export function useWrongAnswerFeedback(voice: boolean, language: AppLanguage) {
   const lastFeedbackAt = useRef(0);
 
   const showWrongAnswer = useCallback((announce = true) => {
+    activityAnalytics.action('retry');
     setMessage(translateText(WRONG_ANSWER_MESSAGE, language));
     if (timeout.current) clearTimeout(timeout.current);
     timeout.current = setTimeout(() => setMessage(''), MESSAGE_DURATION_MS);

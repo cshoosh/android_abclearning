@@ -1,0 +1,108 @@
+{
+  "FRIEND ${index + 1} OF ${total}": ["FRIEND 1 OF 26", "FRIEND 26 OF 26"],
+  "FRIEND ${game.index + 1} OF ${game.total}": ["FRIEND 1 OF 26", "FRIEND 26 OF 26"],
+  "Help ${round.animal} find a home!": ["Help Lion find a home!", "Help X-ray fish find a home!"],
+  "Hooray! ${round.animal} is home!": ["Hooray! Lion is home!", "Hooray! X-ray fish is home!"],
+  "${friend.name}, Premium animal sound. Ask a grown-up to unlock.": [
+    "Frog, Premium animal sound. Ask a grown-up to unlock."
+  ],
+  "${active ? 'Remove' : 'Add'} ${friend.name} to your groove": [
+    "Add Frog to your groove",
+    "Remove Frog to your groove"
+  ],
+  "${name}, beat ${beat + 1}, ${active ? 'on' : 'off'}": [
+    "Kick, beat 1, on",
+    "Kick, beat 12, off"
+  ],
+  "Where does ${round.animal} live?": ["Where does Lion live?"],
+  "Yes! The ${round.animal} lives in the ${homeChoices.find(home => home.id === homeId)?.name}.": [
+    "Yes! The Lion lives in the Savanna."
+  ],
+  "FRIEND ${index + 1} OF ${rounds.length}": ["FRIEND 1 OF 3"],
+  "Hear ${round.animal}": ["Hear Lion"],
+  "${home.name} home": ["Savanna home"],
+  "Hear the sound of ${animal.name}": ["Hear the sound of Lion"],
+  "Meet ${animal.name}": ["Meet Lion"],
+  "Can you feed ${activity.friend}?": ["Can you feed Lion?"],
+  "Tap ${activity.target} ${activity.food}!": ["Tap 3 bananas!"],
+  "Hooray! ${activity.friend} is full!": ["Hooray! Lion is full!"],
+  "${activity.friend} is hungry": ["Lion is hungry"],
+  "Give ${activity.friend} ${activity.target} ${activity.food}": [
+    "Give Lion 3 bananas"
+  ],
+  "Plate: ${count} of ${activity.target}": ["Plate: 1 of 3"],
+  "Feed ${activity.friend} ${activity.food}": ["Feed Lion bananas"],
+  "${count} of ${activity.target}": ["1 of 3"],
+  "Can you find the letter ${target.upper}?": ["Can you find the letter A?"],
+  "Letter ${option.upper}": ["Letter A"],
+  "Letter ${item.upper} video": ["Letter A video"],
+  "Watch the Letter ${item.upper} video": ["Watch the Letter A video"],
+  "Hear the letter ${item.upper}": ["Hear the letter A"],
+  "Hear ${item.word}": ["Hear Apple"],
+  "Hear ${item.animal}": ["Hear Alligator"],
+  "Unlock letter ${letter.upper}": ["Unlock letter A"],
+  "Letter ${letter.upper}": ["Letter A"],
+  "Can you guess which animal starts with ${targetLetter}?": [
+    "Can you guess which animal starts with A?"
+  ],
+  "Hear letter ${targetLetter}": ["Hear letter A"],
+  "You found the ${card.name} twins!": ["You found the Lion twins!"],
+  "${matched.length / 2} of ${deck.length / 2}": ["1 of 3"],
+  "Press and hold to continue to Google Play · ${lifetimePurchase.price}": [
+    "Press and hold to continue to Google Play · PKR 1,000"
+  ],
+  "Hold to continue · ${lifetimePurchase.price}": [
+    "Hold to continue · PKR 1,000"
+  ],
+  "Find ${letter.upper} in Find the Letter. Tap it to earn the ${animal.name} sticker.": [
+    "Find A in Find the Letter. Tap it to earn the Lion sticker."
+  ],
+  "Play Count & Feed for a star and a surprise sticker. Keep playing to collect ${animal.name}.": [
+    "Play Count & Feed for a star and a surprise sticker. Keep playing to collect Lion."
+  ],
+  "Interesting facts about ${animal.name}": ["Interesting facts about Lion"],
+  "Collect the ${animal.name} sticker to unlock facts": [
+    "Collect the Lion sticker to unlock facts"
+  ],
+  "Fun facts about ${selectedAnimal.name}": ["Fun facts about Lion"],
+  "Find the first letter in ${clueWord}.": ["Find the first letter in STAR."],
+  "Good try! Find the animal whose name starts with ${question.letter}.": [
+    "Good try! Find the animal whose name starts with B."
+  ],
+  "You taught me! ${question.letter} is for ${question.answer}.": [
+    "You taught me! B is for Bear."
+  ],
+  "Hear the letter ${question.letter}": ["Hear the letter B"],
+  "Let's trace the ${lower ? 'small' : 'big'} letter ${item.upper} with your finger.": [
+    "Let's trace the big letter A with your finger.",
+    "Let's trace the small letter Z with your finger."
+  ],
+  "Trace the ${lower ? 'small' : 'big'} letter with your finger to earn a star!": [
+    "Trace the big letter with your finger to earn a star!",
+    "Trace the small letter with your finger to earn a star!"
+  ],
+  "Hear ${item.upper}": ["Hear A"],
+  "Make a confetti burst for ${scene.title}": [
+    "Make a confetti burst for Lion"
+  ],
+  "Show activity ${index + 1} of ${activityPages.length}: ${translateText(activity.title, language)}": [
+    "Show activity 1 of 3: Animal Band"
+  ],
+  "Hello ${state.nickname || 'friend'}! Let’s learn and play together.": [
+    "Hello Sara! Let’s learn and play together."
+  ],
+  "Hi, ${state.nickname || avatarAnimal?.name || 'friend'}!": ["Hi, Sara!"],
+  "Pop the balloon with the letter ${target.upper}": [
+    "Pop the balloon with the letter A"
+  ],
+  "Tap the lowercase letter for ${target.upper}": [
+    "Tap the lowercase letter for A"
+  ],
+  "Tap the animal called ${target.name}": ["Tap the animal called Lion"],
+  "Try ABC Friends, a playful app for learning letters and animals! Find it on Google Play: ${googlePlayStoreUrl}": [
+    "Try ABC Friends, a playful app for learning letters and animals! Find it on Google Play: https://play.google.com/store/apps/details?id=com.abckids.learning"
+  ],
+  "We earned ${stars} stars in ABC Friends! 🎉 Come celebrate and learn with us: ${googlePlayStoreUrl}": [
+    "We earned 5 stars in ABC Friends! 🎉 Come celebrate and learn with us: https://play.google.com/store/apps/details?id=com.abckids.learning"
+  ]
+}

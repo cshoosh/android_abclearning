@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
@@ -84,6 +85,7 @@ export default function Games() {
   const [poppingOptionId, setPoppingOptionId] = useState<string | null>(null);
   const [popping, setPopping] = useState(false);
   const game = miniGames[gameIndex];
+  useEffect(() => { activityAnalytics.selectMiniGame(game.title); }, [game.title]);
   const { message, showWrongAnswer } = useWrongAnswerFeedback(state.voice, state.language);
 
   useEffect(() => {
@@ -94,6 +96,7 @@ export default function Games() {
   function chooseGame(index: number) {
     const next = miniGames[index];
     if (!canAccessMiniGame(index, state.premium)) {
+      activityAnalytics.locked();
       router.push('/parent-gate');
       return;
     }
@@ -210,8 +213,10 @@ export default function Games() {
           onPress={() => answer(option)}
           style={({ pressed }) => ({ width: '48%', flexGrow: 1, minHeight: landscape ? Math.min(78, height * 0.23) : 70, maxHeight: landscape ? Math.min(112, height * 0.31) : undefined, borderRadius: 24, padding: 8, backgroundColor: optionBackground(option, index), alignItems: 'center', justifyContent: 'center', gap: 3, opacity: pressed ? 0.82 : 1, borderWidth: done && option.id === round.answerId ? 3 : 0, borderColor: '#4C9561' })}
         >
-          <View style={{ width: 82, height: 70, alignItems: 'center', justifyContent: 'center' }}>
-            {(game.id === 'balloon-pop' || game.id === 'letter-bubbles') && popping && poppingOptionId === option.id
+          <View style={{ width: 82, height: 70, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+            {game.id === 'first-letter'
+              ? <Text style={{ fontSize: 42, lineHeight: 52, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{option.label}</Text>
+              : (game.id === 'balloon-pop' || game.id === 'letter-bubbles') && popping && poppingOptionId === option.id
               ? <LottieView
                 key={`${game.id}-${round.targetId}`}
                 source={game.id === 'balloon-pop' ? balloonPopAnimation : bubblePopAnimation}
@@ -222,23 +227,14 @@ export default function Games() {
                   finishAnswer(!letterChoiceGames.has(game.id));
                   setPopping(false);
                 }}
-                style={{ width: 76, height: 76 }}
+                style={{ width: 70, height: 70 }}
               />
               : game.id === 'shape-hunt'
                 ? <ShapeIcon name={option.name ?? option.label} size={50} />
                 : optionEmoji(option) && <AnimalIllustration name={option.name ?? ''} emoji={optionEmoji(option)!} size={50} />}
-            {done && option.id === round.answerId && <View pointerEvents="none" style={{ position: 'absolute' }}>
-              <LottieView
-                key={`success-${game.id}-${round.targetId}`}
-                source={game.id === 'balloon-pop' ? balloonPopAnimation : bubblePopAnimation}
-                autoPlay
-                loop={false}
-                style={{ width: 82, height: 82 }}
-              />
-            </View>}
           </View>
           {game.id === 'count-stars' && <VisualAsset emoji="⭐" size={34} />}
-          <Text style={{ fontSize: game.id === 'count-stars' ? 28 : 19, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{option.label}</Text>
+          {game.id !== 'first-letter' && <Text style={{ fontSize: game.id === 'count-stars' ? 28 : 19, fontWeight: '900', color: '#19334D', textAlign: 'center' }}>{option.label}</Text>}
         </Pressable>
       ))}
     </View>
