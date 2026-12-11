@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ImageBackground, Pressable, View, useWindowDimensions } from 'react-native';
+import { Image, ImageBackground, Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import Animated, { BounceIn, FadeIn, FadeInDown, FadeInUp, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
@@ -13,6 +13,8 @@ import { useAppStore } from '../store/useAppStore';
 import { speak } from '../services/audio';
 import { storybook } from '../theme/tokens';
 import { translateText, type AppLanguage } from '../localization';
+
+const teachLionMascot = require('../assets/teach-lion/lion-mascot.png');
 
 type Lesson = { letter: string; answer: string };
 
@@ -190,7 +192,7 @@ export default function TeachTheLion() {
               <Text style={{ fontSize: 24, fontWeight: '900', color: storybook.ink }}>×</Text>
             </Pressable>
             <ConfettiLeaves />
-            <Animated.View entering={BounceIn.delay(120).duration(520)}><AnimalIllustration name="Lion" emoji="🦁" size={compact ? 160 : 205} /></Animated.View>
+            <Animated.View entering={BounceIn.delay(120).duration(520)}><Image source={teachLionMascot} resizeMode="contain" style={{ width: compact ? 200 : 256, height: compact ? 200 : 256 }} accessibilityLabel={translateText('A friendly lion mascot', language)} /></Animated.View>
             <View style={{ paddingHorizontal: 21, paddingVertical: 12, borderRadius: 30, backgroundColor: '#FFF9E9', borderWidth: 3, borderColor: storybook.outline, transform: [{ rotate: '-2deg' }] }}>
               <Text style={{ fontSize: compact ? 28 : 34, fontWeight: '900', color: storybook.ink, textAlign: 'center' }}>{translateText('You taught Lion!', language)}</Text>
             </View>
@@ -262,7 +264,7 @@ function AnimatedLion({ size }: { size: number }) {
     return () => cancelAnimation(bob);
   }, [bob]);
   const motion = useAnimatedStyle(() => ({ transform: [{ translateY: bob.value }] }));
-  return <Animated.View style={motion}><AnimalIllustration name="Lion" emoji="🦁" size={size} /></Animated.View>;
+  return <Animated.Image source={teachLionMascot} resizeMode="contain" style={[motion, { width: size * 1.15, height: size * 1.15 }]} accessible={false} />;
 }
 
 function AnimalChoice({ animal, index, selected, correct, disabled, language, compact, onChoose }: {
