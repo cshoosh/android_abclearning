@@ -1,3 +1,4 @@
+import { basicMetrics } from '../services/metrics';
 import { activityAnalytics } from '../services/analytics';
 import { create } from 'zustand';
 import { initialProgress, Progress, readProgress, writeProgress } from '../services/progress';
@@ -7,7 +8,7 @@ import { normalizeAppLanguage } from '../localization';
 
 type StickerRewardNotice = { id: number; name: string };
 const PREMIUM_TRIAL_DURATION_MS = 3 * 24 * 60 * 60 * 1000;
-type AppState = Progress & { stickerReward: StickerRewardNotice | null; clearStickerReward: (id: number) => void; hydrated: boolean; parentUnlocked: boolean; purchaseStatusChecked: boolean; paidPremium: boolean; reviewerPremium: boolean; premiumTrialEndsAt: number | null; unlockParent: () => void; lockParent: () => void; setVerifiedPremium: (premium: boolean) => void; setReviewerPremium: (premium: boolean) => void; setPurchaseStatusChecked: () => void; refreshPremiumTrial: () => void; hydrate: (cutoffAt?: number) => Promise<void>; patch: (values: Partial<Progress>) => void; reward: (activity: string, letter?: string) => void; completeAdventureStep: (date: string, step: string) => boolean; reset: () => void };
+type AppState = Progress & { setAnalyticsConsent: (enabled: boolean) => void; stickerReward: StickerRewardNotice | null; clearStickerReward: (id: number) => void; hydrated: boolean; parentUnlocked: boolean; purchaseStatusChecked: boolean; paidPremium: boolean; reviewerPremium: boolean; premiumTrialEndsAt: number | null; unlockParent: () => void; lockParent: () => void; setVerifiedPremium: (premium: boolean) => void; setReviewerPremium: (premium: boolean) => void; setPurchaseStatusChecked: () => void; refreshPremiumTrial: () => void; hydrate: (cutoffAt?: number) => Promise<void>; patch: (values: Partial<Progress>) => void; reward: (activity: string, letter?: string) => void; completeAdventureStep: (date: string, step: string) => boolean; reset: () => void };
 
 function effectiveNow(progress: Progress, now: number): number {
   return Math.max(now, progress.premiumTrialLastSeenAt ?? 0);
@@ -61,7 +62,17 @@ export const useAppStore = create<AppState>((set,get) => ({
     set({ ...progress, parentUnlocked: get().parentUnlocked, language: normalizeAppLanguage(value.language), premium: trialEndsAt !== null, premiumTrialEndsAt: trialEndsAt, paidPremium: false, reviewerPremium: false, hydrated: true });
     void writeProgress({ ...progress, premium: false }).catch(() => undefined);
   },
+  setAnalyticsConsent: enabled => {
+    if (!get().parentUnlocked) return;
+    get().patch({ analyticsEnabled: enabled, analyticsInvitationSeen: true, analyticsChoice: enabled ? 'accepted' : 'declined' });
+    // Disable immediately rather than waiting for React effects after leaving this page.
+    if (!enabled) void activityAnalytics.setEnabled(false);
+  },
   patch: values => {
+    if (values.analyticsEnabled !== undefined && !get().parentUnlocked) {
+      const { analyticsEnabled: _consent, analyticsChoice: _choice, ...safe } = values;
+      values = safe;
+    }
     for (const setting of ['voice', 'music', 'effects', 'language'] as const) {
       const value = values[setting];
       if (value !== undefined && value !== get()[setting]) activityAnalytics.preference(setting, value);
@@ -82,6 +93,7 @@ export const useAppStore = create<AppState>((set,get) => ({
   reward: (activity, letter) => {
     const current = get();
     activityAnalytics.complete(activity);
+    basicMetrics.complete(activity);
     const next = {
       ...buildReward(current, activity, letter),
       activityHistory: [...current.activityHistory, { activity, at: Date.now(), ...(letter ? { item: letter } : {}) }].slice(-180),
@@ -96,7 +108,7 @@ export const useAppStore = create<AppState>((set,get) => ({
 }));
 
 function toProgress(state: AppState): Progress {
-  const { stickerReward: _stickerReward, clearStickerReward: _clearStickerReward, hydrated: _hydrated, parentUnlocked: _parentUnlocked, purchaseStatusChecked: _purchaseStatusChecked, paidPremium: _paidPremium, reviewerPremium: _reviewerPremium, premiumTrialEndsAt: _trialEndsAt, refreshPremiumTrial: _refreshTrial, unlockParent: _unlock, lockParent: _lock, setVerifiedPremium: _setPremium, setReviewerPremium: _setReviewerPremium, setPurchaseStatusChecked: _setChecked, hydrate: _hydrate, patch: _patch, reward: _reward, completeAdventureStep: _completeAdventureStep, reset: _reset, ...progress } = state;
+  const { setAnalyticsConsent: _setAnalyticsConsent, stickerReward: _stickerReward, clearStickerReward: _clearStickerReward, hydrated: _hydrated, parentUnlocked: _parentUnlocked, purchaseStatusChecked: _purchaseStatusChecked, paidPremium: _paidPremium, reviewerPremium: _reviewerPremium, premiumTrialEndsAt: _trialEndsAt, refreshPremiumTrial: _refreshTrial, unlockParent: _unlock, lockParent: _lock, setVerifiedPremium: _setPremium, setReviewerPremium: _setReviewerPremium, setPurchaseStatusChecked: _setChecked, hydrate: _hydrate, patch: _patch, reward: _reward, completeAdventureStep: _completeAdventureStep, reset: _reset, ...progress } = state;
   // Premium is store-verified and must never be restored from editable local storage.
   return { ...progress, premium: false };
 }

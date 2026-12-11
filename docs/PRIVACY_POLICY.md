@@ -1,6 +1,6 @@
 # ABC Friends Privacy Policy
 
-**Last updated: December 10, 2026**
+**Last updated: December 11, 2026**
 
 ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. ABC Friends does not show ads. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.
 
@@ -50,3 +50,7 @@ A parent or guardian can contact ABC Friends with a privacy question or request 
 ## Optional usage analytics
 
 On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.
+
+## Basic operational metrics
+
+In Android production builds, ABC Friends automatically sends small batches of app-open, activity-open, activity-completion and coarse error or crash counts to our Cloudflare service. We store only daily totals for up to 90 days, not individual event histories. We do not send installation identifiers, child profiles, answers, precise event times, error messages or crash traces. Cloudflare processes network information such as IP addresses to deliver requests and apply short-lived abuse limits; our metrics database does not store it, and Worker request logging is disabled. Pending counts expire on the device after seven days. Counts are approximate and cannot identify unique children or installations. Native crash and app-not-responding counts are available on Android 11 and later, after the next launch. These basic operational counts are separate from optional Firebase Analytics.

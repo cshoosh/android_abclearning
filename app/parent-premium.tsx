@@ -52,8 +52,9 @@ export default function Premium() {
     setBusy(true);
     try {
       const result = await purchasePremium(lifetimePurchase.product);
+      if (result.cancelled) return;
       if (result.active) state.setVerifiedPremium(true);
-      if (!result.cancelled) Alert.alert(translateText(result.active ? 'Premium unlocked' : 'Not completed', state.language), translateText(result.message, state.language));
+      Alert.alert(translateText(result.active ? 'Premium unlocked' : 'Not completed', state.language), translateText(result.message, state.language));
     } catch {
       Alert.alert(translateText('Please try again', state.language), translateText('Google Play could not complete this purchase. Premium was not unlocked.', state.language));
     } finally {

@@ -13,7 +13,7 @@ export default function Privacy() {
   const language = useAppStore(state => state.language);
 
   const enabled = useAppStore(state => state.analyticsEnabled);
-  const patch = useAppStore(state => state.patch);
+  const consent = useAppStore(state => state.setAnalyticsConsent);
 
   return (
     <ParentPage>
@@ -24,12 +24,16 @@ export default function Privacy() {
           {translateText('No child account is required. A child’s optional nickname, avatar, settings, and learning progress stay on this device.', language)}
         </Text>
       </View>
+      <View style={styles.analyticsCard}>
+        <Text style={styles.title}>Basic app health counts</Text>
+        <Text style={styles.body}>Separately, the Android app sends basic usage and error totals without an installation ID, child profile, answers or error messages. These counts help keep the app working and are independent of this choice.</Text>
+      </View>
       {analyticsAvailable && <View style={styles.analyticsCard}>
         <Text style={styles.title}>Optional usage analytics</Text>
         <Text style={styles.body}>{privacyPolicyContent.sections[0].paragraphs[0].en}</Text>
         <View style={styles.control}>
           <Text style={styles.status}>{enabled ? 'Usage analytics is on' : 'Usage analytics is off'}</Text>
-          <Switch accessibilityLabel={translateText('Share usage analytics', language)} value={enabled} onValueChange={value => patch({ analyticsEnabled: value })} />
+          <Switch accessibilityLabel={translateText('Share usage analytics', language)} value={enabled} onValueChange={value => consent(value)} />
         </View>
       </View>}
       <BigButton

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { usePathname } from 'expo-router';
 import { useAppStore } from '../store/useAppStore';
-import { activityAnalytics } from '../services/analytics';
+import { activityAnalytics, analyticsAvailable } from '../services/analytics';
 
 export function useActivityAnalytics() {
   const pathname = usePathname();
@@ -22,6 +22,10 @@ export function useActivityAnalytics() {
     activityAnalytics.setContext({ language, access_tier: trial ? 'trial' : premium ? 'premium' : 'free' });
   }, [language, premium, trial]);
   useEffect(() => {
+    if (!analyticsAvailable) {
+      void activityAnalytics.setEnabled(false);
+      return;
+    }
     // Wait for persisted consent: resetting the SDK during hydration would rotate
     // a consenting installation ID on every launch and invalidate retention.
     if (!hydrated) return;

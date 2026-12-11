@@ -1,6 +1,7 @@
 import { activityAnalytics } from './analytics';
 import { Platform } from 'react-native';
 import Purchases, { PACKAGE_TYPE, PURCHASES_ERROR_CODE } from 'react-native-purchases';
+import { isParentCheckoutActive } from './parentCheckoutSession';
 import {
   getPremiumStatus,
   getLifetimePurchase,
@@ -15,6 +16,7 @@ jest.mock('react-native-purchases', () => ({
   __esModule: true,
   default: {
     setLogLevel: jest.fn(),
+    setLogHandler: jest.fn(),
     configure: jest.fn(),
     getCustomerInfo: jest.fn(),
     getOfferings: jest.fn(),
@@ -80,9 +82,17 @@ describe('verified lifetime purchase provider', () => {
     expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['success'], ['restore_start'], ['restore_success']]);
   });
 
-  test('treats a canceled purchase as a normal result', async () => {
-    (Purchases.purchasePackage as jest.Mock).mockRejectedValue({ code: PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR });
-    await expect(purchasePremium({ identifier: 'abc_friends_premium_lifetime' } as never)).resolves.toMatchObject({ active: false, cancelled: true });
+  test.each([
+    { code: PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR },
+    { code: Number(PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) },
+    { userCancelled: true },
+  ])('silently handles cancellation with analytics only: %j', async cancellation => {
+    (Purchases.purchasePackage as jest.Mock).mockImplementation(async () => {
+      expect(isParentCheckoutActive()).toBe(true);
+      throw cancellation;
+    });
+    await expect(purchasePremium({ identifier: 'abc_friends_premium_lifetime' } as never)).resolves.toEqual({ active: false, cancelled: true, message: '' });
+    expect(isParentCheckoutActive()).toBe(false);
     expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['cancelled']]);
   });
 });
@@ -90,6 +100,7 @@ describe('verified lifetime purchase provider', () => {
 it('reports billing failures without forwarding exception contents', async () => {
   (Purchases.purchasePackage as jest.Mock).mockRejectedValue(new Error('private billing details'));
   await expect(purchasePremium({ identifier: 'abc_friends_premium_lifetime' } as never)).rejects.toThrow();
+  expect(isParentCheckoutActive()).toBe(false);
   expect((activityAnalytics.purchase as jest.Mock).mock.calls).toEqual([['start'], ['error']]);
 });
 it('does not label an unverified entitlement or empty restore as purchase success', async () => {

@@ -1,3 +1,4 @@
+import { receiveMetrics, pruneMetrics } from './metrics.js';
 const MAX_BODY_BYTES = 1_048_576;
 const MAX_SIGNATURE_AGE_SECONDS = 300;
 
@@ -71,8 +72,10 @@ function isRevenueCatEvent(payload) {
 }
 
 export default {
+  async scheduled(_event, env) { await pruneMetrics(env); },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/metrics') return receiveMetrics(request, env);
 
     if (url.pathname === '/health') {
       if (request.method !== 'GET') return json({ error: 'method_not_allowed' }, 405);
@@ -113,7 +116,7 @@ export default {
     }
 
     if (url.pathname === '/' && request.method === 'GET') {
-      return json({ service: 'abc-friends-api', endpoints: ['/health', '/webhooks/revenuecat'] });
+      return json({ service: 'abc-friends-api', endpoints: ['/health', '/metrics', '/webhooks/revenuecat'] });
     }
 
     return json({ error: 'not_found' }, 404);

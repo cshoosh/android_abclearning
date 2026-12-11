@@ -1,3 +1,4 @@
+import { basicMetrics } from '../metrics';
 import * as FileSystem from 'expo-file-system/legacy';
 
 export type StoryId = 'star' | 'shell' | 'picnic';
@@ -44,9 +45,11 @@ async function readJson<T>(path: string): Promise<T | null> {
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers: { 'Cache-Control': 'no-cache' } });
-  if (!response.ok) throw new Error(`Story pack request failed (${response.status})`);
-  return response.json() as Promise<T>;
+  try {
+    const response = await fetch(url, { headers: { 'Cache-Control': 'no-cache' } });
+    if (!response.ok) throw new Error('story_request_failed');
+    return await response.json() as T;
+  } catch (error) { basicMetrics.error('network'); throw error; }
 }
 
 export async function loadStoryContent(fallback: StoryPackContent): Promise<StoryPackContent> {

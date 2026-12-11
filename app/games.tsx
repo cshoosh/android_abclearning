@@ -1,3 +1,4 @@
+import { useMiniGameMetrics } from '../hooks/useMiniGameMetrics';
 import { activityAnalytics } from '../services/analytics';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
@@ -85,7 +86,7 @@ export default function Games() {
   const [poppingOptionId, setPoppingOptionId] = useState<string | null>(null);
   const [popping, setPopping] = useState(false);
   const game = miniGames[gameIndex];
-  useEffect(() => { activityAnalytics.selectMiniGame(game.title); }, [game.title]);
+  useMiniGameMetrics(game.title);
   const { message, showWrongAnswer } = useWrongAnswerFeedback(state.voice, state.language);
 
   useEffect(() => {

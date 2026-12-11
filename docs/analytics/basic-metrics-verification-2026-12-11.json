@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "scope": "minimal aggregate metrics and adult consent invitation",
+  "app": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "tests": 160,
+    "suites": 29,
+    "nativeAndroidDebugBuild": "passed; preview; arm64-v8a; AggregateCrashes compiled",
+    "productionAppRelease": "1.0.11 (30) signed local AAB built; emulator verification and Play submission pending"
+  },
+  "backend": {
+    "tests": 15,
+    "localD1": {
+      "app_open": 3,
+      "open:find_letter": 5,
+      "error:js_nonfatal": 1,
+      "extraDeviceIdFieldStatus": 400
+    },
+    "workerVersion": "9db6db98-fbf4-48a8-823b-9b8515edd37f",
+    "d1": "30a4c103-a442-4d53-9770-787c8cd4c1ec",
+    "migration": "0001_aggregate_metrics.sql applied remotely",
+    "health": 200,
+    "metricsGET": 405,
+    "emptyInvalidBodyPOST": 400,
+    "productionSyntheticCounterBatchesSent": 0
+  },
+  "privacyWebsite": "Published and verified on December 11, 2026",
+  "limitations": [
+    "Counts are approximate, not unique users or installations",
+    "Native crash/ANR counts require Android 11+ and a subsequent launch",
+    "JS fatal and native crash counts can overlap"
+  ]
+}

@@ -4,6 +4,8 @@ export type ActivityCompletion = { activity: string; at: number; item?: string }
 
 export type Progress = {
   analyticsEnabled: boolean;
+  analyticsInvitationSeen: boolean;
+  analyticsChoice: 'unseen' | 'accepted' | 'declined';
   onboarded: boolean; nickname: string; avatar: string; stars: number;
   viewedLetters: string[]; tracedLetters: string[]; activities: string[];
   activityHistory: ActivityCompletion[];
@@ -14,7 +16,7 @@ export type Progress = {
   premiumTrialLastSeenAt: number | null;
 };
 export const initialProgress: Progress = {
-  analyticsEnabled: false, onboarded: false, nickname: '', avatar: '🦁', stars: 0, viewedLetters: [],
+  analyticsEnabled: false, analyticsInvitationSeen: false, analyticsChoice: 'unseen', onboarded: false, nickname: '', avatar: '🦁', stars: 0, viewedLetters: [],
   tracedLetters: [], activities: [], activityHistory: [], dailyAdventureDate: null, dailyAdventureSteps: [], stickers: [], premium: false,
   voice: true, music: true, effects: true, language: 'en',
   premiumTrialStartedAt: null, premiumTrialLastSeenAt: null,

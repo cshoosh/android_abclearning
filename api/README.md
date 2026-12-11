@@ -20,3 +20,9 @@ From this folder, install the API development dependencies and run `npm test`. F
 3. Send a RevenueCat test event and confirm it returns HTTP 200. A wrong/missing signature returns 401; stale signatures return 401.
 
 RevenueCat currently gates webhooks to its Pro plan. Confirm that the project's plan includes webhooks before configuring one; do not enable a paid upgrade without the account owner's approval.
+
+## Basic operational metrics
+
+`POST /metrics` accepts fixed, bounded usage/error counters and combines them into daily D1 totals. It never stores per-installation records. The allowlist is shared with the app at `services/metrics/keys.json`. There is no public reporting endpoint. A daily cron prunes old totals; observability is disabled to avoid request logs. Existing RevenueCat signature verification is unchanged.
+
+See [basic metrics architecture, reports and setup](../docs/BASIC_METRICS.md). The production D1 binding and migration were deployed on December 11, 2026; use `--local` for synthetic requests. Never run synthetic QA traffic against the production metrics endpoint.

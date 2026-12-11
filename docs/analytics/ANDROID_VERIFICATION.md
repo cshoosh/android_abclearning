@@ -1,5 +1,7 @@
 # Android Firebase Analytics verification — December 11, 2026
 
+> Historical verification before the production-only analytics policy. Current development/preview/test builds permanently block analytics; this earlier APK must not be used to generate more QA data. See [current build policy](../ANALYTICS.md#production-only-build-policy).
+
 Result: the new Android development build was installed on a dedicated API 36.1 ARM64 emulator. Firebase native SDK events were accepted by Google's backend and appeared in Firebase DebugView for project `abc-friends-public`, property `569138497`, Android stream `16526607381`.
 
 ## Build

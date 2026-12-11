@@ -1,38 +1,6 @@
-const { withAndroidManifest, withAppBuildGradle } = require('@expo/config-plugins');
+const { withAppBuildGradle } = require('@expo/config-plugins');
 
 module.exports = function withPlayUploadSigning(config) {
-  config = withAndroidManifest(config, (config) => {
-    const application = config.modResults.manifest.application?.[0];
-    if (!application) {
-      throw new Error('Could not find the Android application manifest node.');
-    }
-
-    config.modResults.manifest.$['xmlns:tools'] ??= 'http://schemas.android.com/tools';
-    application['meta-data'] ??= [];
-    const analyticsSwitch = application['meta-data'].find(
-      (entry) => entry.$['android:name'] === 'firebase_analytics_collection_deactivated',
-    );
-
-    if (analyticsSwitch) {
-      analyticsSwitch.$['android:value'] = 'false';
-    } else {
-      application['meta-data'].push({
-        $: {
-          'android:name': 'firebase_analytics_collection_deactivated',
-          // Keep runtime opt-in available; collection itself defaults off in firebase.json.
-          'android:value': 'false',
-          'tools:replace': 'android:value',
-        },
-      });
-    }
-    if (analyticsSwitch) {
-      analyticsSwitch.$['tools:replace'] = 'android:value';
-      analyticsSwitch.$['tools:node'] = 'replace';
-    }
-
-    return config;
-  });
-
   return withAppBuildGradle(config, (config) => {
     let contents = config.modResults.contents;
 

@@ -1,3 +1,5 @@
+import { useBasicMetrics } from '../hooks/useBasicMetrics';
+import { useParentSessionLifecycle } from '../hooks/useParentSessionLifecycle';
 import { useActivityAnalytics } from '../hooks/useActivityAnalytics';
 import { LocaleProvider, Stack } from 'expo-router';
 import { useEffect } from 'react';
@@ -11,12 +13,13 @@ import { UiSoundEffects } from '../components/UiSoundEffects';
 import { StickerRewardToast } from '../components/StickerRewardToast';
 import { addPurchaseStatusListener, getPremiumStatus, initializePurchases } from '../services/purchases';
 import { prepareSpeechVoice } from '../services/audio';
-import { AppState as NativeAppState } from 'react-native';
 import { fetchPremiumTrialCampaignCutoff } from '../services/firebase/premiumTrialCampaignConfig';
 import { restoreReviewerPremiumAccess } from '../services/firebase/reviewerPremiumAccess';
 
 export default function RootLayout() {
   useActivityAnalytics();
+  useBasicMetrics();
+  useParentSessionLifecycle();
   const hydrate=useAppStore(s=>s.hydrate);
   const language=useAppStore(s=>s.language);
   useEffect(()=>{
@@ -38,15 +41,6 @@ export default function RootLayout() {
       if(active&&isPremium!==null)useAppStore.getState().setVerifiedPremium(isPremium);
     });
     return()=>{active=false;removeListener();};
-  },[]);
-  useEffect(()=>{
-    const refreshTrial=()=>useAppStore.getState().refreshPremiumTrial();
-    const appStateListener=NativeAppState.addEventListener('change',state=>{
-      if(state==='active') refreshTrial();
-      else useAppStore.getState().lockParent();
-    });
-    const timer=setInterval(refreshTrial,60_000);
-    return()=>{appStateListener.remove();clearInterval(timer);};
   },[]);
   return <SafeAreaProvider><StatusBar style="dark"/><BackgroundMusic/><UiSoundEffects/><LocaleProvider direction={isRTL(language)?'rtl':'ltr'}><Stack screenOptions={{headerShown:false,contentStyle:{backgroundColor:colors.paper},animation:'fade'}} /><StickerRewardToast /></LocaleProvider></SafeAreaProvider>;
 }

@@ -1,6 +1,6 @@
 # Activity analytics
 
-Android sends optional usage events to Google Analytics for Firebase in the existing `abc-friends-public` project. Parents opt in at Parent → Privacy & help → Share usage analytics. Existing installs and new installs default to off. iOS and web use a no-op provider, and do not display the toggle, because this repository only configures an Android Firebase app.
+Only explicitly marked Android production release builds send optional usage events to Google Analytics for Firebase in the existing `abc-friends-public` project. Parents opt in at Parent → Privacy & help → Share usage analytics. Existing installs and new installs default to off. Development/debug, preview and test builds do not collect events or display the analytics toggle. iOS and web use a no-op provider because this repository only configures an Android Firebase app.
 
 ## Activation status — December 11, 2026
 
@@ -73,30 +73,42 @@ Mini game IDs: `balloon_pop`, `animal_match`, `first_letter`, `color_pop`, `shap
 
 Ready-to-edit BigQuery queries: [activity and mini-game usage with zero rows](analytics/activity-usage.sql) and [observed installation D1/D7 retention](analytics/retention.sql). Replace the dataset name and supply the documented date parameters. These queries are templates and have not been executed against a live dataset. BigQuery export must be enabled before events are available there. No BigQuery link, paid resource or remote dashboard has been created by this code change.
 
-## Native verification and release
+## Production-only build policy
 
-This adds a native module and requires a fresh native build. Expo Go and an already-installed production binary cannot collect these events. Use the project's normal clean Expo prebuild and signed Android release process; do not edit generated native files. No remote deployment or store submission is part of this change.
+| Build configuration | Native collection |
+| --- | --- |
+| Missing/unknown `APP_ENV` | Permanently disabled |
+| `APP_ENV=development`, `preview`, or `test` | Permanently disabled, including release-mode QA APKs |
+| `APP_ENV=production` + debug build | Permanently disabled |
+| `APP_ENV=production` + non-debuggable `release` build | Available only after parent opt-in |
 
-For a development device with a native build:
+The runtime also requires `__DEV__ === false` and `Constants.expoConfig.extra.appEnvironment === 'production'`. The provider denies consent, disables collection, clears local SDK analytics and drops direct event calls in excluded builds, even if an old saved parent preference is true. Android's manifest kill switch is resolved per build type by `plugins/withProductionAnalytics.js`, so automatic Firebase events are blocked before JavaScript starts. `NODE_ENV=production` alone never enables analytics: preview bundles also use that setting.
+
+Keep the environment consistent during native prebuild and JS bundling. For the local Play production build, configure the existing upload signing environment and run:
 
 ```sh
-adb shell setprop debug.firebase.analytics.app com.abckids.learning
+export APP_ENV=production
+npx expo prebuild --platform android --clean
+cd android
+./gradlew :app:bundleRelease
 ```
 
-Open Firebase Analytics DebugView. With analytics off, navigate and complete a round: no custom events should arrive. Opt in behind the Parent Gate, visit tracing, complete a round, navigate away, then background/resume. Check catalog IDs, language/access tier, retries, exit summaries and foreground-only incremental durations. Try a featured tile, locked item, cancelled parent hold, purchase cancellation/restore and story fallback. Ensure no answer text, nickname, reviewer code, URL or raw billing error appears. Disable analytics and confirm subsequent events stop; re-enable to verify a new local instance. DebugView excludes normal reporting delays.
+For a release-mode QA APK use `APP_ENV=preview` for both prebuild and Gradle. If using optional EAS build profiles, set `APP_ENV` explicitly in the corresponding profile environment (`production` for store production, `preview`/`development` for testing); missing configuration safely keeps analytics off. EAS remains optional.
 
-Turn debugging off afterward:
+The native gate requires a fresh native build. Previously built APKs do not acquire new manifest restrictions from JavaScript updates. The earlier ARM64 DebugView verification APK/report records behavior before this policy; do not distribute that historical build for further analytics testing.
 
-```sh
-adb shell setprop debug.firebase.analytics.app .none.
-```
+Tests verify the runtime environment/consent policy and native Gradle manifest matrix. Do not re-enable collection in a development/preview build to send synthetic QA data into this production property. Custom definitions and report configuration remain independent of this collection policy.
 
-Before publishing, update Play Data Safety and the hosted privacy policy to match optional Firebase usage analytics. Policy source copies are updated in this repository; they have not been published by this code change.
+Before publishing, update Play Data Safety and the hosted privacy policy to match optional Firebase usage analytics. Policy source copies are in this repository.
 
 ## Privacy and failure behavior
 
-The SDK starts with native collection disabled. Explicit parent opt-in enables analytics storage only; ad storage, ad user data and ad personalization remain denied. Android advertising ID permission/collection and SSAID collection are disabled. iOS is configured without advertising ID support for future native configuration. No child/user ID or user properties are set by our code.
+In excluded builds the SDK is permanently deactivated. Production release builds start with native collection disabled until opt-in. Explicit parent opt-in enables analytics storage only; ad storage, ad user data and ad personalization remain denied. Android advertising ID permission/collection and SSAID collection are disabled. iOS is configured without advertising ID support for future native configuration. No child/user ID or user properties are set by our code.
 
 Firebase processes a pseudonymous app installation identifier and basic device metadata; this is not anonymous analytics. Saved learning progress and profiles remain local. Session replay, tap coordinates, screen text autocapture, advertising audiences and ad consent are not enabled. Withdrawal drops queued app events, disables native collection and resets local SDK analytics data. Previously received Google data is not retroactively deleted. A progress reset preserves parent preferences, including consent. Native SDK buffering handles temporary offline delivery after opt-in; our service does not retain a second event queue on disk. SDK failures are swallowed so learning and reward saves remain available.
 
 References: [Expo Router screen tracking](https://docs.expo.dev/router/reference/screen-tracking/), [React Native Firebase Analytics](https://rnfirebase.io/analytics/usage).
+
+## Basic counts and consent invitation
+
+The separate first-party basic counter path works independently of Firebase consent. It uses the same production-only policy and sends no installation identifier. Firebase remains off until an explicit adult choice behind the parent gate. A once-only onboarding invitation and a quiet parent-dashboard invitation for existing users lead to a review screen; skipping never blocks play and prevents repeated prompts. See [BASIC_METRICS.md](BASIC_METRICS.md) for schema, retention, reports, limitations and deployment status.

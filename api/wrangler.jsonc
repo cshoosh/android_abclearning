@@ -9,5 +9,31 @@
       "pattern": "api.abcfriends.021labs.online",
       "custom_domain": true
     }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "triggers": {
+    "crons": [
+      "17 3 * * *"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "METRICS_RATE_LIMITER",
+      "namespace_id": "48271031",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "METRICS_DB",
+      "database_name": "abc-friends-metrics",
+      "database_id": "30a4c103-a442-4d53-9770-787c8cd4c1ec",
+      "migrations_dir": "migrations"
+    }
   ]
 }

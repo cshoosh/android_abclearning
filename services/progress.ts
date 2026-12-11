@@ -1,3 +1,4 @@
+import { basicMetrics } from './metrics';
 import * as SQLite from 'expo-sqlite';
 import { getLocales } from 'expo-localization';
 import { getSupportedLanguages, normalizeAppLanguage } from '../localization';
@@ -25,15 +26,17 @@ export async function initProgressDb() {
   return ready;
 }
 export async function readProgress(): Promise<Progress> {
-  await initProgressDb(); const db = await dbPromise;
+  await initProgressDb().catch(error => { basicMetrics.error('storage'); throw error; }); const db = await dbPromise;
   const row = await db.getFirstAsync<{payload:string}>('SELECT payload FROM app_state WHERE id=1');
   try {
     if (!row) return deviceProgress();
     const saved = JSON.parse(row.payload) as Partial<Progress>;
     return { ...deviceProgress(), ...saved, language: normalizeAppLanguage(saved.language ?? deviceProgress().language) };
-  } catch { return deviceProgress(); }
+  } catch { basicMetrics.error('storage'); return deviceProgress(); }
 }
 export async function writeProgress(value: Progress) {
-  await initProgressDb(); const db = await dbPromise;
-  await db.runAsync('INSERT OR REPLACE INTO app_state (id,payload) VALUES (1,?)', JSON.stringify(value));
+  try {
+    await initProgressDb(); const db = await dbPromise;
+    await db.runAsync('INSERT OR REPLACE INTO app_state (id,payload) VALUES (1,?)', JSON.stringify(value));
+  } catch (error) { basicMetrics.error('storage'); throw error; }
 }

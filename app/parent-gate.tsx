@@ -31,7 +31,7 @@ export default function ParentGate() {
       setReady(true);
       activityAnalytics.gate('unlocked');
       unlock();
-      const destination = next === 'voice-settings' ? '/parent-settings' : next === 'premium' ? '/parent-premium' : '/parent';
+      const destination = next === 'analytics' ? '/parent-data-sharing' : next === 'voice-settings' ? '/parent-settings' : next === 'premium' ? '/parent-premium' : '/parent';
       router.dismissTo(Platform.OS === 'web' ? '/play' : '/');
       router.push(destination);
     }, 3000);

@@ -1,0 +1,22 @@
+{
+  "production": {
+    "debug": {
+      "permanently_deactivated": "true",
+      "default_collection": "false"
+    },
+    "release": {
+      "permanently_deactivated": "false",
+      "default_collection": "false"
+    }
+  },
+  "preview": {
+    "debug": {
+      "permanently_deactivated": "true",
+      "default_collection": "false"
+    },
+    "release": {
+      "permanently_deactivated": "true",
+      "default_collection": "false"
+    }
+  }
+}

@@ -1,8 +1,10 @@
 import { getAnalytics, logEvent, resetAnalyticsData, setAnalyticsCollectionEnabled, setConsent } from '@react-native-firebase/analytics';
+import { isProductionAnalyticsBuild } from './buildPolicy';
 import type { AnalyticsProvider } from './activityAnalytics';
-export const analyticsAvailable = true;
+export const analyticsAvailable = isProductionAnalyticsBuild();
 export const analyticsProvider: AnalyticsProvider = {
   async configure(enabled) {
+    enabled = enabled && isProductionAnalyticsBuild();
     const analytics = getAnalytics();
     // Disable first so consent transitions cannot collect events.
     await setAnalyticsCollectionEnabled(analytics, false);
@@ -16,6 +18,7 @@ export const analyticsProvider: AnalyticsProvider = {
     if (enabled) await setAnalyticsCollectionEnabled(analytics, true);
   },
   async log(event, parameters) {
+    if (!isProductionAnalyticsBuild()) return;
     await logEvent(getAnalytics(), event, parameters);
   },
 };

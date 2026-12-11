@@ -1,0 +1,32 @@
+{
+  "version": "1.0.11",
+  "versionCode": 30,
+  "package": "com.abckids.learning",
+  "date": "2026-12-11",
+  "build": {
+    "environment": "production",
+    "command": "APP_ENV=production ./gradlew :app:bundleRelease",
+    "java": 17,
+    "signerSha256": "99:52:CA:79:A1:51:B3:89:84:DB:5A:90:1B:7E:9D:87:53:38:5C:E2:27:02:C6:3C:E5:58:8D:7D:54:E7:29:F2",
+    "aabSha256": "aa9be08f5575b8c2b293c788f06a0c7139fb6c6f93530f17fb44bb9c249b6333"
+  },
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "appTests": 160,
+    "backendTests": 15,
+    "webProductionBuild": "passed",
+    "previewArm64ReleaseApk": "built",
+    "emulatorHappyFlows": "pending; desktop UI tool cannot control emulator; awaiting ADB authorization"
+  },
+  "store": {
+    "privacyPolicy": "https://abcfriends.021labs.online/privacy",
+    "privacyPolicyPublished": true,
+    "dataSafety": "saved for review; required app interactions/diagnostics, no advertising purpose, provider service-processing exemptions",
+    "ads": "saved: no ads",
+    "advertisingId": "saved: not used",
+    "families": "reviewed: aged 5 and under, no ads",
+    "productionSubmission": "pending emulator verification"
+  },
+  "excludedConcurrentWork": "Admin dashboard edits in progress in the shared working directory"
+}

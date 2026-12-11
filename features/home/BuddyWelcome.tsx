@@ -1,3 +1,5 @@
+import { AnalyticsInvitation } from '../privacy/AnalyticsInvitation';
+import { useAnalyticsInvitation } from '../../hooks/useAnalyticsInvitation';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../../components/AppText';
@@ -15,7 +17,12 @@ const friends = avatarOptions.filter((animal): animal is typeof animal & { name:
 
 export function BuddyWelcome() {
   const { language, music, patch } = useAppStore();
+  const invitation = useAnalyticsInvitation();
+  const [invite, setInvite] = useState(false);
+  const finish = () => patch({ onboarded: true });
   const [turn, setTurn] = useState<{ friend: Buddy; avatar: string; shown: boolean } | null>(null);
+
+  if (invite && invitation.visible) return <Screen><AnalyticsInvitation onDone={finish} /></Screen>;
 
   return <Screen>
     <View style={styles.controls}>
@@ -48,7 +55,7 @@ export function BuddyWelcome() {
           </Pressable>;
         })}
       </View>
-      {turn && <BigButton label="Let’s play!" emoji="➡️" onPress={() => patch({ avatar: turn.avatar, onboarded: true })} />}
+      {turn && <BigButton label="Let’s play!" emoji="➡️" onPress={() => { patch({ avatar: turn.avatar }); if (invitation.visible) setInvite(true); else finish(); }} />}
     </View>
     <GooglePlayDownloadButton />
   </Screen>;

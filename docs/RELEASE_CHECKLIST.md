@@ -16,3 +16,7 @@
 - [ ] Test on actual low-cost Android phones/tablets, offline, portrait/landscape, large text and TalkBack.
 - [ ] Test onboarding, parent hold gate, content locks, progress persistence, verified lifetime purchase, restore, purchase cancellation and reset.
 - [ ] Review app dependencies, licences, accessibility, performance and crash-free behavior before launch.
+
+- [ ] Export `APP_ENV=production` for both clean Android prebuild and production Gradle bundling; keep debug/preview/test builds excluded from Firebase Analytics. Verify production parent opt-in defaults off. Use `APP_ENV=preview` for release-mode QA APKs.
+
+- Before shipping basic operational metrics, confirm the deployed D1 migration + Worker remain healthy. Follow [BASIC_METRICS.md](BASIC_METRICS.md); verify without adding synthetic production counts. Publish the revised privacy policy and update store data disclosures for the actual shipped behavior. A fresh native build is required for the local Android crash-count module.

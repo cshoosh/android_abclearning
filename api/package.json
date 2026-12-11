@@ -10,5 +10,8 @@
   "devDependencies": {
     "vitest": "^4.1.11",
     "wrangler": "^4.45.0"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
   }
 }

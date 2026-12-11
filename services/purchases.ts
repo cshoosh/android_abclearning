@@ -1,5 +1,7 @@
 import { activityAnalytics } from './analytics';
 import { Platform } from 'react-native';
+import { withParentCheckoutSession } from './parentCheckoutSession';
+import { logPurchaseSdkMessage } from './purchaseLogging';
 import Purchases, {
   LOG_LEVEL,
   PACKAGE_TYPE,
@@ -43,6 +45,7 @@ export async function initializePurchases(): Promise<boolean> {
     configurationAttempted = true;
     try {
       Purchases.setLogLevel(__DEV__ ? LOG_LEVEL.DEBUG : LOG_LEVEL.ERROR);
+      Purchases.setLogHandler(logPurchaseSdkMessage);
       Purchases.configure({ apiKey: getAndroidApiKey()! });
       configured = true;
     } catch {
@@ -103,7 +106,7 @@ export async function purchasePremium(product: PurchasesPackage): Promise<Purcha
   }
   activityAnalytics.purchase('start');
   try {
-    const { customerInfo } = await Purchases.purchasePackage(product);
+    const { customerInfo } = await withParentCheckoutSession(() => Purchases.purchasePackage(product));
     const active = hasPremium(customerInfo);
     activityAnalytics.purchase(active ? 'success' : 'pending');
     return {
@@ -112,9 +115,9 @@ export async function purchasePremium(product: PurchasesPackage): Promise<Purcha
     };
   } catch (error) {
     const purchaseError = error as PurchasesError;
-    if (purchaseError.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR || purchaseError.userCancelled) {
+    if (String(purchaseError?.code) === String(PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) || purchaseError?.userCancelled === true) {
       activityAnalytics.purchase('cancelled');
-      return { active: false, cancelled: true, message: 'Purchase canceled.' };
+      return { active: false, cancelled: true, message: '' };
     }
     activityAnalytics.purchase('error');
     throw error;
