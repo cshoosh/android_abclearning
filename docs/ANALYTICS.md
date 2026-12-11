@@ -12,7 +12,7 @@ After the owner's explicit approval, the Google Analytics terms were accepted in
 - [Firebase integration details](https://console.firebase.google.com/project/abc-friends-public/settings/integrations/analytics).
 - [Google Analytics property](https://analytics.google.com/analytics/web/#/a420075412p569138497/admin).
 
-All optional account data sharing remained disabled at submission: Google products/services, benchmarking, technical support and account specialists. The project remains on Spark; no billing upgrade or BigQuery link was created. Custom definitions and saved reports below remain to be configured. App event delivery still requires a fresh native build, parent opt-in and device verification in DebugView; no live app events were generated or verified during account activation.
+All optional account data sharing remained disabled at submission: Google products/services, benchmarking, technical support and account specialists. The project remains on Spark; no billing upgrade or BigQuery link was created. Custom definitions and saved reports below remain to be configured. A fresh ARM64 Android development build and native event delivery were subsequently verified on December 11, 2026, including visible Firebase DebugView receipt, HTTP 204 uploads, and consent-off suppression. See [Android verification results](analytics/ANDROID_VERIFICATION.md) for the artifact, exact scenarios, scope and limitations.
 
 ## Provider choice
 

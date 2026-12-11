@@ -9,24 +9,25 @@ module.exports = function withPlayUploadSigning(config) {
 
     config.modResults.manifest.$['xmlns:tools'] ??= 'http://schemas.android.com/tools';
     application['meta-data'] ??= [];
-    const analyticsDisabled = application['meta-data'].find(
+    const analyticsSwitch = application['meta-data'].find(
       (entry) => entry.$['android:name'] === 'firebase_analytics_collection_deactivated',
     );
 
-    if (analyticsDisabled) {
-      analyticsDisabled.$['android:value'] = 'true';
+    if (analyticsSwitch) {
+      analyticsSwitch.$['android:value'] = 'false';
     } else {
       application['meta-data'].push({
         $: {
           'android:name': 'firebase_analytics_collection_deactivated',
-          'android:value': 'true',
+          // Keep runtime opt-in available; collection itself defaults off in firebase.json.
+          'android:value': 'false',
           'tools:replace': 'android:value',
         },
       });
     }
-    if (analyticsDisabled) {
-      analyticsDisabled.$['tools:replace'] = 'android:value';
-      analyticsDisabled.$['tools:node'] = 'replace';
+    if (analyticsSwitch) {
+      analyticsSwitch.$['tools:replace'] = 'android:value';
+      analyticsSwitch.$['tools:node'] = 'replace';
     }
 
     return config;

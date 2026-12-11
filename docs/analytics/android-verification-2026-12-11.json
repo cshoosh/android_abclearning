@@ -1,0 +1,287 @@
+{
+  "build": "1.0.10 (29), arm64 development APK",
+  "baseline_custom_events": 0,
+  "events_verified": [
+    "activity_engagement",
+    "activity_exit",
+    "activity_interaction",
+    "activity_open",
+    "activity_resume",
+    "activity_retry",
+    "mini_game_open",
+    "preference_change",
+    "reward_earned",
+    "round_complete"
+  ],
+  "optout_custom_events": 0,
+  "upload_http_204_count": 11,
+  "examples": [
+    {
+      "event": "activity_open",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn"
+      }
+    },
+    {
+      "event": "activity_interaction",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn",
+        "duration_seconds": "5.0"
+      }
+    },
+    {
+      "event": "activity_exit",
+      "parameters": {
+        "exit_reason": "navigate",
+        "language": "en",
+        "completion_count": "0.0",
+        "outcome": "no_completion",
+        "access_tier": "free",
+        "retry_count": "0.0",
+        "activity_id": "learn",
+        "duration_seconds": "5.0",
+        "interaction_count": "1.0"
+      }
+    },
+    {
+      "event": "activity_open",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "find_letter"
+      }
+    },
+    {
+      "event": "activity_retry",
+      "parameters": {
+        "language": "en",
+        "action": "retry",
+        "access_tier": "free",
+        "activity_id": "find_letter"
+      }
+    },
+    {
+      "event": "round_complete",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "find_letter"
+      }
+    },
+    {
+      "event": "reward_earned",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "find_letter",
+        "reward_type": "star"
+      }
+    },
+    {
+      "event": "reward_earned",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "find_letter",
+        "reward_type": "sticker"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "find_letter",
+        "duration_seconds": "15.0"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "find_letter",
+        "duration_seconds": "15.0"
+      }
+    },
+    {
+      "event": "activity_exit",
+      "parameters": {
+        "exit_reason": "background",
+        "language": "en",
+        "completion_count": "1.0",
+        "outcome": "completed",
+        "access_tier": "free",
+        "retry_count": "1.0",
+        "activity_id": "find_letter",
+        "duration_seconds": "30.0",
+        "interaction_count": "2.0"
+      }
+    },
+    {
+      "event": "activity_open",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "home"
+      }
+    },
+    {
+      "event": "activity_open",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "home"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "home",
+        "duration_seconds": "8.0"
+      }
+    },
+    {
+      "event": "activity_exit",
+      "parameters": {
+        "exit_reason": "navigate",
+        "language": "en",
+        "completion_count": "0.0",
+        "outcome": "no_completion",
+        "access_tier": "free",
+        "retry_count": "0.0",
+        "activity_id": "home",
+        "duration_seconds": "8.0",
+        "interaction_count": "0.0"
+      }
+    },
+    {
+      "event": "activity_open",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn",
+        "duration_seconds": "19.0"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn",
+        "duration_seconds": "30.0"
+      }
+    },
+    {
+      "event": "preference_change",
+      "parameters": {
+        "language": "en",
+        "setting_value": "ur",
+        "access_tier": "free",
+        "activity_id": "learn",
+        "setting": "language"
+      }
+    },
+    {
+      "event": "activity_interaction",
+      "parameters": {
+        "language": "en",
+        "access_tier": "free",
+        "activity_id": "learn"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "ur",
+        "access_tier": "free",
+        "activity_id": "learn",
+        "duration_seconds": "18.0"
+      }
+    },
+    {
+      "event": "activity_exit",
+      "parameters": {
+        "exit_reason": "navigate",
+        "language": "ur",
+        "completion_count": "0.0",
+        "outcome": "no_completion",
+        "access_tier": "free",
+        "retry_count": "0.0",
+        "activity_id": "learn",
+        "duration_seconds": "67.0",
+        "interaction_count": "1.0"
+      }
+    },
+    {
+      "event": "activity_open",
+      "parameters": {
+        "language": "ur",
+        "access_tier": "free",
+        "activity_id": "mini_games"
+      }
+    },
+    {
+      "event": "mini_game_open",
+      "parameters": {
+        "language": "ur",
+        "access_tier": "free",
+        "activity_id": "balloon_pop"
+      }
+    },
+    {
+      "event": "activity_engagement",
+      "parameters": {
+        "language": "ur",
+        "access_tier": "free",
+        "activity_id": "mini_games",
+        "duration_seconds": "4.0"
+      }
+    },
+    {
+      "event": "activity_exit",
+      "parameters": {
+        "exit_reason": "background",
+        "language": "ur",
+        "completion_count": "0.0",
+        "outcome": "no_completion",
+        "access_tier": "free",
+        "retry_count": "0.0",
+        "activity_id": "mini_games",
+        "duration_seconds": "4.0",
+        "interaction_count": "0.0"
+      }
+    },
+    {
+      "event": "activity_resume",
+      "parameters": {
+        "language": "ur",
+        "access_tier": "free",
+        "activity_id": "mini_games"
+      }
+    }
+  ]
+}
