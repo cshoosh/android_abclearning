@@ -1,6 +1,6 @@
 # ABC Friends Privacy Policy
 
-**Last updated: October 25, 2026**
+**Last updated: December 10, 2026**
 
 ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. ABC Friends does not show ads. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.
 
@@ -37,7 +37,7 @@ You can ask us to delete a support email or other information we control by writ
 
 ## 7. Children and parents’ choices
 
-Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.
+Children can use the learning activities without sharing personal information or creating an online account. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.
 
 ## 8. Security and changes
 
@@ -46,3 +46,7 @@ We limit the information the app needs and use reasonable safeguards to protect 
 ## Contact
 
 A parent or guardian can contact ABC Friends with a privacy question or request at [info@021labs.online](mailto:info@021labs.online?subject=ABC%20Friends%20Privacy%20Request).
+
+## Optional usage analytics
+
+On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.

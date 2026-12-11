@@ -1,4 +1,7 @@
-import { Linking, View } from 'react-native';
+import { analyticsAvailable } from '../services/analytics';
+import { privacyPolicyContent } from '../data/privacyPolicy';
+import { colors, radius, space } from '../theme/tokens';
+import { Linking, StyleSheet, Switch, View } from 'react-native';
 import { router } from 'expo-router';
 import { Text } from '../components/AppText';
 import { ParentPage } from '../components/ParentPage';
@@ -9,6 +12,9 @@ import { translateText } from '../localization';
 export default function Privacy() {
   const language = useAppStore(state => state.language);
 
+  const enabled = useAppStore(state => state.analyticsEnabled);
+  const patch = useAppStore(state => state.patch);
+
   return (
     <ParentPage>
       <Header title="Privacy & Help" />
@@ -18,6 +24,14 @@ export default function Privacy() {
           {translateText('No child account is required. A child’s optional nickname, avatar, settings, and learning progress stay on this device.', language)}
         </Text>
       </View>
+      {analyticsAvailable && <View style={styles.analyticsCard}>
+        <Text style={styles.title}>Optional usage analytics</Text>
+        <Text style={styles.body}>{privacyPolicyContent.sections[0].paragraphs[0].en}</Text>
+        <View style={styles.control}>
+          <Text style={styles.status}>{enabled ? 'Usage analytics is on' : 'Usage analytics is off'}</Text>
+          <Switch accessibilityLabel={translateText('Share usage analytics', language)} value={enabled} onValueChange={value => patch({ analyticsEnabled: value })} />
+        </View>
+      </View>}
       <BigButton
         label={translateText('Read Privacy Policy', language)}
         emoji="📄"
@@ -34,3 +48,11 @@ export default function Privacy() {
     </ParentPage>
   );
 }
+
+const styles = StyleSheet.create({
+  analyticsCard: { width: '100%', padding: space.lg, borderRadius: radius.lg, backgroundColor: colors.white, gap: space.md },
+  title: { fontSize: 20, fontWeight: '900', color: colors.ink },
+  body: { fontSize: 14, lineHeight: 22, color: colors.muted },
+  control: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, gap: space.md },
+  status: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.ink },
+});

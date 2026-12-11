@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
@@ -103,6 +104,7 @@ export default function AnimalBand() {
   };
 
   const createGroove = () => {
+    activityAnalytics.action('groove_generate');
     const next = generateAnimalGroove(selected);
     grooveRef.current = next;
     setGroove(next);
@@ -110,6 +112,7 @@ export default function AnimalBand() {
   };
 
   function startGroove() {
+    activityAnalytics.action('groove_play');
     if (!allReady || playing || !selected.some(name => groove[name]?.some(Boolean))) return;
     if (!celebrated) reward('animal-band');
     setCelebrated(true);
@@ -119,6 +122,7 @@ export default function AnimalBand() {
   }
 
   function stopGroove() {
+    activityAnalytics.action('groove_stop');
     playingRef.current = false;
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
@@ -151,7 +155,7 @@ export default function AnimalBand() {
           {bandFriends.map((friend, index) => {
             const locked = !premium && index >= 3;
             const active = selected.includes(friend.name);
-            return <Pressable key={friend.name} accessibilityRole="button" accessibilityState={{ selected: active, disabled: locked }} accessibilityLabel={translateText(locked ? `${friend.name}, Premium animal sound. Ask a grown-up to unlock.` : `${active ? 'Remove' : 'Add'} ${friend.name} to your groove`, language)} onPress={() => locked ? router.push('/parent-gate?next=premium') : toggleFriend(friend.name)} style={({ pressed }) => ({ width: '30%', minHeight: 94, padding: 7, borderRadius: 22, backgroundColor: active ? friend.color : storybook.paper, borderWidth: active ? 4 : 2, borderColor: active ? storybook.outline : '#D7DEE8', alignItems: 'center', justifyContent: 'center', gap: 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
+            return <Pressable key={friend.name} accessibilityRole="button" accessibilityState={{ selected: active, disabled: locked }} accessibilityLabel={translateText(locked ? `${friend.name}, Premium animal sound. Ask a grown-up to unlock.` : `${active ? 'Remove' : 'Add'} ${friend.name} to your groove`, language)} onPress={() => locked ? (activityAnalytics.locked(), router.push('/parent-gate?next=premium')) : toggleFriend(friend.name)} style={({ pressed }) => ({ width: '30%', minHeight: 94, padding: 7, borderRadius: 22, backgroundColor: active ? friend.color : storybook.paper, borderWidth: active ? 4 : 2, borderColor: active ? storybook.outline : '#D7DEE8', alignItems: 'center', justifyContent: 'center', gap: 1, transform: [{ scale: pressed ? 0.94 : 1 }] })}>
               {locked ? <VisualAsset emoji="🔒" size={40} /> : <AnimalIllustration name={friend.name} emoji={friend.emoji} size={53} />}
               <Text style={{ fontSize: 11, fontWeight: '900', color: storybook.ink }}>{friend.name}{locked ? ' · Premium' : active ? ' ✓' : ''}</Text>
             </Pressable>;

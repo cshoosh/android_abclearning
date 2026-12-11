@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
@@ -84,6 +85,7 @@ export default function Games() {
   const [poppingOptionId, setPoppingOptionId] = useState<string | null>(null);
   const [popping, setPopping] = useState(false);
   const game = miniGames[gameIndex];
+  useEffect(() => { activityAnalytics.selectMiniGame(game.title); }, [game.title]);
   const { message, showWrongAnswer } = useWrongAnswerFeedback(state.voice, state.language);
 
   useEffect(() => {
@@ -94,6 +96,7 @@ export default function Games() {
   function chooseGame(index: number) {
     const next = miniGames[index];
     if (!canAccessMiniGame(index, state.premium)) {
+      activityAnalytics.locked();
       router.push('/parent-gate');
       return;
     }

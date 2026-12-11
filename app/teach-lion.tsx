@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, ImageBackground, Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
@@ -121,6 +122,7 @@ export default function TeachTheLion() {
     if (stage !== 'animal' || answer) return;
     setAnswer(animal);
     const correct = animal === question.answer;
+    if (!correct) activityAnalytics.action('retry');
     if (correct) {
       setSoundFriend(animal);
       setStage('letter');
@@ -138,6 +140,7 @@ export default function TeachTheLion() {
   const chooseLetter = (letter: string) => {
     if (stage !== 'letter' || letterAnswer) return;
     setLetterAnswer(letter);
+    if (letter !== question.letter) activityAnalytics.action('retry');
     if (letter === question.letter) {
       const earliestAdvance = Date.now() + 1450;
       void speak(translateText(`You taught me! ${question.letter} is for ${question.answer}.`, language), voice, language).then(() => {
@@ -199,7 +202,7 @@ export default function TeachTheLion() {
             <Text style={{ maxWidth: 340, fontSize: 17, lineHeight: 24, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>{translateText(premium ? 'Lion learned three letters because you helped. A new lesson pack is ready!' : 'Lion learned three letters because you helped. You can play these free lessons again.', language)}</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}><VisualAsset emoji="⭐" size={31} /><VisualAsset emoji="⭐" size={42} /><VisualAsset emoji="⭐" size={31} /></View>
             <BigButton label={translateText(premium ? 'Try another lesson pack' : 'Play free lessons again', language)} emoji="🧑‍🏫" color="#FFD34F" onPress={replay} />
-            {!premium && <BigButton label={translateText('Unlock 6 more lessons', language)} emoji="🔒" color="#FFF9E9" onPress={() => router.push('/parent-gate?next=premium')} />}
+            {!premium && <BigButton label={translateText('Unlock 6 more lessons', language)} emoji="🔒" color="#FFF9E9" onPress={() => { activityAnalytics.locked(); router.push('/parent-gate?next=premium'); }} />}
           </Animated.View>
         ) : (
           <View style={{ flex: 1, maxWidth: 700, width: '100%', alignSelf: 'center', paddingHorizontal: compact ? 15 : 22, paddingTop: 5, paddingBottom: 5, justifyContent: 'space-between' }}>

@@ -2,12 +2,13 @@ export type PrivacyCopy = { en: string; ur: string };
 
 export const privacyPolicyContent = {
   title: { en: 'ABC Friends Privacy Policy', ur: 'ABC Friends کی رازداری کی پالیسی' },
-  updated: { en: 'Last updated: October 25, 2026', ur: 'آخری بار اپ ڈیٹ: 25 اکتوبر 2026' },
+  updated: { en: 'Last updated: December 10, 2026', ur: 'آخری بار اپ ڈیٹ: 10 دسمبر 2026' },
   summary: {
     en: 'ABC Friends is a learning app for children and families. Children can play without creating an account. A child’s optional nickname, avatar, settings, and learning progress stay on the device. ABC Friends does not show ads. An adult can make a one-time Premium purchase. Some eligible families in Pakistan may receive a three-day preview during a limited offer; it ends automatically and does not renew.',
     ur: 'ABC Friends بچوں اور خاندانوں کے لیے ایک تعلیمی ایپ ہے۔ بچے اکاؤنٹ بنائے بغیر کھیل سکتے ہیں۔ بچے کا اختیاری نام، اوتار، ترتیبات اور سیکھنے کی سرگرمیاں ڈیوائس پر رہتی ہیں۔ ABC Friends اشتہارات نہیں دکھاتی۔ کوئی بالغ شخص ایک بار کی Premium خریداری کر سکتا ہے۔ پاکستان کے کچھ اہل خاندانوں کو محدود پیشکش کے دوران تین دن کا preview مل سکتا ہے؛ یہ خود ختم ہو جاتا ہے اور دوبارہ نہیں چلتا۔',
   },
   sections: [
+    { title: {"en": "Optional usage analytics", "ur": "اختیاری استعمال کے اعداد و شمار"}, paragraphs: [{"en": "On Android, a parent can choose to share activity navigation, foreground time, interaction and retry counts, round completion and reward counts, language and sound settings, free/trial/Premium access status, parent-area and purchase-flow stages, and story-media loading outcomes with Google Firebase Analytics to help improve the app. This is off by default. Firebase processes an app installation identifier and basic device information. We do not send nicknames, avatars, answers or saved learning progress, and advertising features are disabled. Turning this off stops future collection and clears analytics data on this device; it does not delete data already received by Google. Learning works without analytics.", "ur": "اینڈرائیڈ پر والدین ایپ کو بہتر بنانے کے لیے سرگرمیوں کے درمیان آمدورفت، فعال استعمال کا وقت، استعمال اور دوبارہ کوششوں کی تعداد، مکمل راؤنڈز اور انعامات کی تعداد، زبان اور آواز کی ترتیبات، مفت، آزمائشی یا Premium رسائی کی حالت، والدین کے حصے اور خریداری کے مراحل اور کہانی کی میڈیا فائلیں لوڈ ہونے کے نتائج Google Firebase Analytics کے ساتھ شیئر کر سکتے ہیں۔ یہ پہلے سے بند ہے۔ Firebase ایپ کی انسٹالیشن کی شناخت اور ڈیوائس کی بنیادی معلومات استعمال کرتا ہے۔ ہم نام، اوتار، جوابات یا محفوظ تعلیمی پیش رفت نہیں بھیجتے اور اشتہاری سہولتیں بند ہیں۔ اسے بند کرنے سے آئندہ معلومات جمع ہونا رک جاتا ہے اور اس ڈیوائس کے اینالیٹکس مٹ جاتے ہیں؛ Google کو پہلے موصول معلومات حذف نہیں ہوتیں۔ سیکھنے کے لیے اینالیٹکس ضروری نہیں۔"}] },
     {
       title: { en: '1. About this policy', ur: '1۔ اس پالیسی کے بارے میں' },
       paragraphs: [
@@ -78,8 +79,8 @@ export const privacyPolicyContent = {
       title: { en: '7. Children and parents’ choices', ur: '7۔ بچے اور والدین کے اختیارات' },
       paragraphs: [
         {
-          en: 'Children can use the learning activities without sharing personal information or creating an online account. ABC Friends does not knowingly collect a child’s personal information online through the current app. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.',
-          ur: 'بچے ذاتی معلومات دیے یا آن لائن اکاؤنٹ بنائے بغیر سیکھنے کی سرگرمیاں استعمال کر سکتے ہیں۔ موجودہ ایپ کے ذریعے ABC Friends جان بوجھ کر بچے کی ذاتی معلومات آن لائن جمع نہیں کرتی۔ والدین کسی بھی وقت ایپ کی ترتیبات میں آواز بند اور بچے کی سیکھنے کی سرگرمیاں ری سیٹ کر سکتے ہیں۔ اگر آپ کو لگے کہ کسی بچے نے ہمیں ذاتی معلومات بھیجی ہیں تو رابطہ کریں؛ ہم درخواست دیکھ کر مناسب صورت میں معلومات حذف کریں گے۔ رازداری کے حقوق مقام کے لحاظ سے مختلف ہو سکتے ہیں اور ان میں معلومات تک رسائی، درستگی، حذف یا نگران ادارے سے شکایت شامل ہو سکتی ہے۔',
+          en: 'Children can use the learning activities without sharing personal information or creating an online account. Parents can turn off voice in the app settings and reset the child’s learning progress at any time. If you believe a child has sent us personal information, contact us and we will review the request and delete it where appropriate. Privacy rights may vary by location and may include access, correction, deletion, or a complaint to a privacy regulator.',
+          ur: 'بچے ذاتی معلومات دیے یا آن لائن اکاؤنٹ بنائے بغیر سیکھنے کی سرگرمیاں استعمال کر سکتے ہیں۔ والدین کسی بھی وقت ایپ کی ترتیبات میں آواز بند اور بچے کی سیکھنے کی سرگرمیاں ری سیٹ کر سکتے ہیں۔ اگر آپ کو لگے کہ کسی بچے نے ہمیں ذاتی معلومات بھیجی ہیں تو رابطہ کریں؛ ہم درخواست دیکھ کر مناسب صورت میں معلومات حذف کریں گے۔ رازداری کے حقوق مقام کے لحاظ سے مختلف ہو سکتے ہیں اور ان میں معلومات تک رسائی، درستگی، حذف یا نگران ادارے سے شکایت شامل ہو سکتی ہے۔',
         },
       ],
     },

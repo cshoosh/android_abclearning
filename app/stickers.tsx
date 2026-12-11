@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Text } from '../components/AppText';
@@ -75,7 +76,7 @@ export default function Stickers() {
                   accessibilityLabel={translateText(earned ? `Interesting facts about ${animal.name}` : `Collect the ${animal.name} sticker to unlock facts`, language)}
                   accessibilityState={{ disabled: !earned }}
                   disabled={!earned}
-                  onPress={() => setSelectedAnimal(animal)}
+                  onPress={() => { activityAnalytics.action('sticker_open'); setSelectedAnimal(animal); }}
                   style={{ alignSelf: 'flex-start', marginTop: 4, paddingHorizontal: 13, paddingVertical: 8, borderRadius: 16, backgroundColor: earned ? '#DFF3FC' : '#F0F3F4' }}
                 >
                   {earned

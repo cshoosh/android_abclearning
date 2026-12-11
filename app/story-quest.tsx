@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, ImageBackground, Pressable, ScrollView, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 import { router } from 'expo-router';
@@ -133,6 +134,7 @@ export default function StoryQuest() {
   }, [language, prompt, voice]);
 
   function choosePath(id: PathChoice) {
+    activityAnalytics.action('story_path');
     setChosenPath(id);
     setActiveClueChoices(shuffleChoices(clueChoices));
     setWrongChoice(null);
@@ -140,6 +142,9 @@ export default function StoryQuest() {
   }
 
   async function chooseStory(id: StoryId) {
+    activityAnalytics.action('story_start');
+    const analyticsStartedAt = Date.now();
+    let analyticsMediaReady = false;
     setSelectedStoryId(id);
     setChosenPath(null);
     setEnding(null);
@@ -158,9 +163,11 @@ export default function StoryQuest() {
       setRouteUris([first, second]);
       const music = await downloadStoryMedia(id, 'music', progress => setDownloadProgress(1 - weights[3] + progress * weights[3]));
       setMusicUri(music);
+      analyticsMediaReady = Boolean(scene && first && second && music);
     } catch {
       setSceneUri(null);
     } finally {
+      activityAnalytics.resource(analyticsMediaReady ? 'ready' : 'fallback', Date.now() - analyticsStartedAt);
       setIsDownloading(false);
       setStage('welcome');
     }
@@ -168,6 +175,7 @@ export default function StoryQuest() {
 
   function chooseLetter(letter: string) {
     if (letter !== clueLetter) {
+      activityAnalytics.action('retry');
       setWrongChoice(letter);
       speak(translateText('Try again', language), voice, language);
       return;
@@ -178,6 +186,7 @@ export default function StoryQuest() {
   }
 
   function finish(choice: EndingChoice) {
+    activityAnalytics.action('story_ending');
     setEnding(choice);
     setStage('action');
     if (!rewardGiven.current) {
@@ -187,6 +196,7 @@ export default function StoryQuest() {
   }
 
   function replay() {
+    activityAnalytics.action('replay');
     setStage('library');
     setChosenPath(null);
     setEnding(null);

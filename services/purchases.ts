@@ -1,3 +1,4 @@
+import { activityAnalytics } from './analytics';
 import { Platform } from 'react-native';
 import Purchases, {
   LOG_LEVEL,
@@ -69,13 +70,16 @@ export async function getPremiumStatus(): Promise<boolean | null> {
 }
 
 export async function getLifetimePurchase(): Promise<LifetimePurchase | null> {
-  if (!(await initializePurchases())) return null;
-  const offerings = await Purchases.getOfferings();
+  if (!(await initializePurchases())) { activityAnalytics.purchase('offer_unavailable'); return null; }
+  let offerings: Awaited<ReturnType<typeof Purchases.getOfferings>>;
+  try { offerings = await Purchases.getOfferings(); }
+  catch (error) { activityAnalytics.purchase('offer_error'); throw error; }
   const lifetime = offerings.current?.availablePackages.find(item =>
     item.packageType === PACKAGE_TYPE.LIFETIME &&
     [standardLifetimeProductId, launchLifetimeProductId].includes(item.product.identifier),
   );
-  if (!lifetime) return null;
+  if (!lifetime) { activityAnalytics.purchase('offer_unavailable'); return null; }
+  activityAnalytics.purchase('offer_loaded');
 
   const promotional = lifetime.product.identifier === launchLifetimeProductId;
   const regularPrice = promotional
@@ -94,11 +98,14 @@ export async function getLifetimePurchase(): Promise<LifetimePurchase | null> {
 
 export async function purchasePremium(product: PurchasesPackage): Promise<PurchaseResult> {
   if (!(await initializePurchases())) {
+    activityAnalytics.purchase('offer_unavailable');
     return { active: false, message: 'The one-time purchase is not available in this build yet.' };
   }
+  activityAnalytics.purchase('start');
   try {
     const { customerInfo } = await Purchases.purchasePackage(product);
     const active = hasPremium(customerInfo);
+    activityAnalytics.purchase(active ? 'success' : 'pending');
     return {
       active,
       message: active ? 'Premium is unlocked for your Google Play account. Enjoy the full learning library!' : 'The store did not confirm the purchase yet.',
@@ -106,18 +113,25 @@ export async function purchasePremium(product: PurchasesPackage): Promise<Purcha
   } catch (error) {
     const purchaseError = error as PurchasesError;
     if (purchaseError.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR || purchaseError.userCancelled) {
+      activityAnalytics.purchase('cancelled');
       return { active: false, cancelled: true, message: 'Purchase canceled.' };
     }
+    activityAnalytics.purchase('error');
     throw error;
   }
 }
 
 export async function restorePremium(): Promise<PurchaseResult> {
   if (!(await initializePurchases())) {
+    activityAnalytics.purchase('restore_error');
     return { active: false, message: 'Purchases are not available in this build yet.' };
   }
-  const customerInfo = await Purchases.restorePurchases();
+  activityAnalytics.purchase('restore_start');
+  let customerInfo: CustomerInfo;
+  try { customerInfo = await Purchases.restorePurchases(); }
+  catch (error) { activityAnalytics.purchase('restore_error'); throw error; }
   const active = hasPremium(customerInfo);
+  activityAnalytics.purchase(active ? 'restore_success' : 'restore_empty');
   return {
     active,
     message: active ? 'Your ABC Friends purchase has been restored.' : 'No ABC Friends purchase was found for this Google Play account.',

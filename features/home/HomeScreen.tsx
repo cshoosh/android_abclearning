@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../../services/analytics';
 import { Text } from '../../components/AppText';
 import React from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
@@ -39,7 +40,7 @@ export default function Home() {
         {(!state.premium || __DEV__) && <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${translateText('Unlock every activity', state.language)}. ${translateText('Ask a grown-up to open the Parent area.', state.language)}`}
-          onPress={() => router.push('/parent-gate?next=premium')}
+          onPress={() => { activityAnalytics.locked(); router.push('/parent-gate?next=premium'); }}
           style={({ pressed }) => ({
             width: '100%',
             minHeight: 74,
@@ -74,7 +75,7 @@ export default function Home() {
         </Pressable>}
         <FeaturedActivitiesBanner />
         <SectionTitle>All activities</SectionTitle>
-        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => router.push(item.route as never)} />)}</View>
+        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => { activityAnalytics.selectActivity(item.route, 'home_grid'); router.push(item.route as never); }} />)}</View>
         <GooglePlayDownloadButton />
       </View>
     </View>

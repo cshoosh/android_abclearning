@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { Text } from '../components/AppText';
 import React, { useEffect, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -32,13 +33,15 @@ export default function Learn() {
   const videoLanguage = language === 'en' ? 'en' : language;
   const getVideoUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&autoplay=1&rel=0&hl=${videoLanguage}&cc_lang_pref=${videoLanguage}&cc_load_policy=1`;
   const openPromoVideo = () => {
+    if (promoVideoId) activityAnalytics.action('video_open');
     if (promoVideoId) setVideo({ id: promoVideoId, title: `Letter ${item.upper} video` });
   };
 
   useEffect(() => {
     const key = language === 'ur' ? `ur:${item.upper}` : item.upper;
+    if (!locked) activityAnalytics.interact('learn');
     patch({ viewedLetters: [...new Set([...useAppStore.getState().viewedLetters, key])] });
-  }, [index, item.upper, language, patch]);
+  }, [index, item.upper, language, patch, locked]);
 
   return <Screen>
     <Header title="Learn ABC" right={<Text style={{ fontSize: 14, fontWeight: '900', color: colors.ink }}>{index + 1} / {alphabet.length}</Text>} />
@@ -46,7 +49,7 @@ export default function Learn() {
       <VisualAsset emoji="🔒" size={76} /><Text style={{ fontSize: 25, fontWeight: '900', color: colors.ink, textAlign: 'center' }}>More letters are waiting!</Text>
       <Text style={{ fontSize: 16, color: colors.muted, textAlign: 'center' }}>Ask a grown-up to open the Parent area.</Text>
       {promoVideoId && <BigButton label={`Watch the Letter ${item.upper} video`} emoji="▶️" small color="#DFF3FC" onPress={openPromoVideo} />}
-      <BigButton label="For grown-ups" emoji="👨‍👩‍👧" onPress={() => router.push('/parent-gate')} />
+      <BigButton label="For grown-ups" emoji="👨‍👩‍👧" onPress={() => { activityAnalytics.locked(); router.push('/parent-gate'); }} />
     </Animated.View> : <Animated.View key={index} entering={FadeIn.duration(180)} exiting={FadeOut.duration(100)} layout={LinearTransition.duration(180)} style={{ width: '100%', alignItems: 'center', gap: 14 }}>
       <View style={{ width: '100%', minHeight: landscape ? Math.min(265, height - 150) : width > 650 ? 420 : 365, borderRadius: 36, backgroundColor: '#FFF1C7', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', paddingVertical: landscape ? 8 : 14 }}>
         <View style={{ position: 'absolute', top: 12, left: 18 }}><VisualAsset emoji="☁️" size={44} /></View>
@@ -79,11 +82,11 @@ export default function Learn() {
     {landscape
       ? <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ width: '100%', flexGrow: 0 }} contentContainerStyle={{ flexDirection: 'row', justifyContent: 'center', gap: 7, paddingVertical: 2 }}>{alphabet.map((letter, n) => {
         const letterLocked = !canAccessLetter(n, premium);
-        return <Pressable key={letter.upper} accessibilityRole="button" accessibilityLabel={translateText(letterLocked ? `Unlock letter ${letter.upper}` : `Letter ${letter.upper}`, language)} onPress={() => letterLocked ? router.push('/parent-gate') : setIndex(n)} style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: n === index ? colors.yellow : '#fff', alignItems: 'center', justifyContent: 'center', opacity: letterLocked ? 0.72 : 1 }}>{letterLocked ? <VisualAsset emoji="🔒" size={25} /> : <Text style={{ fontWeight: '900', color: colors.ink }}>{letter.upper}</Text>}</Pressable>;
+        return <Pressable key={letter.upper} accessibilityRole="button" accessibilityLabel={translateText(letterLocked ? `Unlock letter ${letter.upper}` : `Letter ${letter.upper}`, language)} onPress={() => letterLocked ? (activityAnalytics.locked(), router.push('/parent-gate')) : setIndex(n)} style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: n === index ? colors.yellow : '#fff', alignItems: 'center', justifyContent: 'center', opacity: letterLocked ? 0.72 : 1 }}>{letterLocked ? <VisualAsset emoji="🔒" size={25} /> : <Text style={{ fontWeight: '900', color: colors.ink }}>{letter.upper}</Text>}</Pressable>;
       })}</ScrollView>
       : <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 7, marginTop: 9 }}>{alphabet.map((letter, n) => {
         const letterLocked = !canAccessLetter(n, premium);
-        return <Pressable key={letter.upper} accessibilityRole="button" accessibilityLabel={translateText(letterLocked ? `Unlock letter ${letter.upper}` : `Letter ${letter.upper}`, language)} onPress={() => letterLocked ? router.push('/parent-gate') : setIndex(n)} style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: n === index ? colors.yellow : '#fff', alignItems: 'center', justifyContent: 'center', opacity: letterLocked ? 0.72 : 1 }}>{letterLocked ? <VisualAsset emoji="🔒" size={25} /> : <Text style={{ fontWeight: '900', color: colors.ink }}>{letter.upper}</Text>}</Pressable>;
+        return <Pressable key={letter.upper} accessibilityRole="button" accessibilityLabel={translateText(letterLocked ? `Unlock letter ${letter.upper}` : `Letter ${letter.upper}`, language)} onPress={() => letterLocked ? (activityAnalytics.locked(), router.push('/parent-gate')) : setIndex(n)} style={{ width: 38, height: 38, borderRadius: 14, backgroundColor: n === index ? colors.yellow : '#fff', alignItems: 'center', justifyContent: 'center', opacity: letterLocked ? 0.72 : 1 }}>{letterLocked ? <VisualAsset emoji="🔒" size={25} /> : <Text style={{ fontWeight: '900', color: colors.ink }}>{letter.upper}</Text>}</Pressable>;
       })}</View>}
     <Modal visible={video !== null} transparent animationType="fade" statusBarTranslucent onRequestClose={() => { setVideo(null); requestBackgroundMusicResume(); }}>
       <View style={styles.videoBackdrop}>

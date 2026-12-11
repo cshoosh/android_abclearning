@@ -1,3 +1,4 @@
+import { useActivityAnalytics } from '../hooks/useActivityAnalytics';
 import { LocaleProvider, Stack } from 'expo-router';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
@@ -15,6 +16,7 @@ import { fetchPremiumTrialCampaignCutoff } from '../services/firebase/premiumTri
 import { restoreReviewerPremiumAccess } from '../services/firebase/reviewerPremiumAccess';
 
 export default function RootLayout() {
+  useActivityAnalytics();
   const hydrate=useAppStore(s=>s.hydrate);
   const language=useAppStore(s=>s.language);
   useEffect(()=>{

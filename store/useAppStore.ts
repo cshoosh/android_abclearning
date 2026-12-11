@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { create } from 'zustand';
 import { initialProgress, Progress, readProgress, writeProgress } from '../services/progress';
 import { buildReward } from '../domain/rewards';
@@ -61,6 +62,10 @@ export const useAppStore = create<AppState>((set,get) => ({
     void writeProgress({ ...progress, premium: false }).catch(() => undefined);
   },
   patch: values => {
+    for (const setting of ['voice', 'music', 'effects', 'language'] as const) {
+      const value = values[setting];
+      if (value !== undefined && value !== get()[setting]) activityAnalytics.preference(setting, value);
+    }
     const normalizedValues = values.language === undefined ? values : { ...values, language: normalizeAppLanguage(values.language) };
     const next = { ...get(), ...normalizedValues };
     set(normalizedValues);
@@ -76,11 +81,14 @@ export const useAppStore = create<AppState>((set,get) => ({
   },
   reward: (activity, letter) => {
     const current = get();
+    activityAnalytics.complete(activity);
     const next = {
       ...buildReward(current, activity, letter),
       activityHistory: [...current.activityHistory, { activity, at: Date.now(), ...(letter ? { item: letter } : {}) }].slice(-180),
     };
+    activityAnalytics.reward('star');
     const sticker = next.stickers.find(name => !current.stickers.includes(name));
+    if (sticker) activityAnalytics.reward('sticker');
     set({ ...next, stickerReward: sticker ? { id: Date.now(), name: sticker } : null });
     void writeProgress(next).catch(() => undefined);
   },

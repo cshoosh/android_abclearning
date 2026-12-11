@@ -1,3 +1,4 @@
+import { activityAnalytics } from '../services/analytics';
 import { Text } from '../components/AppText';
 import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
@@ -50,9 +51,11 @@ export default function ColorsShapes() {
               accessibilityState={{ selected: selected === value.name, disabled: locked }}
               onPress={() => {
                 if (locked) {
+                  activityAnalytics.locked();
                   router.push('/parent-gate');
                   return;
                 }
+                activityAnalytics.interact('colors_shapes');
                 setSelected(value.name);
                 const fact = getColorShapeFact(value.name, state.language);
                 const spokenName = translateColorShapeName(value.name, state.language);
