@@ -11,3 +11,16 @@ export async function fetchReport(user, days, signal) {
   }
   return response.json();
 }
+
+export async function fetchGoogleAnalytics(user, days, accessToken, signal) {
+  const token = await user.getIdToken();
+  const response = await fetch(`https://api.abcfriends.021labs.online/admin/google-analytics?days=${days}`, {
+    headers: { Authorization: `Bearer ${token}`, 'X-GA-Access-Token': accessToken },
+    credentials: 'omit', cache: 'no-store', redirect: 'error', signal,
+  });
+  if (!response.ok) {
+    const error = new Error('analytics_report_failed'); error.status = response.status;
+    const body = await response.json().catch(() => ({})); error.reason = body.error; throw error;
+  }
+  return response.json();
+}

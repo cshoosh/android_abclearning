@@ -76,7 +76,7 @@ export default {
   async scheduled(_event, env) { await pruneMetrics(env); },
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/admin/metrics') return dashboardApi(request, env);
+    if (['/admin/metrics', '/admin/google-analytics'].includes(url.pathname)) return dashboardApi(request, env);
     if (url.pathname === '/metrics') return receiveMetrics(request, env);
 
     if (url.pathname === '/health') {

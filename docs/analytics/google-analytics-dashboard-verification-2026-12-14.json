@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "dashboard": "https://abcfriends.021labs.online/dashboard",
+  "backendVersion": "f9226e8b-5cf8-4f98-9439-6597289d9eb0",
+  "hostingVersion": "sites/abc-friends-public/versions/c1ae96748a7c40f2",
+  "checks": {
+    "appTests": 180,
+    "backendTests": 37,
+    "typecheck": "passed",
+    "lint": "passed",
+    "localization": "passed; en/ur/ko/ar",
+    "basicAdminSignIn": "verified live",
+    "basicCountsPreserved": "verified live",
+    "gaSectionAndConnectButton": "verified live",
+    "gaDataApi": "enabled",
+    "googleScopeRequested": "https://www.googleapis.com/auth/analytics.readonly",
+    "liveGoogleReports": "verified live after owner completed consent; valid empty production-filtered reports for 1/7/30/90 days",
+    "syntheticProductionEventsSent": 0,
+    "gaPropertyTimeZone": "Etc/GMT-5",
+    "nonZeroLiveReport": "not available; no processed events match the production filter"
+  },
+  "security": {
+    "firebaseAdminClaimAndUid": "required before any Google report request",
+    "googleCredential": "memory only; 50-minute conservative local expiry",
+    "serviceAccountKeyAdded": false,
+    "fixedProperty": "569138497",
+    "fixedAndroidStream": "16526607381",
+    "legacyQaVersionExcluded": "1.0.10",
+    "warningBypassedByAgent": false
+  },
+  "fix": "Pinned Workers runtime does not support redirect:error without a compatibility flag. Use redirect:manual and reject non-success responses without following redirects."
+}
