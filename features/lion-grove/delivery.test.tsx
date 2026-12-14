@@ -1,7 +1,9 @@
 import React from 'react';
 import { friends, type Friend } from '../friends-playground/friends';
 
-const mockGame = { isInstalled: jest.fn(), prepare: jest.fn(), open: jest.fn() };
+let progressListener: ((event: { downloaded: number; total: number }) => void) | undefined;
+const mockRemoveProgressListener = jest.fn();
+const mockGame = { addListener: jest.fn((_event: string, listener: typeof progressListener) => { progressListener = listener; return { remove: mockRemoveProgressListener }; }), isInstalled: jest.fn(), prepare: jest.fn(), open: jest.fn() };
 const mockState = { hydrated: true, language: 'en', effects: true };
 jest.mock('expo', () => ({ requireOptionalNativeModule: () => mockGame }));
 jest.mock('expo-router', () => ({ router: {}, useIsFocused: () => true }));
@@ -15,7 +17,7 @@ jest.mock('../../store/useAppStore', () => ({
 
 const Game = require('./LionGrove.android').default;
 type Tree = {
-  root: { findByProps(props: { label: string }): { props: { onPress(): void } } };
+  root: { findByProps(props: Record<string, unknown>): { props: { onPress(): void; accessibilityValue?: { now: number } } } };
   unmount(): void;
 };
 const renderer = require('react-test-renderer') as {
@@ -29,6 +31,9 @@ async function mount(friend?: Friend) {
   });
 }
 beforeEach(() => {
+  mockState.language = 'en';
+  progressListener = undefined;
+  mockRemoveProgressListener.mockClear();
   mockGame.isInstalled.mockReset();
   mockGame.prepare.mockReset();
   mockGame.open.mockReset().mockReturnValue(new Promise(() => {}));
@@ -82,4 +87,29 @@ test('a download completing after leaving the screen does not launch the game', 
     complete();
   });
   expect(mockGame.open).not.toHaveBeenCalled();
+});
+
+test('shows actual download progress and clamps invalid byte counts', async () => {
+  mockGame.isInstalled.mockResolvedValue(false);
+  mockGame.prepare.mockReturnValue(new Promise(() => {}));
+  await mount();
+  await renderer.act(async () => { progressListener?.({ downloaded: 25, total: 100 }); });
+  expect(tree!.root.findByProps({ accessibilityRole: 'progressbar' }).props.accessibilityValue?.now).toBe(25);
+  await renderer.act(async () => { progressListener?.({ downloaded: 150, total: 100 }); });
+  expect(tree!.root.findByProps({ accessibilityRole: 'progressbar' }).props.accessibilityValue?.now).toBe(100);
+});
+
+test('localizes the progress accessibility label and releases its subscription', async () => {
+  mockState.language = 'ar';
+  mockGame.isInstalled.mockResolvedValue(false);
+  mockGame.prepare.mockReturnValue(new Promise(() => {}));
+  await mount();
+  await renderer.act(async () => { progressListener?.({ downloaded: 25, total: 100 }); });
+  const progress = tree!.root.findByProps({ accessibilityRole: 'progressbar' });
+  expect(progress.props).toEqual(expect.objectContaining({
+    accessibilityLabel: expect.stringMatching(/[\u0600-\u06ff]/),
+    accessibilityValue: { min: 0, max: 100, now: 25 },
+  }));
+  await renderer.act(async () => { tree!.unmount(); tree = undefined; });
+  expect(mockRemoveProgressListener).toHaveBeenCalledTimes(1);
 });

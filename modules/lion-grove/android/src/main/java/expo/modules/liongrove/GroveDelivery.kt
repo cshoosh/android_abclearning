@@ -10,7 +10,8 @@ import com.google.android.play.core.splitinstall.model.SplitInstallSessionStatus
 import expo.modules.kotlin.Promise
 
 /** All entry points run on the UI thread, as do Play's task and state callbacks. */
-internal class GroveDelivery(context: Context, private val currentActivity: () -> Activity?) {
+internal class GroveDelivery(context: Context, private val currentActivity: () -> Activity?,
+  private val onProgress: (Long, Long) -> Unit) {
   private val manager = SplitInstallManagerFactory.create(context.applicationContext)
   private val name = "liongrove"
   private val waiters = mutableListOf<Promise>()
@@ -53,6 +54,7 @@ internal class GroveDelivery(context: Context, private val currentActivity: () -
     if (waiters.isEmpty() || name !in state.moduleNames()) return
     if (sessionId != null && sessionId != state.sessionId()) return
     sessionId = state.sessionId()
+    onProgress(state.bytesDownloaded(), state.totalBytesToDownload())
     when (state.status()) {
       Status.INSTALLED -> finish()
       Status.FAILED, Status.CANCELED -> finish(IllegalStateException("Play delivery error ${state.errorCode()}"))
