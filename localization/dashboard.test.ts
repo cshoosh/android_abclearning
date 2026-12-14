@@ -17,7 +17,8 @@ it('independently scans the static HTML and rendering wrapper for unregistered c
     if (/[a-zA-Z\u0600-\u06ff가-힣]/.test(text) && !allowed.has(text)) expect(keys).toContain(text);
   }
   const js = fs.readFileSync(path.join(root, 'website/dashboard/dashboard.js'), 'utf8');
-  for (const match of js.matchAll(/\b(?:t|status)\('([^']+)'\)/g)) expect(keys).toContain(match[1]);
+  for (const match of js.matchAll(/\b(?:t|status|gaStatus)\('([^']+)'\)/g)) expect(keys).toContain(match[1]);
+  for (const match of js.matchAll(/renderTrend\('[^']+', [^,]+, '[^']+', '([^']+)'\)/g)) expect(keys).toContain(match[1]);
 });
 it('publishes exactly the checked files without inline executable code', () => {
   for (const file of ['index.html', 'dashboard.css', 'dashboard.js', 'auth.js', 'reports.js']) expect(fs.readFileSync(path.join(root, 'public/dashboard', file), 'utf8')).toBe(fs.readFileSync(path.join(root, 'website/dashboard', file), 'utf8'));

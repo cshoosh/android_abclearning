@@ -4,6 +4,29 @@ import type { AppLanguage } from '.';
 
 export type MessageTranslations = Record<Exclude<AppLanguage, 'en'>, string>;
 export const messages = {
+  "Google Analytics · opt-in only": {"ur": "Google Analytics · صرف اجازت کے ساتھ", "ko": "Google Analytics · 동의한 경우만", "ar": "Google Analytics · بموافقة فقط"},
+  "Basic operational counts": {"ur": "بنیادی عملی شمار", "ko": "기본 운영 집계", "ar": "الأعداد التشغيلية الأساسية"},
+  "Connect Google Analytics": {"ur": "Google Analytics سے منسلک کریں", "ko": "Google Analytics 연결", "ar": "ربط Google Analytics"},
+  "Connecting Google Analytics…": {"ur": "Google Analytics سے منسلک ہو رہا ہے…", "ko": "Google Analytics에 연결 중…", "ar": "جارٍ ربط Google Analytics…"},
+  "Allow read-only Google Analytics access to view the opted-in Android app reports.": {"ur": "اجازت دینے والے اینڈرائیڈ صارفین کی رپورٹس دیکھنے کے لیے Google Analytics کی صرف پڑھنے کی رسائی دیں۔", "ko": "동의한 Android 앱 사용 보고서를 보려면 Google Analytics 읽기 전용 접근을 허용해 주세요.", "ar": "اسمح بالوصول للقراءة فقط إلى Google Analytics لعرض تقارير تطبيق Android للمستخدمين الموافقين."},
+  "Loading Google Analytics…": {"ur": "Google Analytics لوڈ ہو رہا ہے…", "ko": "Google Analytics 불러오는 중…", "ar": "جارٍ تحميل Google Analytics…"},
+  "Unable to load Google Analytics. Please try again.": {"ur": "Google Analytics لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔", "ko": "Google Analytics를 불러올 수 없습니다. 다시 시도해 주세요.", "ar": "تعذّر تحميل Google Analytics. حاول مجددًا."},
+  "Google Analytics access is unavailable. Check property access and the Analytics Data API.": {"ur": "Google Analytics کی رسائی دستیاب نہیں۔ پراپرٹی کی اجازت اور Analytics Data API چیک کریں۔", "ko": "Google Analytics에 접근할 수 없습니다. 속성 접근 권한과 Analytics Data API를 확인해 주세요.", "ar": "الوصول إلى Google Analytics غير متاح. تحقّق من صلاحية الوصول إلى الموقع وواجهة Analytics Data API."},
+  "Reconnect Google Analytics to refresh read-only access.": {"ur": "صرف پڑھنے کی رسائی تازہ کرنے کے لیے Google Analytics سے دوبارہ منسلک ہوں۔", "ko": "읽기 전용 접근을 갱신하려면 Google Analytics에 다시 연결해 주세요.", "ar": "أعد ربط Google Analytics لتجديد الوصول للقراءة فقط."},
+  "Active users": {"ur": "فعال صارفین", "ko": "활성 사용자", "ar": "المستخدمون النشطون"},
+  "New users": {"ur": "نئے صارفین", "ko": "신규 사용자", "ar": "المستخدمون الجدد"},
+  "Sessions": {"ur": "سیشن", "ko": "세션", "ar": "الجلسات"},
+  "Events": {"ur": "ایونٹس", "ko": "이벤트", "ar": "الأحداث"},
+  "Engagement (minutes)": {"ur": "فعال استعمال (منٹ)", "ko": "참여 시간(분)", "ar": "التفاعل (دقائق)"},
+  "Top events": {"ur": "اہم ایونٹس", "ko": "주요 이벤트", "ar": "أبرز الأحداث"},
+  "Event name": {"ur": "ایونٹ کا نام", "ko": "이벤트 이름", "ar": "اسم الحدث"},
+  "Google Analytics daily trend": {"ur": "Google Analytics کا روزانہ رجحان", "ko": "Google Analytics 일별 추이", "ar": "الاتجاه اليومي في Google Analytics"},
+  "GA property time zone": {"ur": "جی اے پراپرٹی کا ٹائم زون", "ko": "GA 속성 시간대", "ar": "المنطقة الزمنية لموقع GA"},
+  "No processed Google Analytics data for this period.": {"ur": "اس مدت کے لیے Google Analytics کا تیار شدہ ڈیٹا نہیں ہے۔", "ko": "이 기간에 처리된 Google Analytics 데이터가 없습니다.", "ar": "لا توجد بيانات Google Analytics معالجة لهذه الفترة."},
+  "Google reports may be delayed. These figures cover opted-in app installations, not all children, and are separate from basic counts.": {"ur": "Google کی رپورٹس تاخیر سے آ سکتی ہیں۔ یہ اعداد صرف اجازت دینے والی ایپ انسٹالیشنز کے ہیں، تمام بچوں کے نہیں، اور بنیادی شمار سے الگ ہیں۔", "ko": "Google 보고서는 지연될 수 있습니다. 이 수치는 동의한 앱 설치에 대한 것으로 모든 아동을 나타내지 않으며 기본 집계와 별개입니다.", "ar": "قد تتأخر تقارير Google. تمثل هذه الأرقام عمليات تثبيت التطبيق التي وافقت على المشاركة، وليس جميع الأطفال، وهي منفصلة عن الأعداد الأساسية."},
+  "Google reporting limits or thresholds apply to this result.": {"ur": "اس نتیجے پر Google کی رپورٹنگ حدود لاگو ہیں۔", "ko": "이 결과에는 Google 보고 제한 또는 기준이 적용됩니다.", "ar": "تنطبق حدود أو معايير إعداد التقارير في Google على هذه النتيجة."},
+  "Open Google Analytics": {"ur": "Google Analytics کھولیں", "ko": "Google Analytics 열기", "ar": "فتح Google Analytics"},
+
   "Mute jungle sounds": {ur: "جنگل کی آوازیں بند کریں", ko: "숲 소리 끄기", ar: "اكتم أصوات الغابة"},
   "Turn on jungle sounds": {ur: "جنگل کی آوازیں چلائیں", ko: "숲 소리 켜기", ar: "شغّل أصوات الغابة"},
   "Friends Playground": {"ur": "دوستوں کا کھیل کا میدان", "ko": "친구들의 놀이터", "ar": "ملعب الأصدقاء"},
@@ -628,6 +651,21 @@ export const messages = {
     ur: 'گھوڑا',
     ko: '말',
     ar: 'حصان',
+  },
+  'View daily counts': {
+    ur: 'روزانہ کے شمار دیکھیں',
+    ko: '일별 집계 보기',
+    ar: 'عرض الأعداد اليومية',
+  },
+  'No activity opens for this period.': {
+    ur: 'اس مدت میں کوئی سرگرمی نہیں کھولی گئی۔',
+    ko: '이 기간에 실행된 활동이 없습니다.',
+    ar: 'لم تُفتح أي أنشطة خلال هذه الفترة.',
+  },
+  'No events recorded for this period.': {
+    ur: 'اس مدت میں کوئی ایونٹ ریکارڈ نہیں ہوا۔',
+    ko: '이 기간에 기록된 이벤트가 없습니다.',
+    ar: 'لم تُسجَّل أي أحداث خلال هذه الفترة.',
   },
 } satisfies Record<string, MessageTranslations>;
 
