@@ -1,3 +1,4 @@
+import { playgroundTitle } from '../features/friends-playground/friends';
 import { useMiniGameMetrics } from '../hooks/useMiniGameMetrics';
 import { activityAnalytics } from '../services/analytics';
 import { useEffect, useState } from 'react';
@@ -183,6 +184,7 @@ export default function Games() {
   return <Screen>
     <Header title="Mini Games" />
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 2 }} style={{ width: '100%', flexGrow: 0, flexShrink: 0 }}>
+      <Pill label={playgroundTitle} onPress={() => router.push('/friends-playground')} />
       {miniGames.map((item, index) => {
         const locked = !canAccessMiniGame(index, state.premium);
         return <Pill

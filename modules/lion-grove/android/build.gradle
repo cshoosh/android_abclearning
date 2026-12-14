@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.liongrove'
+version = '1.0.0'
+
+android {
+  namespace 'expo.modules.liongrove'
+  defaultConfig { versionCode 1; versionName '1.0.0' }
+}
+dependencies {
+  api 'com.google.android.play:feature-delivery:2.1.0'
+}

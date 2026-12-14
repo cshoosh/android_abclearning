@@ -1,3 +1,4 @@
+import { dashboardApi } from './dashboard/index.js';
 import { receiveMetrics, pruneMetrics } from './metrics.js';
 const MAX_BODY_BYTES = 1_048_576;
 const MAX_SIGNATURE_AGE_SECONDS = 300;
@@ -75,6 +76,7 @@ export default {
   async scheduled(_event, env) { await pruneMetrics(env); },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/admin/metrics') return dashboardApi(request, env);
     if (url.pathname === '/metrics') return receiveMetrics(request, env);
 
     if (url.pathname === '/health') {

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <title>ABC Friends · Usage dashboard</title>
+  <link rel="stylesheet" href="/dashboard/dashboard.css">
+  <script type="module" src="/dashboard/dashboard.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ABC Friends"><span class="brand-mark" aria-hidden="true">abc<span>✦</span></span><span>ABC Friends<small data-i18n="Private admin dashboard">Private admin dashboard</small></span></a>
+      <div class="account-controls"><label class="sr-only" for="language" data-i18n="Language">Language</label><select id="language"><option value="en">English</option><option value="ur">اردو</option><option value="ko">한국어</option><option value="ar">العربية</option></select><button id="logout" class="quiet" hidden data-i18n="Sign out">Sign out</button></div>
+    </header>
+    <main>
+      <section class="heading"><span class="eyebrow" data-i18n="Private admin dashboard">Private admin dashboard</span><h1 data-i18n="Usage dashboard">Usage dashboard</h1><p data-i18n="Aggregate activity and app health counts.">Aggregate activity and app health counts.</p><span id="account" class="account" hidden></span></section>
+      <section id="login" class="login-card">
+        <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></div>
+        <h2 data-i18n="Sign in to view counts">Sign in to view counts</h2><p data-i18n="Access is limited to the approved administrator.">Access is limited to the approved administrator.</p>
+        <button id="signin" class="primary"><span aria-hidden="true" class="google">G</span><span data-i18n="Continue with Google">Continue with Google</span></button>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button id="retry" class="quiet" hidden data-i18n="Try again">Try again</button>
+      <section id="dashboard" hidden>
+        <div class="toolbar"><label for="range" data-i18n="Date range">Date range</label><select id="range"><option value="1" data-i18n="Today">Today</option><option value="7" selected data-i18n="Last 7 days">Last 7 days</option><option value="30" data-i18n="Last 30 days">Last 30 days</option><option value="90" data-i18n="Last 90 days">Last 90 days</option></select><span id="dates" class="muted"></span><span class="timezone" data-i18n="UTC dates">UTC dates</span><button id="refresh" class="quiet" data-i18n="Refresh counts">Refresh counts</button></div>
+        <div id="empty" class="empty" hidden><strong data-i18n="No production counts yet.">No production counts yet.</strong><p data-i18n="Counts will appear after families use a production build with basic metrics enabled.">Counts will appear after families use a production build with basic metrics enabled.</p></div>
+        <div class="stats"><article class="stat blue"><span data-i18n="App opens">App opens</span><strong id="app-opens">—</strong></article><article class="stat green"><span data-i18n="Activity opens">Activity opens</span><strong id="activity-opens">—</strong></article><article class="stat yellow"><span data-i18n="Activity completions">Activity completions</span><strong id="completions">—</strong></article><article class="stat pink"><span data-i18n="Error reports">Error reports</span><strong id="errors">—</strong></article></div>
+        <div class="grid"><section class="panel activity-panel"><div class="panel-top"><h2 data-i18n="Activity usage">Activity usage</h2><label class="sr-only" for="filter" data-i18n="Filter activities">Filter activities</label><input id="filter" type="search" data-placeholder="Filter activities" placeholder="Filter activities"></div><div class="table-scroll"><table><thead><tr><th scope="col" data-i18n="Activity">Activity</th><th scope="col" data-i18n="Opens">Opens</th><th scope="col" data-i18n="Completions">Completions</th></tr></thead><tbody id="activities"></tbody></table></div><p id="no-match" hidden data-i18n="No matching activities.">No matching activities.</p></section>
+        <section class="panel health-panel"><h2 data-i18n="Crash and error breakdown">Crash and error breakdown</h2><dl id="error-breakdown"></dl><p class="footnote" data-i18n="JS fatal and process-crash counts may overlap. Native crash and ANR counts arrive after the next launch on Android 11+.">JS fatal and process-crash counts may overlap. Native crash and ANR counts arrive after the next launch on Android 11+.</p></section></div>
+        <section class="panel trend-panel"><h2 data-i18n="Daily trend">Daily trend</h2><div id="trend" class="trend" aria-hidden="true"></div><details><summary data-i18n="Daily trend">Daily trend</summary><div class="table-scroll"><table><thead><tr><th scope="col" data-i18n="Date">Date</th><th scope="col" data-i18n="App opens">App opens</th><th scope="col" data-i18n="Activity opens">Activity opens</th><th scope="col" data-i18n="Completions">Completions</th><th scope="col" data-i18n="Errors">Errors</th></tr></thead><tbody id="daily"></tbody></table></div></details></section>
+        <footer><p data-i18n="These are approximate event totals, not unique children or installations. Firebase opt-in analytics are separate.">These are approximate event totals, not unique children or installations. Firebase opt-in analytics are separate.</p><p><span data-i18n="Updated">Updated</span> <time id="updated"></time></p></footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

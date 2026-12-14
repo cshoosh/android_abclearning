@@ -1,6 +1,6 @@
 {
   "name": "abc-friends",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",
@@ -64,8 +64,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && npm run check:localization",
     "test": "jest --runInBand",
-    "build:web": "npm run check:localization && expo export --platform web && node scripts/prepareWebsite.mjs",
-    "check:localization": "jest --runInBand localization"
+    "build:web": "npm run check:localization && npm run build:dashboard && expo export --platform web && node scripts/prepareWebsite.mjs",
+    "check:localization": "jest --runInBand localization",
+    "build:dashboard": "node scripts/buildDashboard.cjs"
   },
   "private": true
 }

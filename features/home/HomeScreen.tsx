@@ -4,8 +4,9 @@ import React from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { router } from 'expo-router';
-import { ActivityTile, LanguageSwitcher, RewardBanner, Screen, SectionTitle } from '../../components/ui';
+import { ActivityTile, BigButton, LanguageSwitcher, RewardBanner, Screen, SectionTitle } from '../../components/ui';
 import { avatarOptions, homeActivities } from '../../data/content';
+import { playgroundTitle } from '../friends-playground/friends';
 import { BuddyWelcome } from './BuddyWelcome';
 import { useAppStore } from '../../store/useAppStore';
 import { colors } from '../../theme/tokens';
@@ -35,6 +36,12 @@ export default function Home() {
         <View style={{ width: '100%', alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}><View style={{ flex: 1 }}><Text style={{ fontSize: 13, fontWeight: '800', color: colors.muted }}>HELLO, LITTLE EXPLORER</Text><Text style={{ fontSize: 25, fontWeight: '900', color: colors.ink }}>Welcome to ABC Friends!</Text></View><Pressable accessibilityRole="switch" accessibilityLabel={translateText(soundEnabled ? 'Sound off' : 'Sound on', state.language)} accessibilityState={{ checked: soundEnabled }} onPress={() => { const enabled = !soundEnabled; state.patch({ voice: enabled, music: enabled, effects: enabled }); }} style={{ width: 44, height: 44, borderRadius: 16, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><VisualAsset emoji={soundEnabled ? '🔊' : '🔇'} size={26} /></Pressable>{!landscape && <RewardBanner onPress={() => router.push('/stickers')} />}</View>
         {landscape && <RewardBanner onPress={() => router.push('/stickers')} />}
         <Pressable onPress={() => speak(`Hello ${state.nickname || 'friend'}! Let’s learn and play together.`, state.voice, state.language)} style={{ width: '100%', backgroundColor: '#DFF5FF', borderRadius: 30, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: landscape ? 150 : 120, overflow: 'hidden' }}><View style={{ flex: 1 }}><Text style={{ fontSize: 20, fontWeight: '900', color: colors.ink }}>{translateText(`Hi, ${state.nickname || avatarAnimal?.name || 'friend'}!`, state.language)}</Text><Text style={{ fontSize: 14, color: '#42667A', fontWeight: '700', marginTop: 4 }}>Tap a picture and let’s play.</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 8 }}><VisualAsset emoji="🔊" size={17} /><Text style={{ fontSize: 12, color: '#42667A' }}>Tap me to hear a hello!</Text></View></View>{avatarAnimal ? <AnimalIllustration name={avatarAnimal.name} emoji={avatarAnimal.emoji} size={88} /> : <VisualAsset emoji={state.avatar} size={74} />}<VisualAsset emoji="☁️" size={35} /></Pressable>
+        <BigButton
+          label={playgroundTitle}
+          emoji="🦁"
+          color={colors.green}
+          onPress={() => router.push('/friends-playground')}
+        />
       </View>
       <View style={{ width: landscape ? '60%' : '100%', gap: 14 }}>
         {(!state.premium || __DEV__) && <Pressable

@@ -8,7 +8,15 @@ import { colorsAndShapes } from '../data/content';
 import { getColorShapeFact } from '../data/colorShapeFacts';
 import { getStickerFact } from '../data/stickerFacts';
 
+import { friends, habitatCopy, playgroundTitle } from '../features/friends-playground/friends';
+
 describe('language support', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes the playground, habitat names and game controls in %s', language => {
+    for (const source of [playgroundTitle, 'Premium animal. Ask a grown-up to unlock.', ...friends.flatMap(friend => Object.values(habitatCopy(friend)))]) {
+      expect(translateText(source, language)).not.toBe(source);
+    }
+  });
+
   it.each(['ur', 'ko', 'ar'] as const)('localizes the selection-screen music toggle in %s', language => {
     for (const label of ['Music on', 'Music off']) {
       expect(translateText(label, language)).not.toBe(label);

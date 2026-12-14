@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.dynamic-feature'
+  id 'org.jetbrains.kotlin.android'
+}
+
+layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("liongrove"))
+android {
+  namespace 'com.abckids.learning.liongrove'
+  compileSdk rootProject.ext.compileSdkVersion
+  defaultConfig { minSdk rootProject.ext.minSdkVersion }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions { jvmTarget = '17' }
+  // The base APK already ships the NDK C++ runtime used by React Native.
+  packaging.jniLibs.excludes += ['**/libc++_shared.so']
+}
+dependencies {
+  implementation project(':app')
+  implementation 'com.google.android.play:feature-delivery:2.1.0'
+  implementation 'androidx.fragment:fragment:1.8.9'
+  implementation 'org.godotengine:godot:4.5.1.stable'
+}

@@ -60,3 +60,7 @@ Only use local/test D1 for synthetic requests. Verify production health and bind
 - Android preview debug APK compiled successfully, including the local Expo crash-count module (`:app:assembleDebug`, arm64-v8a). It is not a production release or a live Firebase test.
 - Local Worker + actual local D1: two batches returned 204 and added totals; an extra installation-ID field returned 400 and added nothing. Automated backend tests also cover schema rejection, rate limiting, database failure and scheduled pruning.
 - Production Worker deployed and database migration applied. Live health/method/schema checks and an authenticated empty-table query verified deployment without adding QA counter rows.
+
+## Private dashboard
+
+The owner can now view the same aggregates at https://abcfriends.021labs.online/dashboard using Google Sign-In and a server-issued `dashboard_admin` custom claim. The reporting API also restricts access to the configured owner UID. See [ANALYTICS_DASHBOARD.md](ANALYTICS_DASHBOARD.md) for session handling, claim revocation, reporting dates and deployment.

@@ -26,3 +26,7 @@ RevenueCat currently gates webhooks to its Pro plan. Confirm that the project's 
 `POST /metrics` accepts fixed, bounded usage/error counters and combines them into daily D1 totals. It never stores per-installation records. The allowlist is shared with the app at `services/metrics/keys.json`. There is no public reporting endpoint. A daily cron prunes old totals; observability is disabled to avoid request logs. Existing RevenueCat signature verification is unchanged.
 
 See [basic metrics architecture, reports and setup](../docs/BASIC_METRICS.md). The production D1 binding and migration were deployed on December 11, 2026; use `--local` for synthetic requests. Never run synthetic QA traffic against the production metrics endpoint.
+
+## Private reporting dashboard
+
+`GET /admin/metrics?days=1|7|30|90` requires a verified Firebase Google ID token with `dashboard_admin: true` and the configured owner UID. The public ingestion endpoint is separate. See [dashboard access, reports and deployment](../docs/ANALYTICS_DASHBOARD.md). No service-account key is deployed to the Worker or browser.

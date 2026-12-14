@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "dashboard": "https://abcfriends.021labs.online/dashboard",
+  "backendVersion": "dfdc7cfe-7ee9-4fca-ba20-fb866ee50b3f",
+  "hostingVersion": "sites/abc-friends-public/versions/92d0688fb901cdd5",
+  "authentication": {
+    "provider": "Firebase Google Sign-In",
+    "customClaim": "dashboard_admin: true",
+    "ownerUidRestricted": true,
+    "verifiedGoogleOwnerSignIn": "passed in personal Chrome profile",
+    "serviceAccountPrivateKeyDeployed": false,
+    "browserPersistence": "in-memory"
+  },
+  "checks": {
+    "appTests": 163,
+    "appSuites": 30,
+    "backendTests": 23,
+    "backendSuites": 3,
+    "typecheck": "passed",
+    "lintAndLocalization": "passed",
+    "signedOutReportStatus": 401,
+    "fakeTokenReportStatus": 401,
+    "wrongOriginReportStatus": 403,
+    "authenticatedReport": "passed; empty production totals",
+    "dateFilter": "passed; 30-day inclusive UTC dates",
+    "activitySearch": "passed; Memory Match only",
+    "urduRTL": "passed; rendered labels and counts",
+    "productionCounterTestDataAdded": 0,
+    "existingHostingAssetsPreserved": 384
+  },
+  "notes": [
+    "The static login shell is public; report data requires verified admin authorization on every request.",
+    "Firebase claim removals affect new tokens; immediate revocation uses the Worker UID allowlist.",
+    "Dashboard-specific COEP unsafe-none is required for the Firebase cross-origin OAuth iframe handshake; app isolation headers outside /dashboard are unchanged."
+  ]
+}

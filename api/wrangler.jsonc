@@ -35,5 +35,11 @@
       "database_id": "30a4c103-a442-4d53-9770-787c8cd4c1ec",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "vars": {
+    "FIREBASE_PROJECT_ID": "abc-friends-public",
+    "DASHBOARD_ORIGIN": "https://abcfriends.021labs.online",
+    "DASHBOARD_ADMIN_UID": "Htw5QIceA2ejVfaWvcqzZv2Mw6o1",
+    "DASHBOARD_AUTH_NOT_BEFORE": "0"
+  }
 }

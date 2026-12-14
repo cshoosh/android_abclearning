@@ -1,0 +1,15 @@
+config_version=5
+[application]
+config/name="Lion Grove"
+run/main_scene="res://grove.tscn"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.18,0.29,0.23,1)
+[display]
+window/size/viewport_width=800
+window/size/viewport_height=600
+window/handheld/orientation=6
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.65,0.81,0.73,1)

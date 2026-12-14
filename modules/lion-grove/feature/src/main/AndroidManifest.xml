@@ -1,0 +1,16 @@
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
+  <dist:module xmlns:dist="http://schemas.android.com/apk/distribution"
+      dist:instant="false" dist:title="@string/lion_grove_feature_name">
+    <dist:delivery><dist:on-demand /></dist:delivery>
+    <dist:fusing dist:include="false" />
+  </dist:module>
+  <application>
+    <!-- This offline game does not expose files or use Godot's expansion downloader. -->
+    <provider android:name="androidx.core.content.FileProvider"
+      android:authorities="${applicationId}.fileprovider" tools:node="remove" tools:selector="org.godotengine.godot" />
+    <service android:name="org.godotengine.godot.GodotDownloaderService" tools:node="remove" />
+    <activity android:name="expo.modules.liongrove.GroveActivity" android:exported="false"
+      android:process=":lion_grove" android:theme="@style/Theme.AppCompat.NoActionBar"
+      android:configChanges="orientation|screenSize|keyboardHidden|keyboard|smallestScreenSize|screenLayout|density|uiMode" />
+  </application>
+</manifest>

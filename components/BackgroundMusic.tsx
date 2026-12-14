@@ -12,9 +12,13 @@ const lionMusic = require('../assets/music/teach-lion-kalimba-adventure-loop.mp3
 const gameRoutes = new Set(['/find-letter', '/matching', '/games', '/animal-homes', '/memory', '/celebrate']);
 
 export function BackgroundMusic() {
+  const pathname = usePathname();
+  return pathname === '/lion-grove' ? null : <ThemePlayers pathname={pathname} />;
+}
+
+function ThemePlayers({ pathname }: { pathname: string }) {
   const hydrated = useAppStore(state => state.hydrated);
   const enabled = useAppStore(state => state.music);
-  const pathname = usePathname();
   const defaultPlayer = useAudioPlayer(defaultMusic, { updateInterval: 1000 });
   const countingPlayer = useAudioPlayer(countingMusic, { updateInterval: 1000 });
   const gamePlayer = useAudioPlayer(gameMusic, { updateInterval: 1000 });

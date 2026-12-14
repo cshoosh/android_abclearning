@@ -38,7 +38,9 @@ export default function RootLayout() {
       if(!ready){useAppStore.getState().setPurchaseStatusChecked();return;}
       removeListener=addPurchaseStatusListener(isPremium=>useAppStore.getState().setVerifiedPremium(isPremium));
       const isPremium=await getPremiumStatus();
-      if(active&&isPremium!==null)useAppStore.getState().setVerifiedPremium(isPremium);
+      if(!active)return;
+      if(isPremium!==null)useAppStore.getState().setVerifiedPremium(isPremium);
+      else useAppStore.getState().setPurchaseStatusChecked();
     });
     return()=>{active=false;removeListener();};
   },[]);
