@@ -11,12 +11,15 @@ class LionGroveModule : Module() {
   private var session: Promise? = null
   private val request = 30582
   private var delivery: GroveDelivery? = null
-  private fun downloads(): GroveDelivery = delivery ?: GroveDelivery(requireNotNull(appContext.reactContext)) {
+  private fun downloads(): GroveDelivery = delivery ?: GroveDelivery(requireNotNull(appContext.reactContext), {
     appContext.currentActivity
-  }.also { delivery = it }
+  }, { downloaded, total ->
+    sendEvent("onDownloadProgress", mapOf("downloaded" to downloaded, "total" to total))
+  }).also { delivery = it }
 
   override fun definition() = ModuleDefinition {
     Name("NativeLionGrove")
+    Events("onDownloadProgress")
     AsyncFunction("isInstalled") { downloads().installed() }.runOnQueue(Queues.MAIN)
     AsyncFunction("prepare") { promise: Promise -> downloads().prepare(promise) }.runOnQueue(Queues.MAIN)
     AsyncFunction("open") { labels: Map<String, String>, effects: Boolean, rtl: Boolean, promise: Promise ->

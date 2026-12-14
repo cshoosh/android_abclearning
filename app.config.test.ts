@@ -26,3 +26,15 @@ it.each([undefined, '', 'staging', 'Production'])('fails closed for missing or u
   process.env.NODE_ENV = 'production';
   expect(configure({ config: { extra: { appEnvironment: 'production' } } }).extra.appEnvironment).toBe('development');
 });
+
+it('enables Android release code and resource optimization through prebuild', () => {
+  const config = require('./app.json').expo;
+  const [, { android }] = config.plugins.find((plugin: unknown) => Array.isArray(plugin) && plugin[0] === 'expo-build-properties');
+  expect(android.enableMinifyInReleaseBuilds).toBe(true);
+  expect(android.enableShrinkResourcesInReleaseBuilds).toBe(true);
+  // Engine JNI and the app's annotated plugin methods are both invoked outside
+  // the static Java call graph, so release shrinking must retain both.
+  expect(android.extraProguardRules).toContain('-keep class org.godotengine.godot.** { *; }');
+  expect(android.extraProguardRules).toContain('-keepattributes RuntimeVisibleAnnotations');
+  expect(android.extraProguardRules).toContain('@org.godotengine.godot.plugin.UsedByGodot <methods>;');
+});

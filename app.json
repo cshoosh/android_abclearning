@@ -99,7 +99,17 @@
           }
         }
       ],
-      "./plugins/withProductionAnalytics.js"
+      "./plugins/withProductionAnalytics.js",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class org.godotengine.godot.** { *; }\n-keepattributes RuntimeVisibleAnnotations\n-keepclassmembers class * extends org.godotengine.godot.plugin.GodotPlugin {\n  @org.godotengine.godot.plugin.UsedByGodot <methods>;\n}"
+          }
+        }
+      ]
     ]
   }
 }

@@ -7,8 +7,10 @@ import { BigButton } from '../../components/ui';
 import { translateText, isRTL } from '../../localization';
 import { useAppStore } from '../../store/useAppStore';
 import { friends, habitatCopy, type Friend } from '../friends-playground/friends';
+import { downloadPercentage } from './downloadProgress';
 
 const game = requireOptionalNativeModule<{
+  addListener(event: 'onDownloadProgress', listener: (event: { downloaded: number; total: number }) => void): { remove(): void };
   isInstalled(): Promise<boolean>;
   prepare(): Promise<void>;
   open(labels: Record<string, string>, effects: boolean, rtl: boolean): Promise<void>;
@@ -24,6 +26,14 @@ export default function LionGrove({ friend = friends[0] }: { friend?: Friend }) 
   const hydrated = useAppStore((s) => s.hydrated);
   const [status, setStatus] = useState<'opening' | 'download' | 'downloadError' | 'error'>('opening');
   const failed = status === 'error' || status === 'downloadError';
+  const [progress, setProgress] = useState<number | null>(null);
+  const language = useAppStore((s) => s.language);
+  useEffect(() => {
+    const subscription = game?.addListener('onDownloadProgress', ({ downloaded, total }) => {
+      setProgress(downloadPercentage(downloaded, total));
+    });
+    return () => subscription?.remove();
+  }, []);
   const [attempt, retry] = useState(0);
   const focused = useIsFocused();
   const [active, setActive] = useState(AppState.currentState !== 'background');
@@ -51,6 +61,7 @@ export default function LionGrove({ friend = friends[0] }: { friend?: Friend }) 
           const installed = await game.isInstalled();
           if (!mounted) return;
           if (!installed) {
+            setProgress(null);
             setStatus('download');
             await game.prepare();
             if (!mounted) return;
@@ -76,8 +87,16 @@ export default function LionGrove({ friend = friends[0] }: { friend?: Friend }) 
   }, [hydrated, attempt, focused, active, friend]);
   return (
     <View style={styles.screen}>
-      {!failed && <ActivityIndicator color="#fff4dc" />}
+      {!failed && (status !== 'download' || progress === null) && <ActivityIndicator color="#fff4dc" />}
       <Text style={styles.message}>{status === 'opening' ? copy.loading : copy[status]}</Text>
+      {status === 'download' && progress !== null && (
+        <View accessible accessibilityRole="progressbar"
+          accessibilityLabel={translateText(copy.download, language)}
+          accessibilityValue={{ min: 0, max: 100, now: progress }} style={styles.progressContainer}>
+          <View style={styles.track}><View style={[styles.fill, { width: `${progress}%` }]} /></View>
+          <Text style={styles.message}>{new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 }).format(progress / 100)}</Text>
+        </View>
+      )}
       {failed && (
         <BigButton
           label={copy.retry}
@@ -101,5 +120,8 @@ const styles = StyleSheet.create({
     gap: 14,
     backgroundColor: '#324e42',
   },
+  progressContainer: { width: '75%', maxWidth: 320, alignItems: 'center', gap: 8 },
+  track: { width: '100%', height: 12, borderRadius: 6, backgroundColor: '#71867a', overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: 6, backgroundColor: '#f7c86a' },
   message: { color: '#fff4dc', fontSize: 16, fontWeight: '700' },
 });
