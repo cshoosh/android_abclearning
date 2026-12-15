@@ -1,3 +1,4 @@
+import { comparisonHeadings, freeLearningCopy, premiumActivityTitles, premiumExtrasCopy } from '../features/premium/accessComparison';
 import { privacyPolicyContent } from '../data/privacyPolicy';
 import { isRTL, speechLocale, translateColorShapeName, translateLearningWord, translateText } from '.';
 import { alphabet, animals } from '../data/content';
@@ -339,4 +340,45 @@ it('localizes the revised parent choices policy', () => {
   const paragraph = privacyPolicyContent.sections.find(section => section.title.en === '7. Children and parents’ choices')!.paragraphs[0];
   expect(paragraph.ur).not.toBe(paragraph.en);
   for (const language of ['ko', 'ar'] as const) expect(translateText(paragraph.en, language)).not.toBe(paragraph.en);
+});
+
+it.each(['ur', 'ko', 'ar'] as const)('localizes every category, merged activity and native lock hint in %s', language => {
+  const { activityCategories, homeActivities } = require('../data/activityCatalog') as typeof import('../data/activityCatalog');
+  const sources = [
+    ...activityCategories.flatMap(category => [category.title, category.subtitle]),
+    ...homeActivities.flatMap(activity => [activity.title, activity.subtitle]),
+    'Explore activities', 'Letters', 'Explore', 'Numbers', 'Find the Animal',
+    'Premium activity. Ask a grown-up to unlock.',
+    'Let’s find the first letter in the word!', 'Listen and find the animal friend!',
+  ];
+  for (const source of sources) expect(translateText(source, language)).not.toBe(source);
+  for (const letter of ['A', 'Z', 'ا', 'ب']) {
+    for (const source of [`${letter}! You found it!`, `${letter}. Try another letter!`]) {
+      const translated = translateText(source, language);
+      expect(translated).not.toBe(source);
+      expect(translated).toContain(letter);
+    }
+  }
+});
+
+it.each(['ur', 'ko', 'ar'] as const)('localizes the new early-learning routes and their instructions in %s', language => {
+  const copy = ['Sound Detective', 'Sort & Pattern', 'More, Less, Same', 'Listen for the same starting sound',
+    'Sort pieces and finish patterns', 'Compare two plates of snacks', 'Sort', 'Patterns', 'More', 'Less', 'Same',
+    'Find the same starting sound', 'Hear the clue', 'What comes next in the pattern?',
+    'Look at Lion’s plate. Compared with Rabbit, Lion has…', 'Tap a plate to count together.',
+    'No sound? Ask a grown-up to say the picture names.', 'You earned a star! Try another little adventure.'];
+  for (const source of copy) expect(translateText(source, language)).not.toBe(source);
+  for (const name of ['Moon', 'Sparrow', 'Fish', 'Violin']) {
+    expect(translateText(`Listen to ${name}. Find the same starting sound.`, language)).toContain(translateText(name, language));
+  }
+});
+
+
+describe('Premium access comparison copy', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes every comparison heading, activity and starter limit in %s', language => {
+    const copy = [...Object.values(comparisonHeadings), ...freeLearningCopy, ...premiumActivityTitles, ...premiumExtrasCopy];
+    for (const source of copy) {
+      expect(translateText(source, language)).not.toBe(source);
+    }
+  });
 });

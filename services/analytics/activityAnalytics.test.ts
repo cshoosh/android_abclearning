@@ -139,3 +139,37 @@ it('distinguishes exploration without rewards from reward completion and measure
   expect(provider.log).toHaveBeenCalledWith('activity_exit', expect.objectContaining({ activity_id: 'colors_shapes', outcome: 'no_completion', interaction_count: 1 }));
   expect(provider.log).toHaveBeenCalledWith('resource_load', { activity_id: 'story_quest', resource: 'story_media', status: 'fallback', duration_seconds: 3 });
 });
+
+it.each([
+  ['/balloon-pop', 'Balloon Pop', 'balloon_pop'],
+  ['/first-letter', 'First Letter', 'first_letter'],
+  ['/color-pop', 'Color Pop', 'color_pop'],
+  ['/shape-hunt', 'Shape Hunt', 'shape_hunt'],
+  ['/count-stars', 'Count the Stars', 'count_stars'],
+  ['/find-animal', 'Animal Puzzle', 'animal_puzzle'],
+  ['/letter-bubbles', 'Letter Bubbles', 'letter_bubbles'],
+])('preserves reward and engagement IDs after moving %s out of Mini Games', async (route, reward, id) => {
+  const { analytics, provider, advance } = setup();
+  analytics.navigate(route);
+  await analytics.setEnabled(true);
+  analytics.complete(reward);
+  advance(3000);
+  analytics.navigate('/');
+  await analytics.flush();
+  expect(provider.log).toHaveBeenCalledWith('activity_open', { activity_id: id });
+  expect(provider.log).toHaveBeenCalledWith('round_complete', { activity_id: id });
+  expect(provider.log).toHaveBeenCalledWith('activity_engagement', { activity_id: id, duration_seconds: 3 });
+});
+
+it.each([
+  ['/sound-detective', 'sound-detective', 'sound_detective'],
+  ['/sort-pattern', 'sort-pattern', 'sort_pattern'],
+  ['/more-less-same', 'more-less-same', 'more_less_same'],
+])('records the completed learning session on %s with its allowlisted ID', async (route, reward, id) => {
+  const { analytics, provider } = setup();
+  analytics.navigate(route);
+  await analytics.setEnabled(true);
+  analytics.complete(reward);
+  await analytics.flush();
+  expect(provider.log).toHaveBeenCalledWith('round_complete', { activity_id: id });
+});

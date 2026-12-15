@@ -6,11 +6,15 @@ describe('content access', () => {
     expect(canAccessLetter(6, false)).toBe(false);
     expect(canAccessLetter(25, true)).toBe(true);
   });
-  test('free plan has a small animal set and six mini-games', () => {
+  test('free plan has starter animals and starter mini-games', () => {
     expect(canAccessAnimal(5, false)).toBe(true);
     expect(canAccessAnimal(6, false)).toBe(false);
     expect(canAccessMiniGame(0, false)).toBe(true);
-    expect(canAccessMiniGame(5, false)).toBe(true);
+    expect(canAccessMiniGame(3, false)).toBe(true);
+    expect(canAccessMiniGame(2, false)).toBe(false);
+    expect(canAccessMiniGame(4, false)).toBe(false);
+    expect(canAccessMiniGame(5, false)).toBe(false);
+    expect(canAccessMiniGame(-1, true)).toBe(false);
     expect(canAccessMiniGame(6, false)).toBe(false);
     expect(canAccessMiniGame(7, true)).toBe(true);
   });

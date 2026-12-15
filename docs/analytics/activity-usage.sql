@@ -3,6 +3,7 @@
 -- Only opted-in installation activity is represented. Zero means no observed events.
 WITH catalog AS (
   SELECT activity_id FROM UNNEST([
+    'sound_detective', 'sort_pattern', 'more_less_same',
     'home', 'play', 'learn', 'tracing', 'animals', 'matching', 'colors_shapes',
     'mini_games', 'stickers', 'counting', 'animal_homes', 'memory', 'find_letter',
     'daily_adventure', 'animal_band', 'teach_lion', 'story_quest', 'story_maker', 'celebrate'

@@ -1,3 +1,4 @@
+import { requiresPremiumActivity } from '../../domain/activityAccess';
 import { ActivityIcon, hasActivityIcon } from '../../components/ActivityIcon';
 import { activityAnalytics } from '../../services/analytics';
 import { Text } from '../../components/AppText';
@@ -14,6 +15,7 @@ import { playUiSound } from '../../services/uiSoundEvents';
 import { getVisualTokens, VisualAsset } from '../../components/visualAssets';
 
 export function FeaturedActivitiesBanner() {
+  const premium = useAppStore(state => state.premium);
   const language = useAppStore(state => state.language);
   const [activityIds, setActivityIds] = useState<string[]>(DEFAULT_FEATURED_ACTIVITY_IDS);
   const [page, setPage] = useState(0);
@@ -69,9 +71,11 @@ export function FeaturedActivitiesBanner() {
   if (!activeActivity) return null;
 
   const renderActivityCard = (activity: typeof activeActivity) => {
+    const locked = requiresPremiumActivity(activity.route) && !premium;
     const visuals = getVisualTokens(activity.emoji);
     return <Pressable
       accessibilityRole="button"
+      accessibilityHint={locked ? translateText('Premium activity. Ask a grown-up to unlock.', language) : undefined}
       accessibilityLabel={`${translateText(activity.title, language)}. ${translateText(activity.subtitle, language)}`}
       onPress={() => { playUiSound('pop'); activityAnalytics.selectActivity(activity.route, 'featured'); router.push(activity.route as never); }}
       style={({ pressed }) => ({
@@ -90,7 +94,7 @@ export function FeaturedActivitiesBanner() {
         <Text style={{ flexShrink: 1, color: colors.ink, fontSize: 25, lineHeight: 30, fontWeight: '900' }}>{translateText(activity.title, language)}</Text>
         <Text numberOfLines={2} style={{ flexShrink: 1, color: '#42667A', fontSize: 14, fontWeight: '700' }}>{translateText(activity.subtitle, language)}</Text>
         <View style={{ alignSelf: 'flex-start', marginTop: 7, borderRadius: 18, paddingHorizontal: 15, paddingVertical: 9, backgroundColor: '#FFFFFFCC' }}>
-          <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '900' }}>{translateText('Let’s play!', language)}  →</Text>
+          <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '900' }}>{locked ? '🔒 ' : ''}{translateText(locked ? 'Premium' : 'Let’s play!', language)}  →</Text>
         </View>
       </View>
       <View accessibilityElementsHidden style={{ width: 112, flexShrink: 1, minWidth: 70, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 }}>

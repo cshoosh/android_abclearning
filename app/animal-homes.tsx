@@ -1,3 +1,4 @@
+import { ActivityAccessGate } from '../features/activities/ActivityAccessGate';
 import React, { useCallback, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
@@ -12,7 +13,7 @@ import { hasAnimalSound } from '../services/animalSounds';
 import { translateText } from '../localization';
 import { colors, space } from '../theme/tokens';
 
-export default function AnimalHomes() {
+function AnimalHomes() {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const state = useAppStore();
@@ -61,3 +62,7 @@ const styles = StyleSheet.create({
   finish: { alignItems: 'center', gap: space.sm },
   success: { fontSize: 23, fontWeight: '900', color: colors.ink, textAlign: 'center' },
 });
+
+export default function ActivityRoute() {
+  return <ActivityAccessGate route="/animal-homes"><AnimalHomes /></ActivityAccessGate>;
+}

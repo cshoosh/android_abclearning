@@ -1,3 +1,4 @@
+import { ActivityAccessGate } from '../features/activities/ActivityAccessGate';
 import { Text } from '../components/AppText';
 import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
@@ -32,7 +33,7 @@ function createDeck(round: number): MemoryCard[] {
   return deck;
 }
 
-export default function Memory() {
+function Memory() {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const state = useAppStore();
@@ -111,4 +112,8 @@ export default function Memory() {
       <Text style={{ color: '#607B89', textAlign: 'center', fontWeight: '700' }}>Take turns with a grown-up: “What do you think is under this card?”</Text>
     </Screen>
   );
+}
+
+export default function ActivityRoute() {
+  return <ActivityAccessGate route="/memory"><Memory /></ActivityAccessGate>;
 }

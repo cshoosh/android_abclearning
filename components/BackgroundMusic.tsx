@@ -9,7 +9,7 @@ const defaultMusic = require('../assets/music/abc-friends-gentle-loop.mp3');
 const countingMusic = require('../assets/music/count-feed-game-loop.mp3');
 const gameMusic = require('../assets/music/abc-friends-gentle-game-loop.mp3');
 const lionMusic = require('../assets/music/teach-lion-kalimba-adventure-loop.mp3');
-const gameRoutes = new Set(['/find-letter', '/matching', '/games', '/animal-homes', '/memory', '/celebrate']);
+const gameRoutes = new Set(['/sound-detective', '/sort-pattern', '/more-less-same', '/find-letter', '/matching', '/games', '/animal-homes', '/memory', '/celebrate', '/balloon-pop', '/first-letter', '/color-pop', '/shape-hunt', '/count-stars', '/find-animal', '/letter-bubbles']);
 
 export function BackgroundMusic() {
   const pathname = usePathname();

@@ -5,11 +5,12 @@ import { Pressable, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { router } from 'expo-router';
 import { ActivityTile, BigButton, LanguageSwitcher, RewardBanner, Screen, SectionTitle } from '../../components/ui';
-import { avatarOptions, homeActivities } from '../../data/content';
-import { playgroundTitle } from '../friends-playground/friends';
+import { avatarOptions } from '../../data/content';
+import { activityCategories, dailyActivity } from '../../data/activityCatalog';
 import { BuddyWelcome } from './BuddyWelcome';
 import { useAppStore } from '../../store/useAppStore';
 import { colors } from '../../theme/tokens';
+import { gridColumns } from '../../domain/access';
 import { speak } from '../../services/audio';
 import { AnimalIllustration } from '../../components/AnimalIllustration';
 import { GooglePlayDownloadButton } from '../../components/GooglePlayDownloadButton';
@@ -37,10 +38,10 @@ export default function Home() {
         {landscape && <RewardBanner onPress={() => router.push('/stickers')} />}
         <Pressable onPress={() => speak(`Hello ${state.nickname || 'friend'}! Let’s learn and play together.`, state.voice, state.language)} style={{ width: '100%', backgroundColor: '#DFF5FF', borderRadius: 30, padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: landscape ? 150 : 120, overflow: 'hidden' }}><View style={{ flex: 1 }}><Text style={{ fontSize: 20, fontWeight: '900', color: colors.ink }}>{translateText(`Hi, ${state.nickname || avatarAnimal?.name || 'friend'}!`, state.language)}</Text><Text style={{ fontSize: 14, color: '#42667A', fontWeight: '700', marginTop: 4 }}>Tap a picture and let’s play.</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 8 }}><VisualAsset emoji="🔊" size={17} /><Text style={{ fontSize: 12, color: '#42667A' }}>Tap me to hear a hello!</Text></View></View>{avatarAnimal ? <AnimalIllustration name={avatarAnimal.name} emoji={avatarAnimal.emoji} size={88} /> : <VisualAsset emoji={state.avatar} size={74} />}<VisualAsset emoji="☁️" size={35} /></Pressable>
         <BigButton
-          label={playgroundTitle}
-          emoji="🦁"
-          color={colors.green}
-          onPress={() => router.push('/friends-playground')}
+          label={dailyActivity.title}
+          emoji="🌟"
+          color={colors.yellow}
+          onPress={() => router.push('/adventure')}
         />
       </View>
       <View style={{ width: landscape ? '60%' : '100%', gap: 14 }}>
@@ -81,8 +82,12 @@ export default function Home() {
           </View>
         </Pressable>}
         <FeaturedActivitiesBanner />
-        <SectionTitle>All activities</SectionTitle>
-        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{homeActivities.map((item, index) => <ActivityTile key={item.id} index={index} activityId={item.id} title={item.title} subtitle={item.subtitle} emoji={item.emoji} animalName={item.id === 'animals' || item.id === 'teach-lion' ? 'Lion' : undefined} color={item.color} onPress={() => { activityAnalytics.selectActivity(item.route, 'home_grid'); router.push(item.route as never); }} />)}</View>
+        <SectionTitle>Explore activities</SectionTitle>
+        <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>{activityCategories.map((category, index) => <ActivityTile
+          key={category.id} index={index} columnCount={gridColumns(landscape ? width * 0.6 - 32 : width - 32)} title={category.title} subtitle={category.subtitle}
+          emoji={category.emoji} color={category.color}
+          onPress={() => router.push({ pathname: '/activity-category', params: { category: category.id } })}
+        />)}</View>
         <GooglePlayDownloadButton />
       </View>
     </View>

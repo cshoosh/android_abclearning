@@ -1,1 +1,4 @@
-export { default } from './story-quest';
+import { Redirect } from "expo-router";
+export default function StoryMakerRedirect() {
+  return <Redirect href="/story-quest" />;
+}

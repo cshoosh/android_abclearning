@@ -1,3 +1,4 @@
+import { ActivityModes } from '../features/activities/ActivityModes';
 import { activityAnalytics } from '../services/analytics';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, ImageBackground, Pressable, View, useWindowDimensions } from 'react-native';
@@ -206,6 +207,7 @@ export default function TeachTheLion() {
           </Animated.View>
         ) : (
           <View style={{ flex: 1, maxWidth: 700, width: '100%', alignSelf: 'center', paddingHorizontal: compact ? 15 : 22, paddingTop: 5, paddingBottom: 5, justifyContent: 'space-between' }}>
+            <ActivityModes group="lion" route="/teach-lion" />
             {soundFriend && <AnimalSoundPlayback key={soundFriend} animalName={soundFriend} enabled />}
 
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}>

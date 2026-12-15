@@ -1,3 +1,4 @@
+import { ActivityModes } from '../features/activities/ActivityModes';
 import { activityAnalytics } from '../services/analytics';
 import { Text } from '../components/AppText';
 import React, { useState } from 'react';
@@ -33,6 +34,7 @@ export default function ColorsShapes() {
   return (
     <Screen>
       <Header title="Colors & Shapes" />
+      <ActivityModes group="colors" route="/colors-shapes" />
       <View style={{ flexDirection: 'row', gap: 9 }}>
         <Pill label="Colors" active={mode === 'Colors'} onPress={() => { setMode('Colors'); setSelected(''); }} />
         <Pill label="Shapes" active={mode === 'Shapes'} onPress={() => { setMode('Shapes'); setSelected(''); }} />

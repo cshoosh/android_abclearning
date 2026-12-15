@@ -1,3 +1,4 @@
+import { ActivityModes } from '../features/activities/ActivityModes';
 import { Text } from '../components/AppText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated as NativeAnimated, Image, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
@@ -99,7 +100,8 @@ export default function Counting() {
 
   return (
     <Screen>
-      <Header title="Count & Feed" />
+      <Header title="Numbers" />
+      <ActivityModes group="numbers" route="/counting" />
       <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', alignItems: 'stretch', justifyContent: 'space-between', gap: 12 }}>
       <View ref={animalTarget} collapsable={false} style={{ width: landscape ? '37%' : '100%', borderRadius: 30, padding: landscape ? 13 : 20, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF0C8', gap: landscape ? 6 : 10 }}>
         <Image source={countFeedScenes[habitat]} accessible={false} style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: 30, opacity: 0.24 }} resizeMode="cover" />

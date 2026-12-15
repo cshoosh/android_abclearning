@@ -1,3 +1,4 @@
+import { requiresPremiumActivity } from './activityAccess';
 import { animals, colorsAndShapes } from '../data/content';
 import { getLearningLetters } from '../data/learningLetters';
 import { translateColorShapeName, translateLearningWord, translateText, type AppLanguage } from '../localization';
@@ -12,16 +13,20 @@ export type MiniGameRound = {
   options: MiniGameOption[];
 };
 
-export const miniGames: { id: MiniGameId; title: string; tab: string; emoji: string; color: string; premium?: boolean }[] = [
+const gameCatalog: { id: MiniGameId; title: string; tab: string; emoji: string; color: string; premium?: boolean }[] = [
   { id: 'balloon-pop', title: 'Balloon Pop', tab: 'Balloons', emoji: '🎈', color: '#DFF3FF' },
   { id: 'animal-match', title: 'Animal Match', tab: 'Animal Match', emoji: '🐾', color: '#E1F5DF' },
   { id: 'first-letter', title: 'First Letter', tab: 'First Letter', emoji: '🔤', color: '#FFF0C8' },
   { id: 'color-pop', title: 'Color Pop', tab: 'Colors', emoji: '🎨', color: '#F9E4EF' },
   { id: 'shape-hunt', title: 'Shape Hunt', tab: 'Shapes', emoji: '🔺', color: '#E8E1FF' },
   { id: 'count-stars', title: 'Count the Stars', tab: 'Count', emoji: '⭐', color: '#FFF1BD' },
-  { id: 'animal-puzzle', title: 'Animal Puzzle', tab: 'Puzzle', emoji: '🧩', color: '#FFF0C8', premium: true },
-  { id: 'letter-bubbles', title: 'Letter Bubbles', tab: 'Bubbles', emoji: '🫧', color: '#E8E1FF', premium: true },
+  { id: 'animal-puzzle', title: 'Animal Puzzle', tab: 'Puzzle', emoji: '🧩', color: '#FFF0C8' },
+  { id: 'letter-bubbles', title: 'Letter Bubbles', tab: 'Bubbles', emoji: '🫧', color: '#E8E1FF' },
 ];
+
+export const miniGames = gameCatalog.map(game => ({
+  ...game, premium: requiresPremiumActivity(`/${game.id}`),
+}));
 
 const colors = colorsAndShapes.slice(0, 7);
 const shapes = colorsAndShapes.slice(7);

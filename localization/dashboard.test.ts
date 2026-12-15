@@ -24,3 +24,7 @@ it('publishes exactly the checked files without inline executable code', () => {
   for (const file of ['index.html', 'dashboard.css', 'dashboard.js', 'auth.js', 'reports.js']) expect(fs.readFileSync(path.join(root, 'public/dashboard', file), 'utf8')).toBe(fs.readFileSync(path.join(root, 'website/dashboard', file), 'utf8'));
   expect(fs.readFileSync(path.join(root, 'public/dashboard/index.html'), 'utf8')).not.toMatch(/<script(?![^>]*src=)[^>]*>/);
 });
+
+it('includes each new learning activity in the dashboard label catalog', () => {
+  expect(copy.activities).toMatchObject({ sound_detective: 'Sound Detective', sort_pattern: 'Sort & Pattern', more_less_same: 'More, Less, Same' });
+});
