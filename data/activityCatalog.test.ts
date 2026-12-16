@@ -11,6 +11,12 @@ import {
 import { parseFeaturedActivityIds } from "../services/firebase/featuredActivitiesConfig.shared";
 import { activityRoutes } from "../services/analytics/catalog";
 
+test("Draw & Trace offers free drawing alongside letter tracing", () => {
+  expect(getCategoryActivities('draw').map(activity => activity.route)).toEqual(['/drawing', '/tracing']);
+  expect(activities.find(activity => activity.id === 'drawing')).not.toHaveProperty('premium', true);
+  expect(activityRoutes['/drawing']).toBe('drawing');
+});
+
 test("the six categories cover every library activity exactly once", () => {
   expect(activityCategories.map((category) => category.title)).toEqual([
     "Letters & Sounds",

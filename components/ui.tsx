@@ -3,7 +3,7 @@ import { ActivityIcon, hasActivityIcon } from './ActivityIcon';
 import { AnimalIllustration } from './AnimalIllustration';
 import { VisualAsset } from './visualAssets';
 import React, { useEffect } from 'react';
-import { Alert, Image, type ImageSourcePropType, Modal, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Alert, Image, type ImageSourcePropType, Modal, Platform, Pressable, ScrollView, StyleSheet, type StyleProp, type ViewStyle, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import Animated, { BounceIn, cancelAnimation, Easing, FadeInUp, FadeOut, LinearTransition, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
@@ -35,10 +35,10 @@ export function Header({title, back=true, right, onHome}: {title:string;back?:bo
     ? <Svg width={24} height={24} viewBox="0 0 24 24"><Path d={isRTL(language)?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'} fill="none" stroke={colors.navy} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></Svg>
     : <VisualAsset emoji="🏠" size={26} />}<Text style={s.backText}>{buttonLabel}</Text></Pressable><Text style={s.headerTitle}>{title}</Text><View style={s.headerRight}>{right}</View></View>;
 }
-export function BigButton({label,emoji,onPress,color=colors.yellow,small=false,attention=false}: {label:string;emoji?:string;onPress:()=>void;color?:string;small?:boolean;attention?:boolean}) {
+export function BigButton({label,emoji,onPress,color=colors.yellow,small=false,attention=false,disabled=false,style}: {label:string;emoji?:string;onPress:()=>void;color?:string;small?:boolean;attention?:boolean;disabled?:boolean;style?:StyleProp<ViewStyle>}) {
   const language = useAppStore(state => state.language);
   const translatedLabel = translateText(label, language);
-  const button = <Pressable accessibilityRole="button" accessibilityLabel={translatedLabel} onPress={()=>{playUiSound('pop');onPress();}} style={({pressed})=>[s.button,{backgroundColor:color,minHeight:small?50:64,transform:[{scale:pressed?0.97:1}]}]}>{emoji&&<VisualAsset emoji={emoji} size={small?24:28} />}<Text style={s.buttonText}>{translatedLabel}</Text></Pressable>;
+  const button = <Pressable disabled={disabled} accessibilityState={{disabled}} accessibilityRole="button" accessibilityLabel={translatedLabel} onPress={()=>{playUiSound('pop');onPress();}} style={({pressed})=>[s.button,{backgroundColor:color,minHeight:small?50:64,opacity:disabled?0.5:1,transform:[{scale:pressed?0.97:1}]},style]}>{emoji&&<VisualAsset emoji={emoji} size={small?24:28} />}<Text style={s.buttonText}>{translatedLabel}</Text></Pressable>;
   return attention ? <AttentionPulse>{button}</AttentionPulse> : button;
 }
 function AttentionPulse({children}:React.PropsWithChildren) {
@@ -70,12 +70,12 @@ export function WrongAnswerMessage({message}: {message:string}) {
   </View>;
 }
 export function RewardBanner({onPress}: {onPress?:()=>void}) { const stars=useAppStore(state=>state.stars); const language=useAppStore(state=>state.language); return <Pressable accessibilityRole="button" accessibilityLabel={translateText('Sticker Book', language)} onPress={onPress} style={s.reward}><VisualAsset emoji="⭐" size={21} /><Animated.View key={stars} entering={BounceIn.duration(260)}><Text style={s.rewardText}>{stars} stars</Text></Animated.View></Pressable> }
-export function Pill({label,active,onPress,locked=false}: {label:string;active?:boolean;onPress?:()=>void;locked?:boolean}) {
+export function Pill({label,active,onPress,locked=false,style}: {label:string;active?:boolean;onPress?:()=>void;locked?:boolean;style?:StyleProp<ViewStyle>}) {
   const language = useAppStore(state => state.language);
   return <Pressable accessibilityRole="button" accessibilityLabel={translateText(label, language)}
     accessibilityHint={locked ? translateText('Premium activity. Ask a grown-up to unlock.', language) : undefined}
     accessibilityState={{ selected: active }} onPress={onPress?()=>{playUiSound('pop');onPress();}:undefined}
-    style={[s.pill,active&&s.pillActive,locked&&s.pillLocked]}><Text style={[s.pillText,active&&s.pillActiveText]}>{label}</Text>{locked && <VisualAsset emoji="🔒" size={16} />}</Pressable>;
+    style={[s.pill,active&&s.pillActive,locked&&s.pillLocked,style]}><Text style={[s.pillText,active&&s.pillActiveText]}>{label}</Text>{locked && <VisualAsset emoji="🔒" size={16} />}</Pressable>;
 }
 export function BottomSheet({visible,onClose,title,children}:React.PropsWithChildren<{visible:boolean;onClose:()=>void;title:string}>) {
   const language = useAppStore(state=>state.language);

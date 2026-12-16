@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSPhotoLibraryAddUsageDescription": "그린 그림을 사진에 저장해요."
+  }
+}

@@ -36,7 +36,12 @@
         "com.google.android.gms.permission.AD_ID",
         "android.permission.ACCESS_ADSERVICES_AD_ID",
         "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
-        "android.permission.ACCESS_ADSERVICES_TOPICS"
+        "android.permission.ACCESS_ADSERVICES_TOPICS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
       ],
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -109,7 +114,23 @@
             "extraProguardRules": "-keep class org.godotengine.godot.** { *; }\n-keepattributes RuntimeVisibleAnnotations\n-keepclassmembers class * extends org.godotengine.godot.plugin.GodotPlugin {\n  @org.godotengine.godot.plugin.UsedByGodot <methods>;\n}"
           }
         }
+      ],
+      "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": false,
+          "savePhotosPermission": "Save your drawings to Photos.",
+          "granularPermissions": [],
+          "isAccessMediaLocationEnabled": false
+        }
       ]
-    ]
+    ],
+    "locales": {
+      "en": "./localization/native/en.json",
+      "ur": "./localization/native/ur.json",
+      "ko": "./localization/native/ko.json",
+      "ar": "./localization/native/ar.json"
+    }
   }
 }

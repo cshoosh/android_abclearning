@@ -12,6 +12,31 @@ import { getStickerFact } from '../data/stickerFacts';
 import { friends, habitatCopy, playgroundTitle } from '../features/friends-playground/friends';
 
 describe('language support', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes artwork export and native save permission in %s', language => {
+    for (const source of ['Share Drawing', 'Save Drawing', 'Made with ABC Friends', 'Hold to share or save',
+      'Preparing your drawing…', 'Drawing saved!', 'Could not share or save the drawing. Please try again.', 'Save your drawings to Photos.']) {
+      expect(translateText(source, language)).not.toBe(source);
+    }
+    const config = require('../app.json').expo;
+    const native = require(`./native/${language}.json`);
+    expect(config.locales[language]).toBe(`./localization/native/${language}.json`);
+    expect(native.ios.NSPhotoLibraryAddUsageDescription).toBe(translateText('Save your drawings to Photos.', language));
+  });
+  it.each(['ur', 'ko', 'ar'] as const)('localizes drawing controls and accessibility copy in %s', language => {
+    for (const source of ['Tap any part and color it!',
+      'Choose a color, then draw on any part. Each stroke stays inside the part you touch first.',
+      'Color the glowing area!', 'Next area',
+      'Move your finger to color the highlighted area. The color stays inside.',
+      'Draw Friends', 'Draw friends and learn their letters',
+      'Draw over the friend and letter!', 'Hear letter and friend',
+      'Free Drawing', 'Draw pictures and trace letters',
+      'Choose a color and draw with your finger!', 'Drawing canvas',
+      'Drag your finger to draw. Use Undo to remove the last stroke.',
+      'Thin brush', 'Medium brush', 'Thick brush', 'Undo', 'Clear',
+      'Blue', 'Red', 'Orange', 'Green', 'Purple', 'Pink']) {
+      expect(translateText(source, language)).not.toBe(source);
+    }
+  });
   it.each(['ur', 'ko', 'ar'] as const)('localizes the playground, habitat names and game controls in %s', language => {
     for (const source of [playgroundTitle, 'Premium animal. Ask a grown-up to unlock.', ...friends.flatMap(friend => Object.values(habitatCopy(friend)))]) {
       expect(translateText(source, language)).not.toBe(source);

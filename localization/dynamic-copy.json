@@ -1,4 +1,5 @@
 {
+  "Draw ${friend.name} and learn ${letter.upper}!": ["Draw Lion and learn L!", "Draw Rabbit and learn R!", "Draw Elephant and learn E!", "Draw Lion and learn ش!", "Draw Rabbit and learn خ!", "Draw Elephant and learn ہ!"],
   "${count} pieces": ["0 pieces", "2 pieces", "6 pieces"],
   "Round ${index + 1} of 3": ["Round 1 of 3", "Round 2 of 3", "Round 3 of 3"],
   "${game.answered ? game.round.pieces.length : game.pieceIndex} of ${game.round.pieces.length} sorted": ["0 of 4 sorted", "2 of 4 sorted", "4 of 4 sorted", "6 of 6 sorted"],

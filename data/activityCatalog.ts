@@ -13,6 +13,14 @@ export type Activity = {
 // Stable IDs and reward keys keep existing local progress and remote features usable.
 const libraryActivities: Activity[] = [
   {
+    id: "drawing",
+    title: "Draw Friends",
+    subtitle: "Draw friends and learn their letters",
+    emoji: "🎨",
+    color: "#F49CC4",
+    route: "/drawing",
+  },
+  {
     id: "sound-detective",
     title: "Sound Detective",
     subtitle: "Listen for the same starting sound",
@@ -200,10 +208,10 @@ export const activityCategories = [
   {
     id: "draw",
     title: "Draw & Trace",
-    subtitle: "Draw letters with your finger",
+    subtitle: "Draw pictures and trace letters",
     emoji: "✍️",
     color: "#B39BF2",
-    activityIds: ["trace"],
+    activityIds: ["drawing", "trace"],
   },
   {
     id: "numbers",

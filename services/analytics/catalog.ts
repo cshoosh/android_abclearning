@@ -1,5 +1,6 @@
 // Only catalog IDs cross the analytics boundary. Never pass profiles, answers or URL parameters.
 export const activityRoutes: Record<string, string> = {
+  '/drawing': 'drawing',
   '/sound-detective': 'sound_detective', '/sort-pattern': 'sort_pattern', '/more-less-same': 'more_less_same',
   '/': 'home', '/play': 'play', '/learn': 'learn', '/tracing': 'tracing',
   '/animals': 'animals', '/matching': 'matching', '/colors-shapes': 'colors_shapes',

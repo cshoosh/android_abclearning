@@ -1,5 +1,6 @@
 [
   "app_open",
+  "open:drawing", "complete:drawing",
   "open:sound_detective", "complete:sound_detective",
   "open:sort_pattern", "complete:sort_pattern",
   "open:more_less_same", "complete:more_less_same",
