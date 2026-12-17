@@ -23,7 +23,7 @@ test("the six categories cover every library activity exactly once", () => {
     "Draw & Trace",
     "Numbers & Thinking",
     "Animal World",
-    "Stories & Feelings",
+    "Stories",
     "Music & Playground",
   ]);
   const ids = activityCategories.flatMap((category) => [
@@ -64,13 +64,8 @@ test("legacy mini-games resolve to canonical learning families and reject unknow
   expect(getCategoryActivities("unknown")).toEqual([]);
 });
 
-test("premium library activities retain free starter families", () => {
-  expect(
-    activities
-      .filter((activity) => activity.premium)
-      .map((activity) => activity.id)
-      .sort(),
-  ).toEqual(["animal-homes", "find-animal", "letter-bubbles", "memory", "sort-pattern", "sound-detective"]);
+test("every library activity opens with free starter content", () => {
+  expect(activities.every(activity => !("premium" in activity))).toBe(true);
   expect(activities.find((activity) => activity.id === "find")?.route).toBe(
     "/find-letter",
   );

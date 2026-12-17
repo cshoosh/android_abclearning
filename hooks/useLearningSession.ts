@@ -12,7 +12,7 @@ export const LEARNING_SESSION_ROUNDS = 3;
 /** One reward for a completed three-round session, even on rapid repeat taps. */
 export function useLearningSession<T>(
   activityId: LearningActivityId,
-  createRound: (index: number) => T,
+  createRound: (index: number, previous?: T) => T,
 ) {
   const { language, voice, reward } = useAppStore();
   const [index, setIndex] = useState(0);
@@ -38,7 +38,7 @@ export function useLearningSession<T>(
     const nextCycle = finished ? cycle + 1 : cycle;
     setIndex(nextIndex);
     setCycle(nextCycle);
-    setRound(createRound(nextCycle * LEARNING_SESSION_ROUNDS + nextIndex));
+    setRound(createRound(nextCycle * LEARNING_SESSION_ROUNDS + nextIndex, round));
     setAnswered(false);
   }
   return {

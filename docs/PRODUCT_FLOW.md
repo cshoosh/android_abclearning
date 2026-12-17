@@ -6,7 +6,7 @@ Launch → optional child onboarding → Home → Activity Category → Learning
 
 Home also offers a daily three-step adventure: hear the day's letter and word, trace the letter, then find a real-world example together. The letter rotates by local calendar day and completion is saved on-device.
 
-Home groups the library into six categories: Letters & Sounds, Draw & Trace, Numbers & Thinking, Animal World, Stories & Feelings, and Music & Playground. Daily Adventure has its own Home entry; stars open the Sticker Book.
+Home groups the library into six categories: Letters & Sounds, Draw & Trace, Numbers & Thinking, Animal World, Stories, and Music & Playground. Daily Adventure has its own Home entry; stars open the Sticker Book.
 
 Letter Hunt has a single listen-and-tap experience, without Letters/Balloons tabs. Legacy Balloon Pop links redirect to Letter Hunt. Letter/animal matching uses Match the Friend. Teach the Lion includes First Letter practice. Colors & Shapes groups exploration, Color Pop and Shape Hunt; Numbers groups Count & Feed and Count the Stars. Mini Games is now a compatibility redirect, and Story Maker redirects to Story Quest. Animal Puzzle is presented as Find the Animal while keeping its historical reward ID. Premium access and stored progress are preserved.
 
@@ -42,23 +42,56 @@ Restore queries the current Google Play account through RevenueCat and enables P
 
 Activities work offline. A completed play action adds one star, a local activity completion and (when available) an animal sticker. Repeated taps in a completed challenge do not repeatedly award stars until the next round.
 
-## Free and Premium learning access
+## Free and Premium content packs
 
-The free library keeps a usable learning loop: the first six letters and tracing,
-first six animal friends, Letter Hunt, Match the Friend, basic Colors & Shapes
-and Color Pop, Count & Feed, More, Less, Same, Daily Adventure, celebration,
-Story Quest, and the existing starter Lion lessons, Animal Band sounds and
-playground habitats. Existing limits within starter activities stay in place.
+Every library activity and practice mode opens for free. Home, featured cards,
+category cards, canonical activity routes and legacy routes never gate an entire
+activity. Each activity offers complete, repeatable starter play with normal
+rewards. There are no play quotas or automatic paywalls between rounds.
 
-Premium adds whole activities for deeper practice: Sound Detective (sound
-awareness), Sort & Pattern (classification and sequences), Memory Match,
-Animal Homes, Letter Bubbles and Find the Animal. First Letter, Shape Hunt and
-Count the Stars are Premium practice modes alongside their free starter families.
-This keeps basic exploration and quantity comparison accessible while giving
-Premium distinct learning activities and extra practice.
+Letter activities share the first six letters of their learning alphabet. Animal
+exploration, finding, homes, matching, feeding and memory use the same first six
+animal friends. Quiz answers and distractors stay inside the chosen pack. The
+existing Learn ABC activity still teaches English A–Z in every interface language;
+Urdu tracing and letter games keep their Urdu learning alphabet.
 
-`domain/activityAccess.ts` is the shared whole-activity policy for library cards,
-featured cards, practice metadata and route guards. Locked routes wait for local
-hydration and purchase restoration, then send free users through the parent gate;
-gameplay stays unmounted until access is allowed. Paid, trial and reviewer access
-all use the existing effective Premium state. No saved progress is cleared.
+Sound Detective offers the first three sound families in each language. Sort &
+Pattern offers both two-basket sorting and AB patterns. Memory starts with two
+pairs. Color and shape exploration and quizzes offer four items each. Count the
+Stars offers 1–5. Premium expands these to all sound families, three-basket sorting,
+AAB/ABB patterns, three/four memory pairs, all colors/shapes and counting to ten.
+
+Teach the Lion keeps three starter lessons and six Premium lessons. Animal Band
+keeps three free sounds and three Premium sounds. Playground keeps Lion Grove and
+Whale Reef free, with Yak Mountain and Alligator Pond as Premium habitats. The original three drawing friends and white paper remain free, as do free drawing,
+colors, Undo/Clear, and adult-approved artwork sharing. Cat, Giraffe, Fish and the
+sky/garden backgrounds are Premium additions. The original three Story Quest stories
+remain complete and free; three bundled Premium stories add hide-and-seek, swimming
+home and bedtime play. Every story has two routes and two complete outcomes.
+More/Less/Same keeps its original two-plate comparison up to six apples free; Premium
+adds comparisons up to ten, most/fewest with three plates, and adding apples to make
+two plates equal. Daily Adventure and celebration remain available to everyone.
+
+`domain/contentAccess.ts` holds starter limits and pack descriptions.
+`features/activities/ContentPack.tsx` presents the pack selector inside activities.
+Starter play works while purchases restore. Only an explicit tap on a Premium
+pack opens the parent gate, after restoration has completed. Paid, trial and
+reviewer access all use the effective Premium state. Pack, language or access
+changes remount gameplay so old rounds cannot leak into the starter pack. The
+Premium screen explains content packs in the existing free/Premium accordions.
+No saved progress or reward identifiers are cleared or renamed.
+
+
+Story Quest uses short spoken prompts and concrete actions (for example, “Tap B.”
+and “Where does the shell go?”). Its six localized stories are bundled
+for immediate offline play; optional media downloads never hold up play. The story
+loader validates all supported IDs, paths, endings and language fields before
+accepting cached or remote updates. A tap on a paid story goes through the parent
+gate. Losing Premium access returns the story view to the free choices and cannot
+award a reward through an old callback. Quantity games give one star only after a completed three-round session. Other
+activities keep their existing reward IDs and completion rules.
+
+The new bundled story catalog and its optional updates use `story-packs/v2`. The
+original `v1` story files and media stay intact for older app releases. New story
+updates use a separate content cache; existing image/music downloads remain on
+the original media path.

@@ -1,3 +1,4 @@
+import { ContentPack } from '../features/activities/ContentPack';
 import { ActivityModes } from '../features/activities/ActivityModes';
 import { Text } from '../components/AppText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -13,11 +14,11 @@ import Animated, { ZoomIn, FadeInDown, LinearTransition } from 'react-native-rea
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { VisualAsset } from '../components/visualAssets';
 
-export default function Counting() {
+function Counting({ fullContent }: { fullContent: boolean }) {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const state = useAppStore();
-  const [rounds, setRounds] = useState(() => createCountRounds());
+  const [rounds, setRounds] = useState(() => createCountRounds(undefined, fullContent));
   const [round, setRound] = useState(0);
   const [count, setCount] = useState(0);
   const [done, setDone] = useState(false);
@@ -91,7 +92,7 @@ export default function Counting() {
     if (round + 1 < rounds.length) {
       setRound(value => value + 1);
     } else {
-      setRounds(createCountRounds(activity.friend));
+      setRounds(createCountRounds(activity.friend, fullContent));
       setRound(0);
     }
     setCount(0);
@@ -99,9 +100,7 @@ export default function Counting() {
   }
 
   return (
-    <Screen>
-      <Header title="Numbers" />
-      <ActivityModes group="numbers" route="/counting" />
+    <>
       <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', alignItems: 'stretch', justifyContent: 'space-between', gap: 12 }}>
       <View ref={animalTarget} collapsable={false} style={{ width: landscape ? '37%' : '100%', borderRadius: 30, padding: landscape ? 13 : 20, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF0C8', gap: landscape ? 6 : 10 }}>
         <Image source={countFeedScenes[habitat]} accessible={false} style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: 30, opacity: 0.24 }} resizeMode="cover" />
@@ -142,6 +141,10 @@ export default function Counting() {
       <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}><Text style={{ fontSize: 20, fontWeight: '900', color: '#46667A' }}>{done ? translateText('Yum yum!', state.language) : translateText(`${count} of ${activity.target}`, state.language)}</Text>{done && <VisualAsset emoji="⭐" size={22} />}</View>
       {done && <Animated.View entering={FadeInDown.duration(220)}><BigButton label="Feed another friend" emoji="➡️" onPress={playAgain} /></Animated.View>}
       <Text style={{ color: '#607B89', textAlign: 'center', fontWeight: '700' }}>Grown-up tip: count real snacks together after the game.</Text>
-    </Screen>
+    </>
   );
+}
+
+export default function ActivityRoute() {
+  return <Screen><Header title="Numbers" /><ActivityModes group="numbers" route="/counting" /><ContentPack family="animals">{fullContent => <Counting fullContent={fullContent} />}</ContentPack></Screen>;
 }

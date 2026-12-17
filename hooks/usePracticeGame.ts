@@ -34,10 +34,13 @@ const miniGameIntros: Record<MiniGameId, string> = {
     "Let’s pop letter bubbles! Listen and find the matching letter.",
 };
 
-export function usePracticeGame(gameId: MiniGameId) {
+export function usePracticeGame(gameId: MiniGameId, fullContent?: boolean) {
   const state = useAppStore();
+  const expanded = state.premium && (fullContent ?? true);
+  const active = useRef(true);
+  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
   const [round, setRound] = useState(() =>
-    createMiniGameRound(gameId, undefined, Math.random, state.language),
+    createMiniGameRound(gameId, undefined, Math.random, state.language, expanded),
   );
   const [done, setDone] = useState(false);
   const [poppingOptionId, setPoppingOptionId] = useState<string | null>(null);
@@ -60,7 +63,7 @@ export function usePracticeGame(gameId: MiniGameId) {
   }, [game.id, state.hydrated, state.language, state.voice]);
 
   function finishAnswer(announce = true) {
-    if (rewarded.current) return;
+    if (!active.current || rewarded.current) return;
     rewarded.current = true;
     state.reward(game.title, round.targetId);
     setDone(true);
@@ -110,7 +113,7 @@ export function usePracticeGame(gameId: MiniGameId) {
     rewarded.current = false;
     setPoppingOptionId(null);
     setRound(
-      createMiniGameRound(game.id, round.targetId, Math.random, state.language),
+      createMiniGameRound(game.id, round.targetId, Math.random, state.language, expanded),
     );
     setDone(false);
   }

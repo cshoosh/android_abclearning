@@ -1,6 +1,8 @@
-import { comparisonHeadings, freeLearningCopy, premiumActivityTitles, premiumExtrasCopy } from '../features/premium/accessComparison';
+import { plateCountMessage, quantityFriends } from '../domain/earlyLearning';
+import { contentPacks } from '../domain/contentAccess';
+import { comparisonHeadings, freeLearningCopy, premiumExtrasCopy } from '../features/premium/accessComparison';
 import { privacyPolicyContent } from '../data/privacyPolicy';
-import { isRTL, speechLocale, translateColorShapeName, translateLearningWord, translateText } from '.';
+import { isRTL, localizeDigits, speechLocale, translateColorShapeName, translateLearningWord, translateText } from '.';
 import { alphabet, animals } from '../data/content';
 import { getLearnScreenLetters, getLearningLetters } from '../data/learningLetters';
 import { createCountRounds, createAnimalHomeRounds, homeChoices } from '../data/playActivities';
@@ -12,6 +14,11 @@ import { getStickerFact } from '../data/stickerFacts';
 import { friends, habitatCopy, playgroundTitle } from '../features/friends-playground/friends';
 
 describe('language support', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('localizes compact quantity modes in %s', language => {
+    for (const label of ['Compare', '3 plates', 'Make equal']) {
+      expect(translateText(label, language)).not.toBe(label);
+    }
+  });
   it.each(['ur', 'ko', 'ar'] as const)('localizes artwork export and native save permission in %s', language => {
     for (const source of ['Share Drawing', 'Save Drawing', 'Made with ABC Friends', 'Hold to share or save',
       'Preparing your drawing…', 'Drawing saved!', 'Could not share or save the drawing. Please try again.', 'Save your drawings to Photos.']) {
@@ -401,9 +408,54 @@ it.each(['ur', 'ko', 'ar'] as const)('localizes the new early-learning routes an
 
 describe('Premium access comparison copy', () => {
   it.each(['ur', 'ko', 'ar'] as const)('localizes every comparison heading, activity and starter limit in %s', language => {
-    const copy = [...Object.values(comparisonHeadings), ...freeLearningCopy, ...premiumActivityTitles, ...premiumExtrasCopy];
+    const copy = ['All letters, animals and sounds are ready to play.', 'Ask a grown-up to open more.', 'You helped Lion learn 3 letters. Try some more!', 'You helped Lion learn 3 letters. Play again!', 'Try more letters', ...Object.values(contentPacks).flatMap(activity => Object.values(activity)), ...Object.values(comparisonHeadings), ...freeLearningCopy, ...premiumExtrasCopy];
     for (const source of copy) {
       expect(translateText(source, language)).not.toBe(source);
     }
   });
+});
+
+
+describe('new drawing, quantity and story instructions', () => {
+  it.each(['ur', 'ko', 'ar'] as const)('uses localized simple instructions in %s', language => {
+    const copy = ['Look at Lion’s apples. More, less or the same?', 'Who has the most apples?', 'Who has the fewest apples?', 'Both plates are the same!', 'Add an apple', 'Make them the same', '3 plates', 'White paper', 'Blue sky', 'Green garden', 'Tap a friend. Let’s play a story!', 'Tap a friend', 'Let’s help our friend!', 'Let’s go!', 'Play another story', 'Give Lion more apples. Make both plates the same.', 'Give Rabbit more apples. Make both plates the same.', 'Tap B.', 'Tap R.', 'Tap F.'];
+    for (const source of copy) expect(translateText(source, language)).not.toBe(source);
+  });
+});
+
+
+it.each(['ur', 'ko', 'ar'] as const)('localizes larger plate counts and the third animal in %s', language => {
+  for (const name of ['Lion', 'Rabbit', 'Elephant']) for (const count of [1, 6, 10]) {
+    const source = plateCountMessage(name, count);
+    const translated = translateText(source, language);
+    expect(translated).not.toBe(source);
+    if (count > 1) expect(translated).toContain(localizeDigits(String(count), language));
+  }
+});
+
+
+it.each(['ur', 'ko', 'ar'] as const)('localizes animal-specific quantity food and prompts in %s', language => {
+  for (const source of ['Look at Lion’s food. More, less or the same?', 'Who has the most food?', 'Who has the fewest pieces of food?',
+    'Give Lion more food. Make both plates the same.', 'Give Rabbit more food. Make both plates the same.', ...quantityFriends.map(friend => friend.addLabel)]) {
+    expect(translateText(source, language)).not.toBe(source);
+  }
+});
+
+
+it.each(['ur', 'ko', 'ar'] as const)('localizes clear sorting instructions in %s', language => {
+  for (const source of ['Match the color', 'Match the shape', 'Tap the basket with the same color.', 'Tap the basket with the same shape.',
+    'Match the color. Tap the basket with the same color.', 'Match the shape. Tap the basket with the same shape.']) {
+    expect(translateText(source, language)).not.toBe(source);
+  }
+});
+
+
+it.each(['ur', 'ko', 'ar'] as const)('localizes randomized animal plates and their food in %s', language => {
+  for (const friend of quantityFriends) {
+    for (const source of [`Look at ${friend.name}’s food. More, less or the same?`,
+      `Give ${friend.name} more food. Make both plates the same.`, friend.addLabel,
+      ...[0, 1, 2, 10].map(count => plateCountMessage(friend.name, count))]) {
+      expect(translateText(source, language)).not.toBe(source);
+    }
+  }
 });

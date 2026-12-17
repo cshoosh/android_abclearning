@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-15",
+  "platform": "Android API 36.1 arm64 emulator",
+  "device": "ABCFriends_TeachLion_Test (emulator-5558)",
+  "build": "Development APK built locally with Gradle and JDK 21; Metro APP_ENV=test",
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "appTests": {
+      "passed": 248,
+      "suites": 39
+    },
+    "apiTests": {
+      "passed": 37,
+      "suites": 4
+    },
+    "webProductionBuild": "passed"
+  },
+  "nativeChecks": [
+    "Category navigation to all three activities",
+    "Sound clue replay, wrong-answer retry, matching initial sounds and three-round completion",
+    "Color and shape placement with progress counts",
+    "AB/AAB/ABB pattern completion and session reward",
+    "More, less and equal quantity comparison and session reward",
+    "Persisted stars increased from 18 to 22 across four test sessions",
+    "Urdu Sound Detective uses native word families and mirrored layout",
+    "Urdu matching-answer feedback and translated picture-name accessibility labels",
+    "No AndroidRuntime or ReactNativeJS errors in the active app process"
+  ],
+  "screenshots": [
+    "sound-detective-en.png",
+    "sort-en.png",
+    "pattern-en.png",
+    "more-less-same-en.png",
+    "sound-detective-ur.png"
+  ],
+  "notes": [
+    "No new native dependencies or production deployment.",
+    "Speech uses installed device voices; caregiver fallback is visible.",
+    "Release the updated API metrics allowlist alongside the app."
+  ]
+}

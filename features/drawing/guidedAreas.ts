@@ -35,6 +35,34 @@ export const guidedAreas: Record<DrawingFriend['name'], readonly GuidedArea[]> =
     { id: 'trunk', shape: { d: 'M140 184 Q162 192 183 184 L183 248 L202 248 Q202 279 171 279 Q140 279 140 248 Z' } },
     ...eyeAreas(139),
   ],
+  Cat: [
+    { id: 'left-ear', shape: { d: 'M74 113 L70 31 L135 76 Z' } },
+    { id: 'right-ear', shape: { d: 'M185 76 L250 31 L246 113 Z' } },
+    { id: 'face', shape: { d: 'M160 68 C82 63 57 113 67 177 Q78 243 160 250 Q242 243 253 177 C263 113 238 63 160 68 Z' } },
+    { id: 'inner-left-ear', shape: { d: 'M83 87 L83 51 L112 77 Z' } },
+    { id: 'inner-right-ear', shape: { d: 'M208 77 L237 51 L237 87 Z' } },
+    { id: 'nose', shape: { d: 'M147 169 L173 169 L160 183 Z' } },
+    ...eyeAreas(140),
+  ],
+  Giraffe: [
+    { id: 'left-horn', shape: { d: 'M122 86 L122 29 Q133 16 144 29 L144 86 Z' } },
+    { id: 'right-horn', shape: { d: 'M176 86 L176 29 Q187 16 198 29 L198 86 Z' } },
+    { id: 'left-ear', shape: { d: 'M114 91 Q48 43 54 96 Q60 127 114 125 Z' } },
+    { id: 'right-ear', shape: { d: 'M206 91 Q272 43 266 96 Q260 127 206 125 Z' } },
+    { id: 'face', shape: { d: 'M160 66 C92 62 99 124 104 169 L98 223 Q100 270 160 274 Q220 270 222 223 L216 169 C221 124 228 62 160 66 Z' } },
+    { id: 'muzzle', shape: { d: 'M100 210 Q160 193 220 210 L222 232 Q220 270 160 274 Q100 270 98 232 Z' } },
+    { id: 'left-spot', shape: { d: 'M116 159 L137 163 L136 184 L115 180 Z' } },
+    { id: 'right-spot', shape: { d: 'M183 175 L206 169 L207 189 L188 195 Z' } },
+    ...eyeAreas(137),
+  ],
+  Fish: [
+    { id: 'tail', shape: { d: 'M111 150 L38 91 L38 209 Z' } },
+    { id: 'top-fin', shape: { d: 'M133 99 Q164 31 204 94 Z' } },
+    { id: 'bottom-fin', shape: { d: 'M133 201 Q164 269 204 206 Z' } },
+    { id: 'body', shape: { d: 'M90 150 C118 67 239 61 286 150 C239 239 118 233 90 150 Z' } },
+    { id: 'side-fin', shape: { d: 'M175 150 L138 126 L138 174 Z' } },
+    { id: 'eye-0', baseColor: '#19334D', shape: { d: 'M236 123 C236 110 252 110 252 123 C252 136 236 136 236 123 Z' } },
+  ],
 };
 
 const areaPolygons = Object.fromEntries(Object.entries(guidedAreas).map(([name, areas]) => [name, areas.map(area => outlinePolygon(area.shape.d))]));

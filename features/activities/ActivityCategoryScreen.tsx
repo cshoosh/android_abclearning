@@ -6,13 +6,11 @@ import {
   getActivityCategory,
   getCategoryActivities,
 } from "../../data/activityCatalog";
-import { useAppStore } from "../../store/useAppStore";
 import { activityAnalytics } from "../../services/analytics";
 import { colors, space } from "../../theme/tokens";
 
 export default function ActivityCategoryScreen() {
   const { category: id } = useLocalSearchParams<{ category?: string }>();
-  const premium = useAppStore((state) => state.premium);
   const category = getActivityCategory(id);
   if (!category) return <Redirect href="/play" />;
   return (
@@ -29,8 +27,6 @@ export default function ActivityCategoryScreen() {
             subtitle={activity.subtitle}
             emoji={activity.emoji}
             color={activity.color}
-            locked={Boolean(activity.premium && !premium)}
-            lockedHint="Premium activity. Ask a grown-up to unlock."
             onPress={() => {
               activityAnalytics.selectActivity(activity.route, "home_grid");
               router.push(activity.route as never);

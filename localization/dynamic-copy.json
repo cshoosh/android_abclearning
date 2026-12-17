@@ -1,19 +1,98 @@
 {
-  "Draw ${friend.name} and learn ${letter.upper}!": ["Draw Lion and learn L!", "Draw Rabbit and learn R!", "Draw Elephant and learn E!", "Draw Lion and learn ش!", "Draw Rabbit and learn خ!", "Draw Elephant and learn ہ!"],
-  "${count} pieces": ["0 pieces", "2 pieces", "6 pieces"],
-  "Round ${index + 1} of 3": ["Round 1 of 3", "Round 2 of 3", "Round 3 of 3"],
-  "${game.answered ? game.round.pieces.length : game.pieceIndex} of ${game.round.pieces.length} sorted": ["0 of 4 sorted", "2 of 4 sorted", "4 of 4 sorted", "6 of 6 sorted"],
-  "Put the piece in ${bin.label}": ["Put the piece in Red", "Put the piece in Blue", "Put the piece in Yellow", "Put the piece in Circle", "Put the piece in Square", "Put the piece in Triangle"],
-  "${game.counts[bin.id] ?? 0} pieces": ["0 pieces", "1 pieces", "2 pieces"],
-  "Pattern step ${index + 1}: ${translateText(tokenLabel(token), game.language)}": ["Pattern step 1: Red Circle", "Pattern step 6: Blue Square", "Pattern step 2: پیلا مثلث", "Pattern step 3: 파란 원", "Pattern step 4: دائرة حمراء"],
-  "Hear picture name: ${word.label}": ["Hear picture name: Moon", "Hear picture name: Monkey", "Hear picture name: Sparrow", "Hear picture name: Goat", "Hear picture name: Book", "Hear picture name: Banana", "Hear picture name: Butterfly", "Hear picture name: Fish"],
-  "Listen to ${session.round.cue.label}. Find the same starting sound.": ["Listen to Moon. Find the same starting sound.", "Listen to Bird. Find the same starting sound.", "Listen to Cat. Find the same starting sound.", "Listen to Violin. Find the same starting sound."],
-  "${spokenLetter}! You found it!": ["A! You found it!", "Z! You found it!", "ا! You found it!", "ب! You found it!"],
-  "${spokenLetter}. Try another letter!": ["A. Try another letter!", "Z. Try another letter!", "ا. Try another letter!", "ب. Try another letter!"],
-  "FRIEND ${index + 1} OF ${total}": ["FRIEND 1 OF 26", "FRIEND 26 OF 26"],
-  "FRIEND ${game.index + 1} OF ${game.total}": ["FRIEND 1 OF 26", "FRIEND 26 OF 26"],
-  "Help ${round.animal} find a home!": ["Help Lion find a home!", "Help X-ray fish find a home!"],
-  "Hooray! ${round.animal} is home!": ["Hooray! Lion is home!", "Hooray! X-ray fish is home!"],
+  "Draw ${friend.name} and learn ${letter.upper}!": [
+    "Draw Lion and learn L!",
+    "Draw Rabbit and learn R!",
+    "Draw Elephant and learn E!",
+    "Draw Lion and learn ش!",
+    "Draw Rabbit and learn خ!",
+    "Draw Elephant and learn ہ!",
+    "Draw Cat and learn C!",
+    "Draw Cat and learn ب!",
+    "Draw Giraffe and learn G!",
+    "Draw Giraffe and learn ز!",
+    "Draw Fish and learn F!",
+    "Draw Fish and learn م!"
+  ],
+  "${count} pieces": [
+    "0 pieces",
+    "2 pieces",
+    "6 pieces"
+  ],
+  "Round ${index + 1} of 3": [
+    "Round 1 of 3",
+    "Round 2 of 3",
+    "Round 3 of 3"
+  ],
+  "${game.answered ? game.round.pieces.length : game.pieceIndex} of ${game.round.pieces.length} sorted": [
+    "0 of 4 sorted",
+    "2 of 4 sorted",
+    "4 of 4 sorted",
+    "6 of 6 sorted"
+  ],
+  "Put the piece in ${bin.label}": [
+    "Put the piece in Red",
+    "Put the piece in Blue",
+    "Put the piece in Yellow",
+    "Put the piece in Circle",
+    "Put the piece in Square",
+    "Put the piece in Triangle"
+  ],
+  "${game.counts[bin.id] ?? 0} pieces": [
+    "0 pieces",
+    "1 pieces",
+    "2 pieces"
+  ],
+  "Pattern step ${index + 1}: ${translateText(tokenLabel(token), game.language)}": [
+    "Pattern step 1: Red Circle",
+    "Pattern step 6: Blue Square",
+    "Pattern step 2: پیلا مثلث",
+    "Pattern step 3: 파란 원",
+    "Pattern step 4: دائرة حمراء"
+  ],
+  "Hear picture name: ${word.label}": [
+    "Hear picture name: Moon",
+    "Hear picture name: Monkey",
+    "Hear picture name: Sparrow",
+    "Hear picture name: Goat",
+    "Hear picture name: Book",
+    "Hear picture name: Banana",
+    "Hear picture name: Butterfly",
+    "Hear picture name: Fish"
+  ],
+  "Listen to ${session.round.cue.label}. Find the same starting sound.": [
+    "Listen to Moon. Find the same starting sound.",
+    "Listen to Bird. Find the same starting sound.",
+    "Listen to Cat. Find the same starting sound.",
+    "Listen to Violin. Find the same starting sound."
+  ],
+  "${spokenLetter}! You found it!": [
+    "A! You found it!",
+    "Z! You found it!",
+    "ا! You found it!",
+    "ب! You found it!"
+  ],
+  "${spokenLetter}. Try another letter!": [
+    "A. Try another letter!",
+    "Z. Try another letter!",
+    "ا. Try another letter!",
+    "ب. Try another letter!"
+  ],
+  "FRIEND ${index + 1} OF ${total}": [
+    "FRIEND 1 OF 26",
+    "FRIEND 26 OF 26"
+  ],
+  "FRIEND ${game.index + 1} OF ${game.total}": [
+    "FRIEND 1 OF 26",
+    "FRIEND 26 OF 26"
+  ],
+  "Help ${round.animal} find a home!": [
+    "Help Lion find a home!",
+    "Help X-ray fish find a home!"
+  ],
+  "Hooray! ${round.animal} is home!": [
+    "Hooray! Lion is home!",
+    "Hooray! X-ray fish is home!"
+  ],
   "${friend.name}, Premium animal sound. Ask a grown-up to unlock.": [
     "Frog, Premium animal sound. Ask a grown-up to unlock."
   ],
@@ -25,40 +104,90 @@
     "Kick, beat 1, on",
     "Kick, beat 12, off"
   ],
-  "Where does ${round.animal} live?": ["Where does Lion live?"],
+  "Where does ${round.animal} live?": [
+    "Where does Lion live?"
+  ],
   "Yes! The ${round.animal} lives in the ${homeChoices.find(home => home.id === homeId)?.name}.": [
     "Yes! The Lion lives in the Savanna."
   ],
-  "FRIEND ${index + 1} OF ${rounds.length}": ["FRIEND 1 OF 3"],
-  "Hear ${round.animal}": ["Hear Lion"],
-  "${home.name} home": ["Savanna home"],
-  "Hear the sound of ${animal.name}": ["Hear the sound of Lion"],
-  "Meet ${animal.name}": ["Meet Lion"],
-  "Can you feed ${activity.friend}?": ["Can you feed Lion?"],
-  "Tap ${activity.target} ${activity.food}!": ["Tap 3 bananas!"],
-  "Hooray! ${activity.friend} is full!": ["Hooray! Lion is full!"],
-  "${activity.friend} is hungry": ["Lion is hungry"],
+  "FRIEND ${index + 1} OF ${rounds.length}": [
+    "FRIEND 1 OF 3"
+  ],
+  "Hear ${round.animal}": [
+    "Hear Lion"
+  ],
+  "${home.name} home": [
+    "Savanna home"
+  ],
+  "Hear the sound of ${animal.name}": [
+    "Hear the sound of Lion"
+  ],
+  "Meet ${animal.name}": [
+    "Meet Lion"
+  ],
+  "Can you feed ${activity.friend}?": [
+    "Can you feed Lion?"
+  ],
+  "Tap ${activity.target} ${activity.food}!": [
+    "Tap 3 bananas!"
+  ],
+  "Hooray! ${activity.friend} is full!": [
+    "Hooray! Lion is full!"
+  ],
+  "${activity.friend} is hungry": [
+    "Lion is hungry"
+  ],
   "Give ${activity.friend} ${activity.target} ${activity.food}": [
     "Give Lion 3 bananas"
   ],
-  "Plate: ${count} of ${activity.target}": ["Plate: 1 of 3"],
-  "Feed ${activity.friend} ${activity.food}": ["Feed Lion bananas"],
-  "${count} of ${activity.target}": ["1 of 3"],
-  "Can you find the letter ${target.upper}?": ["Can you find the letter A?"],
-  "Letter ${option.upper}": ["Letter A"],
-  "Letter ${item.upper} video": ["Letter A video"],
-  "Watch the Letter ${item.upper} video": ["Watch the Letter A video"],
-  "Hear the letter ${item.upper}": ["Hear the letter A"],
-  "Hear ${item.word}": ["Hear Apple"],
-  "Hear ${item.animal}": ["Hear Alligator"],
-  "Unlock letter ${letter.upper}": ["Unlock letter A"],
-  "Letter ${letter.upper}": ["Letter A"],
+  "Plate: ${count} of ${activity.target}": [
+    "Plate: 1 of 3"
+  ],
+  "Feed ${activity.friend} ${activity.food}": [
+    "Feed Lion bananas"
+  ],
+  "${count} of ${activity.target}": [
+    "1 of 3"
+  ],
+  "Can you find the letter ${target.upper}?": [
+    "Can you find the letter A?"
+  ],
+  "Letter ${option.upper}": [
+    "Letter A"
+  ],
+  "Letter ${item.upper} video": [
+    "Letter A video"
+  ],
+  "Watch the Letter ${item.upper} video": [
+    "Watch the Letter A video"
+  ],
+  "Hear the letter ${item.upper}": [
+    "Hear the letter A"
+  ],
+  "Hear ${item.word}": [
+    "Hear Apple"
+  ],
+  "Hear ${item.animal}": [
+    "Hear Alligator"
+  ],
+  "Unlock letter ${letter.upper}": [
+    "Unlock letter A"
+  ],
+  "Letter ${letter.upper}": [
+    "Letter A"
+  ],
   "Can you guess which animal starts with ${targetLetter}?": [
     "Can you guess which animal starts with A?"
   ],
-  "Hear letter ${targetLetter}": ["Hear letter A"],
-  "You found the ${card.name} twins!": ["You found the Lion twins!"],
-  "${matched.length / 2} of ${deck.length / 2}": ["1 of 3"],
+  "Hear letter ${targetLetter}": [
+    "Hear letter A"
+  ],
+  "You found the ${card.name} twins!": [
+    "You found the Lion twins!"
+  ],
+  "${matched.length / 2} of ${deck.length / 2}": [
+    "1 of 3"
+  ],
   "Press and hold to continue to Google Play · ${lifetimePurchase.price}": [
     "Press and hold to continue to Google Play · PKR 1,000"
   ],
@@ -71,19 +200,27 @@
   "Play Count & Feed for a star and a surprise sticker. Keep playing to collect ${animal.name}.": [
     "Play Count & Feed for a star and a surprise sticker. Keep playing to collect Lion."
   ],
-  "Interesting facts about ${animal.name}": ["Interesting facts about Lion"],
+  "Interesting facts about ${animal.name}": [
+    "Interesting facts about Lion"
+  ],
   "Collect the ${animal.name} sticker to unlock facts": [
     "Collect the Lion sticker to unlock facts"
   ],
-  "Fun facts about ${selectedAnimal.name}": ["Fun facts about Lion"],
-  "Find the first letter in ${clueWord}.": ["Find the first letter in STAR."],
+  "Fun facts about ${selectedAnimal.name}": [
+    "Fun facts about Lion"
+  ],
+  "Find the first letter in ${clueWord}.": [
+    "Find the first letter in STAR."
+  ],
   "Good try! Find the animal whose name starts with ${question.letter}.": [
     "Good try! Find the animal whose name starts with B."
   ],
   "You taught me! ${question.letter} is for ${question.answer}.": [
     "You taught me! B is for Bear."
   ],
-  "Hear the letter ${question.letter}": ["Hear the letter B"],
+  "Hear the letter ${question.letter}": [
+    "Hear the letter B"
+  ],
   "Let's trace the ${lower ? 'small' : 'big'} letter ${item.upper} with your finger.": [
     "Let's trace the big letter A with your finger.",
     "Let's trace the small letter Z with your finger."
@@ -92,7 +229,9 @@
     "Trace the big letter with your finger to earn a star!",
     "Trace the small letter with your finger to earn a star!"
   ],
-  "Hear ${item.upper}": ["Hear A"],
+  "Hear ${item.upper}": [
+    "Hear A"
+  ],
   "Make a confetti burst for ${scene.title}": [
     "Make a confetti burst for Lion"
   ],
@@ -102,18 +241,86 @@
   "Hello ${state.nickname || 'friend'}! Let’s learn and play together.": [
     "Hello Sara! Let’s learn and play together."
   ],
-  "Hi, ${state.nickname || avatarAnimal?.name || 'friend'}!": ["Hi, Sara!"],
+  "Hi, ${state.nickname || avatarAnimal?.name || 'friend'}!": [
+    "Hi, Sara!"
+  ],
   "Pop the balloon with the letter ${target.upper}": [
     "Pop the balloon with the letter A"
   ],
   "Tap the lowercase letter for ${target.upper}": [
     "Tap the lowercase letter for A"
   ],
-  "Tap the animal called ${target.name}": ["Tap the animal called Lion"],
+  "Tap the animal called ${target.name}": [
+    "Tap the animal called Lion"
+  ],
   "Try ABC Friends, a playful app for learning letters and animals! Find it on Google Play: ${googlePlayStoreUrl}": [
     "Try ABC Friends, a playful app for learning letters and animals! Find it on Google Play: https://play.google.com/store/apps/details?id=com.abckids.learning"
   ],
   "We earned ${stars} stars in ABC Friends! 🎉 Come celebrate and learn with us: ${googlePlayStoreUrl}": [
     "We earned 5 stars in ABC Friends! 🎉 Come celebrate and learn with us: https://play.google.com/store/apps/details?id=com.abckids.learning"
+  ],
+  "Give ${name} more apples. Make both plates the same.": [
+    "Give Lion more apples. Make both plates the same.",
+    "Give Rabbit more apples. Make both plates the same."
+  ],
+  "Tap ${getStoryClueWord(story, path)[0]}.": [
+    "Tap B.",
+    "Tap S.",
+    "Tap L.",
+    "Tap M.",
+    "Tap R.",
+    "Tap F."
+  ],
+  "Give ${name} more food. Make both plates the same.": [
+    "Give Lion more food. Make both plates the same.",
+    "Give Rabbit more food. Make both plates the same.",
+    "Give Elephant more food. Make both plates the same.",
+    "Give Monkey more food. Make both plates the same.",
+    "Give Cat more food. Make both plates the same.",
+    "Give Bear more food. Make both plates the same."
+  ],
+  "Lion has ${count} pieces of meat.": [
+    "Lion has 0 pieces of meat.",
+    "Lion has 2 pieces of meat.",
+    "Lion has 6 pieces of meat.",
+    "Lion has 10 pieces of meat."
+  ],
+  "Rabbit has ${count} carrots.": [
+    "Rabbit has 0 carrots.",
+    "Rabbit has 2 carrots.",
+    "Rabbit has 6 carrots.",
+    "Rabbit has 10 carrots."
+  ],
+  "Elephant has ${count} leaves.": [
+    "Elephant has 0 leaves.",
+    "Elephant has 2 leaves.",
+    "Elephant has 6 leaves.",
+    "Elephant has 10 leaves."
+  ],
+  "Look at ${name}’s food. More, less or the same?": [
+    "Look at Lion’s food. More, less or the same?",
+    "Look at Rabbit’s food. More, less or the same?",
+    "Look at Elephant’s food. More, less or the same?",
+    "Look at Monkey’s food. More, less or the same?",
+    "Look at Cat’s food. More, less or the same?",
+    "Look at Bear’s food. More, less or the same?"
+  ],
+  "Monkey has ${count} bananas.": [
+    "Monkey has 0 bananas.",
+    "Monkey has 2 bananas.",
+    "Monkey has 6 bananas.",
+    "Monkey has 10 bananas."
+  ],
+  "Cat has ${count} fish.": [
+    "Cat has 0 fish.",
+    "Cat has 2 fish.",
+    "Cat has 6 fish.",
+    "Cat has 10 fish."
+  ],
+  "Bear has ${count} berries.": [
+    "Bear has 0 berries.",
+    "Bear has 2 berries.",
+    "Bear has 6 berries.",
+    "Bear has 10 berries."
   ]
 }

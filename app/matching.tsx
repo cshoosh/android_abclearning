@@ -1,9 +1,10 @@
+import { ContentPack } from '../features/activities/ContentPack';
+import { createMatchingChoices } from '../domain/matching';
 import { Text } from '../components/AppText';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { Header, Screen, BigButton, WrongAnswerMessage } from '../components/ui';
-import { animals } from '../data/content';
-import { createMatchingRounds, shuffled } from '../data/playActivities';
+import { createMatchingRounds } from '../data/playActivities';
 import { useAppStore } from '../store/useAppStore';
 import { translateLearningWord, translateText } from '../localization';
 import { speak } from '../services/audio';
@@ -13,10 +14,10 @@ import { AnimalIllustration } from '../components/AnimalIllustration';
 import { playUiSound } from '../services/uiSoundEvents';
 import { VisualAsset } from '../components/visualAssets';
 
-export default function Matching() {
+function Matching({ fullContent }: { fullContent: boolean }) {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
-  const [rounds, setRounds] = useState(() => createMatchingRounds());
+  const [rounds, setRounds] = useState(() => createMatchingRounds(undefined, fullContent));
   const [roundIndex, setRoundIndex] = useState(0);
   const [selected, setSelected] = useState('');
   const [matched, setMatched] = useState(false);
@@ -33,12 +34,10 @@ export default function Matching() {
   const introPrompt = isUrdu
     ? `اندازہ لگائیں، حرف ${targetLetter} سے کس جانور کا نام شروع ہوتا ہے؟`
     : `Can you guess which animal starts with ${targetLetter}?`;
-  const choices = useMemo(() => {
-    const labelFor = (item: typeof animal) => isUrdu ? translateLearningWord(item.name, state.language) : item.name;
-    const distractors = shuffled(animals.filter(item => item.name !== animal.name && labelFor(item)[0] !== targetLetter)).slice(0, 3);
-    return shuffled([animal, ...distractors])
-      .map(item => ({ id: item.name, name: item.name, label: labelFor(item), emoji: item.emoji }));
-  }, [animal, isUrdu, state.language, targetLetter]);
+  const choices = useMemo(
+    () => createMatchingChoices(animal.name, targetLetter, state.language, fullContent),
+    [animal.name, targetLetter, state.language, fullContent],
+  );
   const answerId = animal.name;
 
   useEffect(() => {
@@ -68,7 +67,7 @@ export default function Matching() {
     if (!matched || advanceLock.current) return;
     advanceLock.current = true;
     if (roundIndex + 1 >= rounds.length) {
-      setRounds(createMatchingRounds(animal.name));
+      setRounds(createMatchingRounds(animal.name, fullContent));
       setRoundIndex(0);
     } else {
       setRoundIndex(index => index + 1);
@@ -78,7 +77,7 @@ export default function Matching() {
     answerLock.current = false;
   }
 
-  return <Screen><Header title="Match the Friend" />
+  return <>
     <View style={{ width: '100%', flexDirection: landscape ? 'row' : 'column', justifyContent: 'space-between', alignItems: 'stretch', gap: 14 }}>
     <View style={{ width: landscape ? '30%' : '100%', gap: 8 }}>
       <View style={{ width: '100%', padding: 14, alignItems: 'center', justifyContent: 'center', flex: landscape ? 1 : undefined, backgroundColor: '#E8E1FF', borderRadius: 28, gap: 4 }}>
@@ -96,5 +95,9 @@ export default function Matching() {
     </View>
     <WrongAnswerMessage message={message} />
     {matched && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><VisualAsset emoji="⭐" size={26} /><Text style={{ fontSize: 24 }}>Well matched!</Text><VisualAsset emoji="⭐" size={26} /></View><BigButton label="Next match" emoji="➡️" attention onPress={advanceMatch} /></Animated.View>}
-  </Screen>;
+  </>;
+}
+
+export default function ActivityRoute() {
+  return <Screen><Header title="Match the Friend" /><ContentPack family="animals">{fullContent => <Matching fullContent={fullContent} />}</ContentPack></Screen>;
 }

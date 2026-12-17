@@ -1,20 +1,20 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Svg from 'react-native-svg';
+import Svg, { G } from 'react-native-svg';
 import { Text } from '../../components/AppText';
 import { BigButton, BottomSheet } from '../../components/ui';
 import { useDrawingExport } from '../../hooks/useDrawingExport';
 import { useAppStore } from '../../store/useAppStore';
 import { translateText } from '../../localization';
 import { colors, radius, space } from '../../theme/tokens';
-import { DrawingMarks, FriendGuide } from './FriendGuide';
-import type { DrawingFriend } from './friends';
+import { DrawingBackdrop, DrawingMarks, FriendGuide } from './FriendGuide';
+import type { DrawingBackgroundId, DrawingFriend } from './friends';
 import type { DrawingStroke } from '../../hooks/useDrawing';
 import { drawingControlStyles as controlStyles } from './controlStyles';
 
-type Props = { friend: DrawingFriend | null; letter?: string; strokes: DrawingStroke[]; sourceSize: { width: number; height: number }; onClose: () => void };
+type Props = { background?: DrawingBackgroundId; friend: DrawingFriend | null; letter?: string; strokes: DrawingStroke[]; sourceSize: { width: number; height: number }; onClose: () => void };
 
-export function DrawingShareSheet({ friend, letter, strokes, sourceSize, onClose }: Props) {
+export function DrawingShareSheet({ background = 'paper', friend, letter, strokes, sourceSize, onClose }: Props) {
   const language = useAppStore(state => state.language);
   const sharing = useDrawingExport(language);
   return <BottomSheet visible title="Share Drawing" onClose={() => { if (!sharing.busy) onClose(); }}>
@@ -26,8 +26,8 @@ export function DrawingShareSheet({ friend, letter, strokes, sourceSize, onClose
           <Text style={styles.name}>{friend?.name ?? 'Free Drawing'}</Text>
         </View>
         <View style={[styles.picture, !friend && { aspectRatio: sourceSize.width / sourceSize.height }]}>
-          {friend ? <FriendGuide friend={friend} activeArea={-1} strokes={strokes} />
-            : <Svg width="100%" height="100%" viewBox={`0 0 ${sourceSize.width} ${sourceSize.height}`}><DrawingMarks strokes={strokes} width={sourceSize.width} height={sourceSize.height} /></Svg>}
+          {friend ? <FriendGuide friend={friend} activeArea={-1} strokes={strokes} background={background} />
+            : <Svg width="100%" height="100%" viewBox={`0 0 ${sourceSize.width} ${sourceSize.height}`}><G scaleX={sourceSize.width / 320} scaleY={sourceSize.height / 300}><DrawingBackdrop background={background} /></G><DrawingMarks strokes={strokes} width={sourceSize.width} height={sourceSize.height} /></Svg>}
         </View>
         <Text style={styles.brand}>Made with ABC Friends</Text>
       </View>

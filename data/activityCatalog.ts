@@ -1,5 +1,3 @@
-import { requiresPremiumActivity } from "../domain/activityAccess";
-
 export type Activity = {
   id: string;
   title: string;
@@ -7,7 +5,6 @@ export type Activity = {
   emoji: string;
   color: string;
   route: string;
-  premium?: boolean;
 };
 
 // Stable IDs and reward keys keep existing local progress and remote features usable.
@@ -174,10 +171,7 @@ const libraryActivities: Activity[] = [
   },
 ];
 
-export const activities: Activity[] = libraryActivities.map((activity) => ({
-  ...activity,
-  premium: requiresPremiumActivity(activity.route),
-}));
+export const activities: Activity[] = libraryActivities;
 
 export const dailyActivity: Activity = {
   id: "adventure",
@@ -237,7 +231,7 @@ export const activityCategories = [
   },
   {
     id: "stories",
-    title: "Stories & Feelings",
+    title: "Stories",
     subtitle: "Go on a story adventure together",
     emoji: "📚",
     color: "#E2F2CB",

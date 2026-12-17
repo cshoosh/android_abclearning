@@ -113,3 +113,16 @@ test('localizes the progress accessibility label and releases its subscription',
   await renderer.act(async () => { tree!.unmount(); tree = undefined; });
   expect(mockRemoveProgressListener).toHaveBeenCalledTimes(1);
 });
+
+
+test.each(['Split Install Error(-15): APP_NOT_OWNED', 'Play delivery error -15'])(
+  'explains Play ownership failures (%s) without suggesting a network retry', async message => {
+    mockGame.isInstalled.mockResolvedValue(false);
+    mockGame.prepare.mockRejectedValue(new Error(message));
+    await mount();
+    expect(tree!.root.findByProps({ children: 'Ask a grown-up to install ABC Friends from Google Play to open this game.' })).toBeTruthy();
+    expect(() => tree!.root.findByProps({ label: 'Try again' })).toThrow();
+    expect(tree!.root.findByProps({ label: 'Back' })).toBeTruthy();
+    expect(mockGame.open).not.toHaveBeenCalled();
+  },
+);

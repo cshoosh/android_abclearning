@@ -1,3 +1,4 @@
+import { FREE_ANIMAL_COUNT } from '../domain/contentAccess';
 import { activityAnalytics } from '../services/analytics';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -16,7 +17,7 @@ export default function Stickers() {
   const { stickers, stars, premium, language } = useAppStore();
   const [selectedAnimal, setSelectedAnimal] = useState<(typeof animals)[number] | null>(null);
   const alphabet = getLearningLetters(language);
-  const visibleAnimals = animals.slice(0, premium ? 26 : 6);
+  const visibleAnimals = animals.slice(0, premium ? animals.length : FREE_ANIMAL_COUNT);
   const earnedCount = visibleAnimals.filter(animal => stickers.includes(animal.name)).length;
   const progress = visibleAnimals.length ? Math.round((earnedCount / visibleAnimals.length) * 100) : 0;
 

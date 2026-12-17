@@ -1,35 +1,20 @@
 import { basicMetrics } from '../metrics';
 import * as FileSystem from 'expo-file-system/legacy';
 
-export type StoryId = 'star' | 'shell' | 'picnic';
-export type StoryLocale = 'en' | 'ur' | 'ko' | 'ar';
-export type StoryCopy = Record<StoryLocale, string>;
-
-export type StoryPackContent = {
-  version: number;
-  stories: Array<{
-    id: StoryId;
-    character: string;
-    title: StoryCopy;
-    mission: StoryCopy;
-    intro: StoryCopy;
-    challenge: StoryCopy;
-    cluePrompt?: StoryCopy;
-    clueWord: string;
-    endings: Array<{ id: 'share' | 'tree'; title: StoryCopy; text: StoryCopy }>;
-  }>;
-};
+import { isStoryContent, type StoryId, type StoryPackContent } from '../../domain/storyQuest';
+export type { StoryId, StoryCopy, StoryPackContent } from '../../domain/storyQuest';
 
 type StoryPackManifest = {
   version: number;
   content: string;
-  stories: Record<StoryId, { media: { scene: string; routeOne?: string; routeTwo?: string; music: string } }>;
+  stories: Partial<Record<StoryId, { media: { scene: string; routeOne?: string; routeTwo?: string; music: string } }>>;
 };
 
 const PACK_BASE = process.env.EXPO_PUBLIC_STORY_PACK_BASE_URL ?? 'https://abc-friends-public.web.app/story-packs/v1';
+const CONTENT_BASE = process.env.EXPO_PUBLIC_STORY_CONTENT_BASE_URL ?? 'https://abc-friends-public.web.app/story-packs/v2';
 const root = `${FileSystem.documentDirectory}story-packs/`;
 const cachedManifestPath = `${root}manifest.json`;
-const cachedContentPath = `${root}stories.json`;
+const cachedContentPath = `${root}stories-v2.json`;
 
 async function ensureRoot() {
   await FileSystem.makeDirectoryAsync(root, { intermediates: true });
@@ -53,16 +38,15 @@ async function fetchJson<T>(url: string): Promise<T> {
 }
 
 export async function loadStoryContent(fallback: StoryPackContent): Promise<StoryPackContent> {
-  await ensureRoot();
+  try { await ensureRoot(); } catch { return fallback; }
   const cached = await readJson<StoryPackContent>(cachedContentPath);
-  const usableCached = cached && cached.version >= fallback.version ? cached : null;
+  const usableCached = isStoryContent(cached) && cached.version >= fallback.version ? cached : null;
   try {
-    const manifest = await fetchJson<StoryPackManifest>(`${PACK_BASE}/manifest.json`);
-    const remote = await fetchJson<StoryPackContent>(`${PACK_BASE}/${manifest.content}`);
-    if (remote.version !== manifest.version || !Array.isArray(remote.stories)) throw new Error('Invalid story bundle');
+    const manifest = await fetchJson<StoryPackManifest>(`${CONTENT_BASE}/manifest.json`);
+    const remote = await fetchJson<StoryPackContent>(`${CONTENT_BASE}/${manifest.content}`);
+    if (!isStoryContent(remote) || remote.version !== manifest.version) throw new Error('Invalid story bundle');
     if (remote.version < fallback.version) return usableCached ?? fallback;
     await FileSystem.writeAsStringAsync(cachedContentPath, JSON.stringify(remote));
-    await FileSystem.writeAsStringAsync(cachedManifestPath, JSON.stringify(manifest));
     return remote;
   } catch {
     return usableCached ?? fallback;

@@ -47,7 +47,7 @@ export default function Home() {
       <View style={{ width: landscape ? '60%' : '100%', gap: 14 }}>
         {(!state.premium || __DEV__) && <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${translateText('Unlock every activity', state.language)}. ${translateText('Ask a grown-up to open the Parent area.', state.language)}`}
+          accessibilityLabel={`${translateText('More to play', state.language)}. ${translateText('Ask a grown-up to open the Parent area.', state.language)}`}
           onPress={() => { activityAnalytics.locked(); router.push('/parent-gate?next=premium'); }}
           style={({ pressed }) => ({
             width: '100%',
@@ -72,7 +72,7 @@ export default function Home() {
         >
           <View style={{ width: 54, height: 54, borderRadius: 18, backgroundColor: colors.yellow, alignItems: 'center', justifyContent: 'center' }}><VisualAsset emoji="💎" size={34} /></View>
           <View style={{ flex: 1, gap: 3 }}>
-            <Text style={{ color: '#FFFFFF', fontSize: 17, fontWeight: '900' }}>{translateText('Unlock every activity', state.language)}</Text>
+            <Text style={{ color: '#FFFFFF', fontSize: 17, fontWeight: '900' }}>{translateText('More to play', state.language)}</Text>
             <Text style={{ color: '#D5E4EB', fontSize: 12, fontWeight: '700' }}>{translateText('Ask a grown-up to open the Parent area.', state.language)}</Text>
           </View>
           <View style={{ width: 36, height: 36, borderRadius: 14, backgroundColor: colors.yellow, alignItems: 'center', justifyContent: 'center' }}>

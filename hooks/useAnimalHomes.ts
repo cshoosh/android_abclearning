@@ -5,9 +5,9 @@ import { speak } from '../services/audio';
 import { activityAnalytics } from '../services/analytics';
 import { useAppStore } from '../store/useAppStore';
 
-export function useAnimalHomes() {
+export function useAnimalHomes(fullContent = true) {
   const state = useAppStore();
-  const [rounds, setRounds] = useState(() => createAnimalHomeRounds());
+  const [rounds, setRounds] = useState(() => createAnimalHomeRounds(undefined, fullContent));
   const [index, setIndex] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [hint, setHint] = useState(0);
@@ -45,7 +45,7 @@ export function useAnimalHomes() {
 
   function startAgain() {
     answerLocked.current = false;
-    setRounds(createAnimalHomeRounds(round.animal));
+    setRounds(createAnimalHomeRounds(round.animal, fullContent));
     setIndex(0);
     setAnswered(false);
     setHint(0);

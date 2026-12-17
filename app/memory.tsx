@@ -1,9 +1,9 @@
-import { ActivityAccessGate } from '../features/activities/ActivityAccessGate';
+import { ContentPack } from '../features/activities/ContentPack';
 import { Text } from '../components/AppText';
 import React, { useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { BigButton, Header, Screen, WrongAnswerMessage } from '../components/ui';
-import { memoryAnimals } from '../data/playActivities';
+import { createMemoryDeck, type MemoryCard } from '../domain/memory';
 import { useAppStore } from '../store/useAppStore';
 import { speak } from '../services/audio';
 import { playUiSound } from '../services/uiSoundEvents';
@@ -14,31 +14,12 @@ import { AnimalSoundPlayback } from '../components/AnimalSoundPlayback';
 import { AnimalIllustration } from '../components/AnimalIllustration';
 import { VisualAsset } from '../components/visualAssets';
 
-type MemoryCard = { id: string; pair: string; name: string; emoji: string };
-const PAIR_COUNTS = [2, 3, 4] as const;
-
-function createDeck(round: number): MemoryCard[] {
-  const pairCount = PAIR_COUNTS[round % PAIR_COUNTS.length];
-  const chosen = Array.from({ length: pairCount }, (_, index) => memoryAnimals[(round * 3 + index) % memoryAnimals.length]);
-  const deck = chosen.flatMap((animal, index) => [0, 1].map(copy => ({
-    id: `${round}-${index}-${copy}`,
-    pair: `${round}-${index}`,
-    name: animal.name,
-    emoji: animal.emoji,
-  })));
-  for (let index = deck.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [deck[index], deck[other]] = [deck[other], deck[index]];
-  }
-  return deck;
-}
-
-function Memory() {
+function Memory({ fullContent }: { fullContent: boolean }) {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const state = useAppStore();
   const [round, setRound] = useState(0);
-  const [deck, setDeck] = useState(() => createDeck(0));
+  const [deck, setDeck] = useState(() => createMemoryDeck(0, fullContent));
   const [open, setOpen] = useState<string[]>([]);
   const [matched, setMatched] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
@@ -73,7 +54,7 @@ function Memory() {
   function playAgain() {
     const nextRound = round + 1;
     setRound(nextRound);
-    setDeck(createDeck(nextRound));
+    setDeck(createMemoryDeck(nextRound, fullContent));
     setOpen([]);
     setMatched([]);
     setFinished(false);
@@ -81,8 +62,7 @@ function Memory() {
   }
 
   return (
-    <Screen>
-      <Header title="Memory Match" />
+    <>
       <Text style={{ fontSize: 17, fontWeight: '900', color: '#5A7483', textAlign: 'center' }}>Find two of the same animal!</Text>
       <View style={{ width: '100%', padding: 13, borderRadius: 22, backgroundColor: '#FFF0C8', flexDirection: 'row', justifyContent: 'space-between' }}>
         <Text style={{ fontWeight: '900', color: '#244968' }}>Animal pairs</Text>
@@ -110,10 +90,10 @@ function Memory() {
       {soundRequest && <AnimalSoundPlayback key={soundRequest.key} animalName={soundRequest.animalName} enabled={state.effects} maxDurationMs={1400} />}
       {finished && <Animated.View entering={BounceIn.duration(280)} style={{ alignItems: 'center', gap: 12 }}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 23, fontWeight: '900', color: '#41885B' }}>You found every friend!</Text><VisualAsset emoji="⭐" size={26} /></View><BigButton label="Meet new animals" emoji="➡️" attention onPress={playAgain} /></Animated.View>}
       <Text style={{ color: '#607B89', textAlign: 'center', fontWeight: '700' }}>Take turns with a grown-up: “What do you think is under this card?”</Text>
-    </Screen>
+    </>
   );
 }
 
 export default function ActivityRoute() {
-  return <ActivityAccessGate route="/memory"><Memory /></ActivityAccessGate>;
+  return <Screen><Header title="Memory Match" /><ContentPack family="memory">{fullContent => <Memory fullContent={fullContent} />}</ContentPack></Screen>;
 }

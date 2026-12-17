@@ -1,5 +1,3 @@
-import { requiresPremiumActivity } from "../../domain/activityAccess";
-import { useAppStore } from "../../store/useAppStore";
 import { View, StyleSheet } from "react-native";
 import { router } from "expo-router";
 import { Pill } from "../../components/ui";
@@ -29,14 +27,12 @@ export function ActivityModes({
   group: ActivityModeGroup;
   route: string;
 }) {
-  const premium = useAppStore((state) => state.premium);
   return (
     <View style={styles.modes}>
       {modeGroups[group].map((mode) => (
         <Pill
           key={mode.route}
           label={mode.title}
-          locked={requiresPremiumActivity(mode.route) && !premium}
           active={mode.route === route}
           onPress={
             mode.route === route

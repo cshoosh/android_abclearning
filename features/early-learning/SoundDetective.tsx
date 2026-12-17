@@ -14,8 +14,8 @@ import { useSoundDetective } from "../../hooks/useEarlyLearning";
 import type { AppLanguage } from "../../localization";
 import { colors } from "../../theme/tokens";
 
-export function SoundDetective({ language }: { language: AppLanguage }) {
-  const game = useSoundDetective(language);
+export function SoundDetective({ language, fullContent }: { language: AppLanguage; fullContent: boolean }) {
+  const game = useSoundDetective(language, fullContent);
   return (
     <>
       <SessionProgress index={game.index} language={language} />

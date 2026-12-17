@@ -2,7 +2,7 @@
   "expo": {
     "name": "ABC Friends",
     "slug": "abc-friends",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "orientation": "default",
     "scheme": "abckids",
     "icon": "./assets/icon.png",
@@ -21,11 +21,12 @@
     },
     "android": {
       "package": "com.abckids.learning",
+      "icon": "./assets/android-icon.png",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 31,
+      "versionCode": 32,
       "adaptiveIcon": {
         "backgroundColor": "#29B9F2",
-        "foregroundImage": "./assets/android-icon-foreground.png"
+        "foregroundImage": "./assets/android-icon-foreground-safe.png"
       },
       "predictiveBackGestureEnabled": false,
       "blockedPermissions": [

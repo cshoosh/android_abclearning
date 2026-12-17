@@ -1,3 +1,5 @@
+import { SortingBasket } from "../../components/learning/SortingBasket";
+import { ContentPack } from "../activities/ContentPack";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text } from "../../components/AppText";
@@ -11,7 +13,6 @@ import {
   learningStyles,
 } from "../../components/learning/LearningUI";
 import {
-  pieceCountMessage,
   tokenId,
   tokenLabel,
 } from "../../domain/earlyLearning";
@@ -36,32 +37,32 @@ export function SortPattern({ language }: { language: AppLanguage }) {
         />
       </View>
       {mode === "sort" ? (
-        <Sorting key={`sort-${language}`} />
+        <ContentPack key={`sort-${language}`} family="sorting">{fullContent => <Sorting fullContent={fullContent} />}</ContentPack>
       ) : (
-        <Patterns key={`pattern-${language}`} />
+        <ContentPack key={`pattern-${language}`} family="patterns">{fullContent => <Patterns fullContent={fullContent} />}</ContentPack>
       )}
     </>
   );
 }
-function Sorting() {
-  const game = useSorting();
+function Sorting({ fullContent }: { fullContent: boolean }) {
+  const game = useSorting(fullContent);
   const piece = game.round.pieces[game.pieceIndex];
   return (
     <>
       <SessionProgress index={game.index} language={game.language} />
       <LearningPanel accent="#E5DDF9">
         <Text style={learningStyles.title}>
-          {game.round.dimension === "color" ? "Sort by color" : "Sort by shape"}
+          {game.round.dimension === "color" ? "Match the color" : "Match the shape"}
         </Text>
         <View
           accessible
           accessibilityLabel={translateText(tokenLabel(piece), game.language)}
-          style={styles.piece}
+          style={[styles.piece, (game.placing !== null || game.answered) && styles.placedPiece]}
         >
           <TokenPicture token={piece} size={76} />
         </View>
         <Text style={learningStyles.caption}>
-          Tap the basket for this piece.
+          {game.round.dimension === "color" ? "Tap the basket with the same color." : "Tap the basket with the same shape."}
         </Text>
         <Text style={learningStyles.progress}>
           {translateText(
@@ -70,25 +71,12 @@ function Sorting() {
           )}
         </Text>
       </LearningPanel>
-      <View style={learningStyles.grid}>
+      <View style={styles.baskets}>
         {game.round.bins.map((bin) => (
-          <View key={bin.id} style={learningStyles.cell}>
-            <LearningChoice
-              label={`Put the piece in ${bin.label}`}
-              language={game.language}
-              disabled={game.answered}
-              onPress={() => game.choose(bin.id)}
-            >
-              <TokenPicture token={bin.token} size={52} />
-              <Text style={learningStyles.caption}>{bin.label}</Text>
-              <Text style={learningStyles.progress}>
-                {translateText(
-                  pieceCountMessage(game.counts[bin.id] ?? 0),
-                  game.language,
-                )}
-              </Text>
-            </LearningChoice>
-          </View>
+          <SortingBasket key={bin.id} bin={bin} language={game.language}
+            pieces={game.sortedPieces.filter(piece => piece[game.round.dimension] === bin.id)}
+            selected={game.placing === bin.id} disabled={game.answered || game.placing !== null}
+            onPress={() => game.choose(bin.id)} />
         ))}
       </View>
       <LearningFeedback {...game} success="Everything is in its place!" />
@@ -98,8 +86,8 @@ function Sorting() {
     </>
   );
 }
-function Patterns() {
-  const game = usePatterns();
+function Patterns({ fullContent }: { fullContent: boolean }) {
+  const game = usePatterns(fullContent);
   return (
     <>
       <SessionProgress index={game.index} language={game.language} />
@@ -157,6 +145,8 @@ function Patterns() {
   );
 }
 const styles = StyleSheet.create({
+  baskets: { width: '100%', maxWidth: 800, flexDirection: 'row', gap: space.xs, alignItems: 'stretch' },
+  placedPiece: { opacity: 0.2 },
   tabs: {
     flexDirection: "row",
     flexWrap: "wrap",

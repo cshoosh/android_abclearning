@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { type GestureResponderEvent, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import Svg from 'react-native-svg';
+import Svg, { G } from 'react-native-svg';
+import { useContentPack } from '../../hooks/useContentPack';
 import { Text } from '../../components/AppText';
 import { BigButton, Header, Pill, Screen } from '../../components/ui';
 import { useFriendDrawing } from '../../hooks/useFriendDrawing';
 import { translateText } from '../../localization';
 import { useAppStore } from '../../store/useAppStore';
 import { colors, radius, space } from '../../theme/tokens';
+import { VisualAsset } from '../../components/visualAssets';
 import { AnimalIllustration } from '../../components/AnimalIllustration';
 import { speak } from '../../services/audio';
-import { drawingFriends, getDrawingLetter, type DrawingFriend } from './friends';
-import { DrawingMarks, FriendGuide } from './FriendGuide';
+import { canDrawFriend, drawingBackgrounds, drawingFriends, getDrawingLetter, type DrawingBackgroundId, type DrawingFriend } from './friends';
+import { DrawingBackdrop, DrawingMarks, FriendGuide } from './FriendGuide';
 import { guidedPoint } from './guidedAreas';
 import { DrawingShareSheet } from './DrawingShareSheet';
 import { drawingControlStyles as controlStyles } from './controlStyles';
@@ -23,7 +25,9 @@ const palette = [
   { label: 'Purple', color: '#8454C4' },
   { label: 'Pink', color: '#D34691' },
 ];
-export default function DrawingActivity() {
+function DrawingCanvas() {
+  const membership = useContentPack();
+  const [background, setBackground] = useState<DrawingBackgroundId>('paper');
   const language = useAppStore(state => state.language);
   const voice = useAppStore(state => state.voice);
   const [friend, setFriend] = useState<DrawingFriend | null>(drawingFriends[0]);
@@ -35,6 +39,7 @@ export default function DrawingActivity() {
   const landscape = width > height;
   const paletteColumns = landscape || width < 370 ? 3 : 6;
   function selectFriend(next: DrawingFriend | null) {
+    if (next && !canDrawFriend(next, membership.premium)) { membership.selectFull(); return; }
     if (next?.name === friend?.name) return;
     drawing.clear();
     setFriend(next);
@@ -48,15 +53,19 @@ export default function DrawingActivity() {
   }
   const controls = <ScrollView style={[styles.controls, landscape && styles.landscapeControls]} contentContainerStyle={styles.tools}>
     <View style={controlStyles.column}>
-    <View style={styles.friendChoices}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.friendScroll} contentContainerStyle={styles.friendChoices}>
       {drawingFriends.map(item => <Pressable key={item.name} accessibilityRole="button"
         accessibilityLabel={translateText(item.name, language)}
-        accessibilityState={{ selected: friend?.name === item.name }}
+        accessibilityHint={item.premium && !membership.premium ? translateText('Ask a grown-up to open more.', language) : undefined}
+        accessibilityState={{ selected: friend?.name === item.name, disabled: item.premium && !membership.premium && membership.restoring }}
+        disabled={item.premium && !membership.premium && membership.restoring}
         onPress={() => selectFriend(item)} style={[styles.friend, friend?.name === item.name && styles.activeFriend]}>
         <View style={styles.friendPortrait}><AnimalIllustration name={item.name} emoji={item.emoji} size={36} /></View>
         <Text style={styles.friendName}>{item.name}</Text>
+        {item.premium && !membership.premium && <View pointerEvents="none" accessible={false} style={styles.friendLock}><VisualAsset emoji="🔒" size={18} /></View>}
       </Pressable>)}
-    </View>
+    </ScrollView>
+    <View style={styles.backgrounds}>{drawingBackgrounds.map(item => <Pill key={item.id} label={item.title} locked={item.premium && !membership.premium} active={background === item.id} onPress={() => { if (item.premium && !membership.premium) { membership.selectFull(); return; } setBackground(item.id); }} />)}</View>
     {friend && letter && <>
       <BigButton small style={controlStyles.fullButton} label="Hear letter and friend" emoji="🔊" color={colors.green}
         onPress={() => speak(`Draw ${friend.name} and learn ${letter.upper}!`, voice, language)} />
@@ -95,13 +104,13 @@ export default function DrawingActivity() {
         onResponderRelease={drawing.end} onResponderTerminate={drawing.end}
         style={[styles.canvas, landscape && styles.landscapeCanvas]}>
         <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          {friend ? <FriendGuide friend={friend} activeArea={drawing.areaIndex} strokes={drawing.strokes} />
-            : <Svg width="100%" height="100%"><DrawingMarks strokes={drawing.strokes} width={size.width} height={size.height} /></Svg>}
+          {friend ? <FriendGuide friend={friend} activeArea={drawing.areaIndex} strokes={drawing.strokes} background={background} />
+            : <Svg width="100%" height="100%"><G scaleX={size.width / 320} scaleY={size.height / 300}><DrawingBackdrop background={background} /></G><DrawingMarks strokes={drawing.strokes} width={size.width} height={size.height} /></Svg>}
         </View>
       </View>
       {controls}
     </View>
-    {sharing && <DrawingShareSheet friend={friend} letter={letter?.upper} strokes={drawing.strokes} sourceSize={size} onClose={() => setSharing(false)} />}
+    {sharing && <DrawingShareSheet background={background} friend={friend} letter={letter?.upper} strokes={drawing.strokes} sourceSize={size} onClose={() => setSharing(false)} />}
   </Screen>;
 }
 
@@ -112,8 +121,11 @@ const styles = StyleSheet.create({
   canvas: { flex: 1, minHeight: 260, backgroundColor: colors.white, borderColor: colors.line, borderWidth: 3, borderRadius: radius.lg, overflow: 'hidden' },
   landscapeCanvas: { minHeight: 140 },
   learningLetter: { color: colors.ink, fontSize: 48, fontWeight: '900', textAlign: 'center' },
-  friendChoices: { width: '100%', flexDirection: 'row', alignItems: 'stretch', gap: space.sm },
-  friend: { flex: 1, minWidth: 0, minHeight: 78, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white, borderWidth: 2, borderColor: colors.line, borderRadius: radius.md, padding: space.xs },
+  backgrounds: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  friendScroll: { width: '100%', flexGrow: 0 },
+  friendChoices: { flexDirection: 'row', alignItems: 'stretch', gap: space.sm },
+  friend: { width: 92, minHeight: 78, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.white, borderWidth: 2, borderColor: colors.line, borderRadius: radius.md, padding: space.xs },
+  friendLock: { position: 'absolute', top: 4, right: 4, width: 26, height: 26, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cream, borderWidth: 1, borderColor: colors.yellow },
   friendPortrait: { height: 48, alignItems: 'center', justifyContent: 'center' },
   activeFriend: { borderColor: colors.ink, backgroundColor: colors.cream },
   friendName: { fontSize: 12, color: colors.ink, fontWeight: '800', textAlign: 'center' },
@@ -126,3 +138,9 @@ const styles = StyleSheet.create({
   selected: { borderColor: colors.yellow },
   check: { color: colors.white, fontSize: 24, fontWeight: '900' },
 });
+
+export default function DrawingActivity() {
+  const premium = useAppStore(state => state.premium);
+  const language = useAppStore(state => state.language);
+  return <DrawingCanvas key={`${premium}-${language}`} />;
+}

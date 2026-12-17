@@ -1,17 +1,24 @@
-import { premiumActivityTitles, freeLearningCopy } from './accessComparison';
-import { activities } from '../../data/activityCatalog';
-import { miniGames } from '../../domain/miniGames';
-import { requiresPremiumActivity } from '../../domain/activityAccess';
+import { freeLearningCopy, premiumExtrasCopy } from './accessComparison';
+import { contentPacks } from '../../domain/contentAccess';
 
-test('parents see every gated library activity and extra practice mode exactly once', () => {
-  expect(premiumActivityTitles).toHaveLength(9);
-  expect(new Set(premiumActivityTitles).size).toBe(premiumActivityTitles.length);
-  for (const activity of activities.filter(activity => requiresPremiumActivity(activity.route))) {
-    expect(premiumActivityTitles).toContain(activity.title);
+test('parents see the same starter limits used by in-activity pack selectors', () => {
+  for (const activity of Object.values(contentPacks)) {
+    expect(freeLearningCopy).toContain(activity.freeSummary);
+    expect(premiumExtrasCopy).toContain(activity.premiumSummary);
   }
-  for (const game of miniGames.filter(game => game.premium && game.id !== 'animal-puzzle')) {
-    expect(premiumActivityTitles).toContain(game.title);
+  expect(freeLearningCopy).toContain('3 stories, Daily Adventure and celebrations');
+  expect(freeLearningCopy).toContain('Draw freely or color 3 animal friends');
+  expect(premiumExtrasCopy).not.toContain('Story Quest');
+});
+
+test('visible activity and parent copy uses everyday words without internal learning terms', () => {
+  const copy = [
+    ...Object.values(contentPacks).flatMap(activity => Object.values(activity)),
+    ...freeLearningCopy,
+    ...premiumExtrasCopy,
+  ];
+  for (const text of copy) {
+    expect(text).not.toMatch(/\b(?:starter|packs?|library|families|AAB|ABB)\b|\bAB patterns\b/i);
   }
-  expect(premiumActivityTitles).not.toContain('Story Quest');
-  expect(freeLearningCopy).toContain('Daily Adventure, Story Quest and celebrations');
+  for (const text of freeLearningCopy) expect(text).not.toMatch(/\bPremium\b|\bunlock\b/i);
 });

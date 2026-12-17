@@ -72,7 +72,7 @@ test("sorting varies the irrelevant attribute and offers exactly one valid bin f
   for (let index = 0; index < 6; index++) {
     const round = createSortRound(index, () => 0.4);
     expect(round.dimension).toBe(index % 2 === 0 ? "color" : "shape");
-    expect(round.bins).toHaveLength(index < 2 ? 2 : 3);
+    expect(round.bins).toHaveLength(3);
     round.pieces.forEach((piece, index) => {
       expect(
         round.bins.filter((bin) => bin.id === correctSortBin(round, index)),
@@ -208,5 +208,67 @@ test.each(["ur", "ko", "ar"] as const)(
 test.each(['ur', 'ko', 'ar'] as const)('sound picture accessibility names preserve translated vocabulary in %s', language => {
   for (const word of soundWords) {
     expect(translateText(`Hear picture name: ${word.label}`, language)).toContain(translateText(word.label, language));
+  }
+});
+
+
+test('quantity plates use the same animal diets as Count & Feed', () => {
+  const { quantityFriends, plateCountMessage } = require('./earlyLearning');
+  const { createCountRounds } = require('../data/playActivities');
+  const feeding = createCountRounds(undefined, true);
+  for (const friend of quantityFriends) {
+    expect(friend.foodEmoji).toBe(feeding.find((round: { friend: string }) => round.friend === friend.name).foodEmoji);
+    for (const count of [1, 2, 10]) expect(plateCountMessage(friend.name, count)).not.toMatch(/apple/i);
+  }
+  expect(plateCountMessage('Lion', 1)).toBe('Lion has one piece of meat.');
+  expect(plateCountMessage('Rabbit', 2)).toBe('Rabbit has 2 carrots.');
+  expect(plateCountMessage('Elephant', 10)).toBe('Elephant has 10 leaves.');
+});
+
+
+test('starter sorting removes irrelevant shape and color distractions', () => {
+  const { createSortRound } = require('./earlyLearning');
+  for (const index of [0, 1, 2, 3]) {
+    const round = createSortRound(index, Math.random, false);
+    expect(round.bins).toHaveLength(2);
+    for (const piece of round.pieces) {
+      const bin = round.bins.find((bin: { id: string }) => bin.id === piece[round.dimension]);
+      expect(piece).toEqual(bin.token);
+    }
+  }
+});
+
+
+test('quantity modes choose distinct animals from a varied pool and keep the correct foods', () => {
+  const { createQuantityRound, createThreePlateRound, createEqualPlateRound, quantityFriends } = require('./earlyLearning');
+  const seen = new Set<string>();
+  for (let seed = 1; seed <= 30; seed++) {
+    let state = seed;
+    const random = () => { state = (state * 1664525 + 1013904223) >>> 0; return state / 4294967296; };
+    for (const [round, size] of [[createQuantityRound(0, random), 2], [createThreePlateRound(0, random), 3], [createEqualPlateRound(0, random), 2]] as const) {
+      expect(round.friends).toHaveLength(size);
+      expect(new Set(round.friends.map((friend: { name: string }) => friend.name)).size).toBe(size);
+      for (const friend of round.friends) {
+        seen.add(friend.name);
+        expect(quantityFriends).toContainEqual(friend);
+      }
+    }
+  }
+  expect(seen.size).toBe(6);
+});
+
+
+test('consecutive quantity rounds avoid repeating the same animal group even with identical random values', () => {
+  const { createQuantityRound, createThreePlateRound, createEqualPlateRound } = require('./earlyLearning');
+  const random = () => 0.999;
+  for (const generate of [
+    (previous?: ReturnType<typeof createQuantityRound>) => createQuantityRound(0, random, false, previous?.friends),
+    (previous?: ReturnType<typeof createThreePlateRound>) => createThreePlateRound(0, random, previous?.friends),
+    (previous?: ReturnType<typeof createEqualPlateRound>) => createEqualPlateRound(0, random, previous?.friends),
+  ]) {
+    const first = generate();
+    const next = generate(first);
+    const names = (round: { friends: { name: string }[] }) => round.friends.map(friend => friend.name).sort();
+    expect(names(next)).not.toEqual(names(first));
   }
 });

@@ -10,4 +10,8 @@ export const storybook = {
   ink: '#24304A', paper: '#FFF9E9', sky: '#A9E5F7', leaf: '#78C98F',
   sun: '#FFD66E', berry: '#F58F83', lilac: '#C8B5F2', outline: '#35445C',
   success: '#75C98E', retry: '#FFF0C7',
+  storyTiles: {
+    star: '#FFE39A', shell: '#BFE9FF', picnic: '#F9CAE0',
+    rescue: '#CDEAB0', ocean: '#D8CCFA', bedtime: '#FFD0AE',
+  },
 };

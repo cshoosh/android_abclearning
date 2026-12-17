@@ -1,3 +1,4 @@
+import { contentPool, FREE_LETTER_COUNT } from '../domain/contentAccess';
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   getLearningLetters,
@@ -10,7 +11,7 @@ import { useWrongAnswerFeedback } from "./useWrongAnswerFeedback";
 import { playUiSound } from "../services/uiSoundEvents";
 import { createFindLetterRound } from "../domain/findLetter";
 
-export function useLetterHunt() {
+export function useLetterHunt(fullContent?: boolean) {
   const [round, setRound] = useState(0);
   const [celebrating, setCelebrating] = useState(false);
   const locked = useRef(false);
@@ -20,9 +21,10 @@ export function useLetterHunt() {
     state.language,
   );
   const alphabet = getLearningLetters(state.language);
+  const expanded = state.premium && (fullContent ?? true);
   const available = useMemo(
-    () => (state.premium ? alphabet : alphabet.slice(0, 6)),
-    [alphabet, state.premium],
+    () => contentPool(alphabet, expanded, FREE_LETTER_COUNT),
+    [alphabet, expanded],
   );
   const [findRound, setFindRound] = useState(() =>
     createFindLetterRound(available),

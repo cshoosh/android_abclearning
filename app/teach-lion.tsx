@@ -200,9 +200,9 @@ export default function TeachTheLion() {
             <View style={{ paddingHorizontal: 21, paddingVertical: 12, borderRadius: 30, backgroundColor: '#FFF9E9', borderWidth: 3, borderColor: storybook.outline, transform: [{ rotate: '-2deg' }] }}>
               <Text style={{ fontSize: compact ? 28 : 34, fontWeight: '900', color: storybook.ink, textAlign: 'center' }}>{translateText('You taught Lion!', language)}</Text>
             </View>
-            <Text style={{ maxWidth: 340, fontSize: 17, lineHeight: 24, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>{translateText(premium ? 'Lion learned three letters because you helped. A new lesson pack is ready!' : 'Lion learned three letters because you helped. You can play these free lessons again.', language)}</Text>
+            <Text style={{ maxWidth: 340, fontSize: 17, lineHeight: 24, fontWeight: '800', color: storybook.ink, textAlign: 'center' }}>{translateText(premium ? 'You helped Lion learn 3 letters. Try some more!' : 'You helped Lion learn 3 letters. Play again!', language)}</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}><VisualAsset emoji="⭐" size={31} /><VisualAsset emoji="⭐" size={42} /><VisualAsset emoji="⭐" size={31} /></View>
-            <BigButton label={translateText(premium ? 'Try another lesson pack' : 'Play free lessons again', language)} emoji="🧑‍🏫" color="#FFD34F" onPress={replay} />
+            <BigButton label={translateText(premium ? 'Try more letters' : 'Play again', language)} emoji="🧑‍🏫" color="#FFD34F" onPress={replay} />
             {!premium && <BigButton label={translateText('Unlock 6 more lessons', language)} emoji="🔒" color="#FFF9E9" onPress={() => { activityAnalytics.locked(); router.push('/parent-gate?next=premium'); }} />}
           </Animated.View>
         ) : (

@@ -138,7 +138,7 @@ export default function Premium() {
       {state.premium && !state.premiumTrialEndsAt ? (
         <>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ fontSize: 18, fontWeight: '900', color: '#4D9865', textAlign: 'center' }}>Premium is unlocked</Text><VisualAsset emoji="⭐" size={23} /></View>
-          <Text style={{ fontSize: 13, color: '#687B89', textAlign: 'center' }}>{state.reviewerPremium ? 'Reviewer access is verified for this device.' : 'This Google Play account has access to the full learning library.'}</Text>
+          <Text style={{ fontSize: 13, color: '#687B89', textAlign: 'center' }}>{state.reviewerPremium ? 'Reviewer access is verified for this device.' : 'All letters, animals and sounds are ready to play.'}</Text>
         </>
       ) : (
         <>

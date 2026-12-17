@@ -1,3 +1,4 @@
+import { FREE_LETTER_COUNT } from '../domain/contentAccess';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
@@ -21,7 +22,7 @@ export default function Progress() {
   const exploredCount = progress.viewedLetters.filter(key => belongsToLanguage(key) && exploredKeys.has(key)).length;
   const tracedCount = progress.tracedLetters.filter(belongsToLanguage).length;
   const weekly = getWeeklyActivitySummary(progress.activityHistory, Date.now());
-  const availableLetters = progress.premium ? letters : letters.slice(0, 6);
+  const availableLetters = progress.premium ? letters : letters.slice(0, FREE_LETTER_COUNT);
   const practiceLetter = getSuggestedPracticeLetter(availableLetters, progress.viewedLetters, progress.tracedLetters, progress.language === 'ur' ? 'ur' : 'en');
   const isUrdu = progress.language === 'ur';
   const stats = [

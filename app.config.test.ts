@@ -1,6 +1,28 @@
 const configure = require('./app.config');
 const savedNodeEnvironment = process.env.NODE_ENV;
 const savedAppEnvironment = process.env.APP_ENV;
+
+it('keeps Android launcher artwork inside the adaptive circular safe zone', () => {
+  const fs = require('node:fs');
+  const { PNG } = require('pngjs');
+  const config = require('./app.json').expo;
+  const image = PNG.sync.read(fs.readFileSync(config.android.adaptiveIcon.foregroundImage));
+  expect([image.width, image.height]).toEqual([1024, 1024]);
+  // Android reserves the outer region of its 108dp layers for masks and motion.
+  const safeRadius = image.width * 33 / 108;
+  let visiblePixels = 0;
+  let outsideSafeZone = 0;
+  for (let y = 0; y < image.height; y++) {
+    for (let x = 0; x < image.width; x++) {
+      if (image.data[(y * image.width + x) * 4 + 3] === 0) continue;
+      visiblePixels++;
+      if (Math.hypot(x - image.width / 2, y - image.height / 2) > safeRadius) outsideSafeZone++;
+    }
+  }
+  expect(visiblePixels).toBeGreaterThan(100000);
+  expect(outsideSafeZone).toBe(0);
+});
+
 afterEach(() => {
   process.env.NODE_ENV = savedNodeEnvironment;
   if (savedAppEnvironment === undefined) delete process.env.APP_ENV; else process.env.APP_ENV = savedAppEnvironment;

@@ -1,3 +1,4 @@
+import { FREE_COLOR_COUNT, FREE_SHAPE_COUNT } from '../domain/contentAccess';
 import { ActivityModes } from '../features/activities/ActivityModes';
 import { activityAnalytics } from '../services/analytics';
 import { Text } from '../components/AppText';
@@ -44,7 +45,7 @@ export default function ColorsShapes() {
       </Text>
       <View style={{ width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 11 }}>
         {values.map((value, index) => {
-          const locked = !state.premium && index > 3;
+          const locked = !state.premium && index >= (mode === 'Colors' ? FREE_COLOR_COUNT : FREE_SHAPE_COUNT);
           return (
             <Pressable
               key={value.name}

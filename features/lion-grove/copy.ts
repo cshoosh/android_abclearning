@@ -8,6 +8,7 @@ export const groveCopy = {
   center: 'Center camera',
   download: 'Downloading Lion Grove…',
   downloadError: 'The jungle download didn’t finish. Check your connection and try again.',
+  storeRequired: 'Ask a grown-up to install ABC Friends from Google Play to open this game.',
   loading: 'Opening the jungle…',
   error: 'The jungle could not open on this device.',
   retry: 'Try again',

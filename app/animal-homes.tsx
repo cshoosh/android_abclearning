@@ -1,4 +1,4 @@
-import { ActivityAccessGate } from '../features/activities/ActivityAccessGate';
+import { ContentPack } from '../features/activities/ContentPack';
 import React, { useCallback, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
@@ -13,11 +13,11 @@ import { hasAnimalSound } from '../services/animalSounds';
 import { translateText } from '../localization';
 import { colors, space } from '../theme/tokens';
 
-function AnimalHomes() {
+function AnimalHomes({ fullContent }: { fullContent: boolean }) {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const state = useAppStore();
-  const game = useAnimalHomes();
+  const game = useAnimalHomes(fullContent);
   const { round, answered, finished, hint } = game;
   const [soundRequest, setSoundRequest] = useState<{ animalName: string; key: number } | null>(null);
   const soundKey = useRef(0);
@@ -28,8 +28,7 @@ function AnimalHomes() {
   const narration = answered ? `Hooray! ${round.animal} is home!` : hint > 0 ? 'Look! A little clue. Try this home.' : game.prompt;
 
   return (
-    <Screen>
-      <Header title="Animal Homes" />
+    <>
       <Text accessibilityLiveRegion="polite" style={styles.prompt}>{narration}</Text>
       <AnimalHomesPlayArea
         key={roundKey}
@@ -53,7 +52,7 @@ function AnimalHomes() {
         <BigButton label="Play again" emoji="🔁" attention onPress={game.startAgain} />
       </Animated.View>}
       {soundRequest && <AnimalSoundPlayback key={soundRequest.key} animalName={soundRequest.animalName} enabled={state.effects} />}
-    </Screen>
+    </>
   );
 }
 
@@ -64,5 +63,5 @@ const styles = StyleSheet.create({
 });
 
 export default function ActivityRoute() {
-  return <ActivityAccessGate route="/animal-homes"><AnimalHomes /></ActivityAccessGate>;
+  return <Screen><Header title="Animal Homes" /><ContentPack family="animals">{fullContent => <AnimalHomes fullContent={fullContent} />}</ContentPack></Screen>;
 }

@@ -1,5 +1,6 @@
 import { Header, Screen } from "../../components/ui";
-import { ActivityAccessGate } from "../activities/ActivityAccessGate";
+import { ContentPack } from "../activities/ContentPack";
+import { LaunchSplash } from "../../components/LaunchSplash";
 import { useAppStore } from "../../store/useAppStore";
 import { SoundDetective } from "./SoundDetective";
 import { SortPattern } from "./SortPattern";
@@ -16,19 +17,18 @@ export function EarlyLearningScreen({
 }: {
   activity: LearningActivityId;
 }) {
-  const { language } = useAppStore();
+  const { language, hydrated } = useAppStore();
+  if (!hydrated) return <LaunchSplash />;
   return (
-    <ActivityAccessGate route={`/${activity}`}>
-      <Screen>
-        <Header title={titles[activity]} />
-        {activity === "sound-detective" ? (
-          <SoundDetective key={language} language={language} />
-        ) : activity === "sort-pattern" ? (
-          <SortPattern key={language} language={language} />
-        ) : (
-          <MoreLessSame key={language} />
-        )}
-      </Screen>
-    </ActivityAccessGate>
+    <Screen>
+      <Header title={titles[activity]} />
+      {activity === "sound-detective" ? (
+        <ContentPack family="sounds">{fullContent => <SoundDetective language={language} fullContent={fullContent} />}</ContentPack>
+      ) : activity === "sort-pattern" ? (
+        <SortPattern key={language} language={language} />
+      ) : (
+        <MoreLessSame key={language} />
+      )}
+    </Screen>
   );
 }

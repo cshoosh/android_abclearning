@@ -1,3 +1,4 @@
+import { contentPool, FREE_ANIMAL_COUNT } from '../domain/contentAccess';
 import { alphabet, animals } from './content';
 
 export const homeChoices = [
@@ -51,8 +52,8 @@ export function shuffled<T>(items: T[]): T[] {
   return result;
 }
 
-export function createAnimalHomeRounds(previousAnimal?: string) {
-  const rounds = shuffled(animals.map(({ name, emoji }) => {
+export function createAnimalHomeRounds(previousAnimal?: string, fullContent = true) {
+  const rounds = shuffled(contentPool(animals, fullContent, FREE_ANIMAL_COUNT).map(({ name, emoji }) => {
     const home = habitatByAnimal[name];
     if (!home) throw new Error(`Missing habitat for ${name}`);
 
@@ -70,9 +71,9 @@ export function createAnimalHomeRounds(previousAnimal?: string) {
   return rounds;
 }
 
-export function createMatchingRounds(previousAnimal?: string) {
+export function createMatchingRounds(previousAnimal?: string, fullContent = true) {
   const rounds = shuffled(alphabet.flatMap(letter => {
-    const animal = animals.find(item => item.name === letter.animal);
+    const animal = contentPool(animals, fullContent, FREE_ANIMAL_COUNT).find(item => item.name === letter.animal);
     return animal ? [{ letter, animal }] : [];
   }));
 
@@ -125,8 +126,8 @@ const foodByAnimal: Record<string, FeedingFood> = {
   Zebra: { food: 'grass', foodEmoji: '🌿', target: 3 },
 };
 
-export function createCountRounds(previousFriend?: string) {
-  const rounds = animals.map(({ name, emoji }) => {
+export function createCountRounds(previousFriend?: string, fullContent = true) {
+  const rounds = contentPool(animals, fullContent, FREE_ANIMAL_COUNT).map(({ name, emoji }) => {
     const food = foodByAnimal[name];
     if (!food) throw new Error(`Missing feeding food for ${name}`);
     return { friend: name, friendEmoji: emoji, ...food };

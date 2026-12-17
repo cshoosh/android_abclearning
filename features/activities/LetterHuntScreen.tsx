@@ -1,3 +1,4 @@
+import { ContentPack } from "./ContentPack";
 import { Text } from "../../components/AppText";
 import React from "react";
 import { useLetterHunt } from "../../hooks/useLetterHunt";
@@ -18,31 +19,21 @@ import Animated, {
 } from "react-native-reanimated";
 import { VisualAsset } from "../../components/visualAssets";
 
-export function LetterHuntScreen() {
+function LetterHuntGame({ fullContent }: { fullContent: boolean }) {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const {
     state,
-    alphabet,
     target,
     options,
     prompt,
-    round,
     celebrating,
     message,
     answer,
     advance,
-  } = useLetterHunt();
+  } = useLetterHunt(fullContent);
   return (
-    <Screen>
-      <Header
-        title="Letter Hunt"
-        right={
-          <Text style={{ fontSize: 15, fontWeight: "900" }}>
-            {round + 1}/{alphabet.length}
-          </Text>
-        }
-      />
+    <>
       <View
         style={{
           width: "100%",
@@ -160,6 +151,10 @@ export function LetterHuntScreen() {
           />
         </Animated.View>
       )}
-    </Screen>
+    </>
   );
+}
+
+export function LetterHuntScreen() {
+  return <Screen><Header title="Letter Hunt" /><ContentPack family="letters">{fullContent => <LetterHuntGame fullContent={fullContent} />}</ContentPack></Screen>;
 }

@@ -133,7 +133,10 @@ function gameReward(activity: string) {
       : "more-less-same";
 }
 
+afterEach(() => jest.useRealTimers());
+
 test("sorting keeps wrong pieces in place, sorts each piece once and rewards only the completed session", async () => {
+  jest.useFakeTimers();
   let tree: ReturnType<typeof renderer.create>;
   await renderer.act(async () => {
     tree = renderer.create(<Harness activity="sort" />);
@@ -154,6 +157,7 @@ test("sorting keeps wrong pieces in place, sorts each piece once and rewards onl
       expect(
         Object.values(sort.counts).reduce((sum, value) => sum + value, 0),
       ).toBe(piece + 1);
+      await renderer.act(async () => { jest.advanceTimersByTime(650); });
     }
     expect(sort.answered).toBe(true);
     expect(mockReward).toHaveBeenCalledTimes(round === 2 ? 1 : 0);

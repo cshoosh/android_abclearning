@@ -1,4 +1,4 @@
-import { requiresPremiumActivity } from './activityAccess';
+import { contentPool, FREE_LETTER_COUNT, FREE_ANIMAL_COUNT, FREE_COLOR_COUNT, FREE_SHAPE_COUNT, FREE_COUNT_MAX, type ContentPackFamily } from './contentAccess';
 import { animals, colorsAndShapes } from '../data/content';
 import { getLearningLetters } from '../data/learningLetters';
 import { translateColorShapeName, translateLearningWord, translateText, type AppLanguage } from '../localization';
@@ -13,7 +13,7 @@ export type MiniGameRound = {
   options: MiniGameOption[];
 };
 
-const gameCatalog: { id: MiniGameId; title: string; tab: string; emoji: string; color: string; premium?: boolean }[] = [
+const gameCatalog: { id: MiniGameId; title: string; tab: string; emoji: string; color: string }[] = [
   { id: 'balloon-pop', title: 'Balloon Pop', tab: 'Balloons', emoji: '🎈', color: '#DFF3FF' },
   { id: 'animal-match', title: 'Animal Match', tab: 'Animal Match', emoji: '🐾', color: '#E1F5DF' },
   { id: 'first-letter', title: 'First Letter', tab: 'First Letter', emoji: '🔤', color: '#FFF0C8' },
@@ -24,9 +24,7 @@ const gameCatalog: { id: MiniGameId; title: string; tab: string; emoji: string; 
   { id: 'letter-bubbles', title: 'Letter Bubbles', tab: 'Bubbles', emoji: '🫧', color: '#E8E1FF' },
 ];
 
-export const miniGames = gameCatalog.map(game => ({
-  ...game, premium: requiresPremiumActivity(`/${game.id}`),
-}));
+export const miniGames = gameCatalog;
 
 const colors = colorsAndShapes.slice(0, 7);
 const shapes = colorsAndShapes.slice(7);
@@ -56,8 +54,9 @@ function different<T>(items: readonly T[], previousTargetId: string | undefined,
   return take(pool.length ? pool : items, 1, random)[0];
 }
 
-export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: string, random: () => number = Math.random, language: AppLanguage = 'en'): MiniGameRound {
-  const letters = getLearningLetters(language);
+export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: string, random: () => number = Math.random, language: AppLanguage = 'en', fullContent = true): MiniGameRound {
+  const letters = contentPool(getLearningLetters(language), fullContent, FREE_LETTER_COUNT);
+  const animalPool = contentPool(animals, fullContent, FREE_ANIMAL_COUNT);
   const isUrdu = language === 'ur';
   if (gameId === 'balloon-pop' || gameId === 'letter-bubbles' || gameId === 'first-letter') {
     const letterPool = isUrdu && gameId !== 'balloon-pop'
@@ -88,13 +87,13 @@ export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: strin
   }
 
   if (gameId === 'animal-match' || gameId === 'animal-puzzle') {
-    const target = different(animals, previousTargetId, item => item.name, random);
+    const target = different(animalPool, previousTargetId, item => item.name, random);
     const localizedName = isUrdu ? translateLearningWord(target.name, language) : target.name;
     const firstCharacter = localizedName[0];
     const firstLetter = letters.find(item => item.upper === firstCharacter) ?? letters[0];
     if (gameId === 'animal-match') {
       const displayName = (animal: typeof target) => isUrdu ? translateLearningWord(animal.name, language) : animal.name;
-      const distractors = animals.filter(animal => displayName(animal)[0] !== firstCharacter);
+      const distractors = animalPool.filter(animal => displayName(animal)[0] !== firstCharacter);
       return {
         targetId: target.name,
         answerId: displayName(target),
@@ -108,12 +107,12 @@ export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: strin
       answerId: isUrdu ? localizedName : target.name,
       prompt: isUrdu ? `${localizedName} والے جانور کو چنیں` : `Tap the animal called ${target.name}`,
       visual: { emoji: '🧩' },
-      options: options(animals, target, random, item => isUrdu ? translateLearningWord(item.name, language) : item.name),
+      options: options(animalPool, target, random, item => isUrdu ? translateLearningWord(item.name, language) : item.name),
     };
   }
 
   if (gameId === 'color-pop' || gameId === 'shape-hunt') {
-    const items = gameId === 'color-pop' ? colors : shapes;
+    const items = gameId === 'color-pop' ? contentPool(colors, fullContent, FREE_COLOR_COUNT) : contentPool(shapes, fullContent, FREE_SHAPE_COUNT);
     const target = different(items, previousTargetId, item => item.name, random);
     const displayName = (item: typeof target) => language === 'ur'
       ? translateText(item.name, language)
@@ -127,12 +126,20 @@ export function createMiniGameRound(gameId: MiniGameId, previousTargetId?: strin
     };
   }
 
-  const target = different(counts, previousTargetId, String, random);
+  const target = different(contentPool(counts, fullContent, FREE_COUNT_MAX), previousTargetId, String, random);
   return {
     targetId: String(target),
     answerId: String(target),
     prompt: 'How many stars?',
     visual: { count: target },
-    options: options(counts, target, random, String),
+    options: options(contentPool(counts, fullContent, FREE_COUNT_MAX), target, random, String),
   };
+}
+
+export function miniGamePackFamily(id: MiniGameId): ContentPackFamily {
+  if (id === 'color-pop') return 'colors';
+  if (id === 'shape-hunt') return 'shapes';
+  if (id === 'count-stars') return 'counting';
+  if (id === 'animal-match' || id === 'animal-puzzle') return 'animals';
+  return 'letters';
 }

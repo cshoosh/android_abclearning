@@ -54,14 +54,14 @@ beforeEach(() => {
   });
 });
 
-test("category cards open canonical activities, including the direct premium guard", () => {
+test("category cards open canonical activities, including free starter practice", () => {
   mockParams = { category: "animals" };
   const tree = ActivityCategoryScreen();
   const cards = tree.props.children[2].props.children as ReactElement<{
     locked: boolean;
     onPress(): void;
   }>[];
-  expect(cards.map((card) => card.props.locked)).toEqual([false, true, true]);
+  expect(cards.map((card) => Boolean(card.props.locked))).toEqual([false, false, false]);
   cards[2].props.onPress();
   expect(mockPush).toHaveBeenCalledWith("/find-animal");
   expect(mockSelect).toHaveBeenCalledWith("/find-animal", "home_grid");
@@ -70,17 +70,17 @@ test("category cards open canonical activities, including the direct premium gua
     title: "Find the Animal",
     route: "/find-animal",
   });
-  expect(direct.props.href).toBe("/parent-gate?next=premium");
+  expect(direct.type).toBe("Screen");
 });
 
 test.each(["animal-puzzle", "letter-bubbles", "first-letter", "shape-hunt", "count-stars"] as const)(
-  "direct %s waits for purchase restoration and respects premium",
+  "direct %s allows starter play while purchases restore",
   (gameId) => {
     const props = { gameId, title: "Letter Bubbles", route: "/letter-bubbles" };
     mockState.purchaseStatusChecked = false;
-    expect(PracticeScreen(props).type).toBe("Splash");
+    expect(PracticeScreen(props).type).toBe("Screen");
     mockState.premium = true;
-    expect(PracticeScreen(props).props.children[2].props.gameId).toBe(gameId);
+    expect(PracticeScreen(props).type).toBe("Screen");
     mockState.hydrated = false;
     expect(PracticeScreen(props).type).toBe("Splash");
   },

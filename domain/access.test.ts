@@ -11,11 +11,11 @@ describe('content access', () => {
     expect(canAccessAnimal(6, false)).toBe(false);
     expect(canAccessMiniGame(0, false)).toBe(true);
     expect(canAccessMiniGame(3, false)).toBe(true);
-    expect(canAccessMiniGame(2, false)).toBe(false);
-    expect(canAccessMiniGame(4, false)).toBe(false);
-    expect(canAccessMiniGame(5, false)).toBe(false);
+    expect(canAccessMiniGame(2, false)).toBe(true);
+    expect(canAccessMiniGame(4, false)).toBe(true);
+    expect(canAccessMiniGame(5, false)).toBe(true);
     expect(canAccessMiniGame(-1, true)).toBe(false);
-    expect(canAccessMiniGame(6, false)).toBe(false);
+    expect(canAccessMiniGame(6, false)).toBe(true);
     expect(canAccessMiniGame(7, true)).toBe(true);
   });
 });

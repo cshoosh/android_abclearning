@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { ContentPack } from "../activities/ContentPack";
+import { Pill, BigButton } from "../../components/ui";
+import { useAppStore } from "../../store/useAppStore";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "../../components/AppText";
 import { VisualAsset } from "../../components/visualAssets";
@@ -8,22 +12,22 @@ import {
   SessionProgress,
   learningStyles,
 } from "../../components/learning/LearningUI";
-import { plateCountMessage } from "../../domain/earlyLearning";
-import { useQuantities } from "../../hooks/useEarlyLearning";
+import { plateCountMessage, type QuantityFriend } from "../../domain/earlyLearning";
+import { useEqualPlates, useThreePlates, useQuantities } from "../../hooks/useEarlyLearning";
 import { translateText } from "../../localization";
 import { colors, radius, space } from "../../theme/tokens";
 
 const answers = [
-  { id: "more", label: "More", emoji: "🍎" },
-  { id: "less", label: "Less", emoji: "🍃" },
-  { id: "same", label: "Same", emoji: "⚖️" },
+  { id: "more", label: "More" },
+  { id: "less", label: "Less" },
+  { id: "same", label: "Same" },
 ] as const;
 
-export function MoreLessSame() {
-  const game = useQuantities();
+function ComparePlates({ fullContent }: { fullContent: boolean }) {
+  const game = useQuantities(fullContent);
   const plates = [
-    { id: "lion", name: "Lion", emoji: "🦁", count: game.round.left },
-    { id: "rabbit", name: "Rabbit", emoji: "🐰", count: game.round.right },
+    { ...game.round.friends[0], count: game.round.left },
+    { ...game.round.friends[1], count: game.round.right },
   ];
   return (
     <>
@@ -32,9 +36,9 @@ export function MoreLessSame() {
         <Text style={learningStyles.title}>{game.prompt}</Text>
       </LearningPanel>
       <View style={styles.plates}>
-        {plates.map((plate) => (
+        {plates.map((plate, index) => (
           <Pressable
-            key={plate.id}
+            key={plate.name}
             accessibilityRole="button"
             accessibilityLabel={translateText(
               plateCountMessage(plate.name, plate.count),
@@ -45,13 +49,13 @@ export function MoreLessSame() {
               game.language,
             )}
             onPress={() => game.countPlate(plate.name, plate.count)}
-            style={[styles.plate, plate.id === "lion" && styles.lionPlate]}
+            style={[styles.plate, index === 0 && styles.referencePlate]}
           >
             <VisualAsset emoji={plate.emoji} size={52} />
             <Text style={learningStyles.title}>{plate.name}</Text>
-            <View style={styles.apples}>
+            <View style={styles.food}>
               {Array.from({ length: plate.count }, (_, index) => (
-                <VisualAsset key={index} emoji="🍎" size={35} />
+                <VisualAsset key={index} emoji={plate.foodEmoji} size={35} />
               ))}
             </View>
           </Pressable>
@@ -81,6 +85,8 @@ export function MoreLessSame() {
   );
 }
 const styles = StyleSheet.create({
+  modes: { width: '100%', maxWidth: 800, flexDirection: 'row', gap: space.xs, alignItems: 'stretch' },
+  mode: { flex: 1 },
   plates: {
     width: "100%",
     maxWidth: 800,
@@ -99,8 +105,8 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     alignItems: "center",
   },
-  lionPlate: { borderColor: colors.orange, backgroundColor: colors.cream },
-  apples: {
+  referencePlate: { borderColor: colors.orange, backgroundColor: colors.cream },
+  food: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "center",
@@ -110,3 +116,44 @@ const styles = StyleSheet.create({
     minHeight: 100,
   },
 });
+
+function Plates({ counts, friends, language, onChoose }: { counts: number[]; friends: QuantityFriend[]; language: import('../../localization').AppLanguage; onChoose?: (index: number) => void }) {
+  return <View style={styles.plates}>{counts.map((count, index) => <Pressable key={index} accessibilityRole={onChoose ? 'button' : 'text'} accessibilityLabel={translateText(plateCountMessage(friends[index].name, count), language)} onPress={onChoose ? () => onChoose(index) : undefined} style={styles.plate}>
+    <VisualAsset emoji={friends[index].emoji} size={42} />
+    <Text style={learningStyles.caption}>{friends[index].name}</Text>
+    <View style={styles.food}>{Array.from({ length: count }, (_, piece) => <VisualAsset key={piece} emoji={friends[index].foodEmoji} size={24} />)}</View>
+  </Pressable>)}</View>;
+}
+function ThreePlates() {
+  const game = useThreePlates();
+  return <><SessionProgress index={game.index} language={game.language} /><Text style={learningStyles.title}>{game.prompt}</Text>
+    <Plates friends={game.round.friends} counts={game.round.counts} language={game.language} onChoose={game.choose} />
+    <LearningFeedback {...game} success="You found it!" />
+  </>;
+}
+function EqualPlates() {
+  const game = useEqualPlates();
+  return <><SessionProgress index={game.index} language={game.language} /><Text style={learningStyles.title}>{game.prompt}</Text>
+    <Plates friends={game.round.friends} counts={game.counts} language={game.language} />
+    {!game.answered && <BigButton label={game.friend.addLabel} emoji={game.friend.foodEmoji} onPress={game.add} />}
+    <LearningFeedback {...game} success="Both plates are the same!" />
+  </>;
+}
+export function MoreLessSame() {
+  const [mode, setMode] = useState<'compare' | 'three' | 'equal'>('compare');
+  const premium = useAppStore(state => state.premium);
+  return <ContentPack family="quantities">{(fullContent, openMore) => {
+    const active = fullContent ? mode : 'compare';
+    function select(next: typeof mode) {
+      if (next !== 'compare' && !fullContent) { openMore(); if (!premium) return; }
+      setMode(next);
+    }
+    return <><View style={styles.modes}>
+      <Pill compact style={styles.mode} label="Compare" active={active === 'compare'} onPress={() => select('compare')} />
+      <Pill compact style={styles.mode} label="3 plates" locked={!premium} active={active === 'three'} onPress={() => select('three')} />
+      <Pill compact style={styles.mode} label="Make equal" locked={!premium} active={active === 'equal'} onPress={() => select('equal')} />
+    </View>
+    {active === 'compare' ? <ComparePlates key="compare" fullContent={fullContent} /> : active === 'three' ? <ThreePlates key="three" /> : <EqualPlates key="equal" />}
+    </>;
+  }}</ContentPack>;
+}

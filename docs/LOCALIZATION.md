@@ -2,6 +2,14 @@
 
 All app copy ships in English (`en`), Urdu (`ur`), Korean (`ko`) and Arabic (`ar`) in the same change. Urdu and Arabic use right-to-left layouts; Korean and English use left-to-right layouts. The English alphabet remains the learning target on Learn ABC. Brands, personal names, prices, links and learning letters can intentionally remain unchanged.
 
+## Keep wording simple
+
+Name the thing a child or parent can see or do: “6 letters”, “4 cards”, “Count to 5”.
+Avoid internal terms such as “starter pack”, “sound families”, “library” and pattern
+codes such as AB/AAB/ABB in product copy. Use short, natural wording in every
+language rather than translating technical English literally. Free lists describe
+free play; Premium lists describe the additional things an adult can buy.
+
 ## Add or change text
 
 1. Read the `abckids-localization` skill. Identify the exact English source, including punctuation, spacing, emoji and placeholders. Include screen titles, buttons, accessibility labels/hints, loading/empty/error/success states, alerts, speech and native share sheets.

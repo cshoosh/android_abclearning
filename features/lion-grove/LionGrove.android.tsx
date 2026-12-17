@@ -8,6 +8,7 @@ import { translateText, isRTL } from '../../localization';
 import { useAppStore } from '../../store/useAppStore';
 import { friends, habitatCopy, type Friend } from '../friends-playground/friends';
 import { downloadPercentage } from './downloadProgress';
+import { deliveryErrorStatus } from './deliveryError';
 
 const game = requireOptionalNativeModule<{
   addListener(event: 'onDownloadProgress', listener: (event: { downloaded: number; total: number }) => void): { remove(): void };
@@ -24,8 +25,8 @@ function leave() {
 export default function LionGrove({ friend = friends[0] }: { friend?: Friend }) {
   const copy = habitatCopy(friend);
   const hydrated = useAppStore((s) => s.hydrated);
-  const [status, setStatus] = useState<'opening' | 'download' | 'downloadError' | 'error'>('opening');
-  const failed = status === 'error' || status === 'downloadError';
+  const [status, setStatus] = useState<'opening' | 'download' | 'downloadError' | 'storeRequired' | 'error'>('opening');
+  const failed = status === 'error' || status === 'downloadError' || status === 'storeRequired';
   const [progress, setProgress] = useState<number | null>(null);
   const language = useAppStore((s) => s.language);
   useEffect(() => {
@@ -66,8 +67,8 @@ export default function LionGrove({ friend = friends[0] }: { friend?: Friend }) 
             await game.prepare();
             if (!mounted) return;
           }
-        } catch {
-          if (mounted) setStatus('downloadError');
+        } catch (error) {
+          if (mounted) setStatus(deliveryErrorStatus(error));
           return;
         }
         setStatus('opening');
@@ -97,7 +98,7 @@ export default function LionGrove({ friend = friends[0] }: { friend?: Friend }) 
           <Text style={styles.message}>{new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 }).format(progress / 100)}</Text>
         </View>
       )}
-      {failed && (
+      {failed && status !== 'storeRequired' && (
         <BigButton
           label={copy.retry}
           onPress={() => {
@@ -118,10 +119,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 14,
+    paddingHorizontal: 24,
+    paddingVertical: 24,
     backgroundColor: '#324e42',
   },
   progressContainer: { width: '75%', maxWidth: 320, alignItems: 'center', gap: 8 },
   track: { width: '100%', height: 12, borderRadius: 6, backgroundColor: '#71867a', overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 6, backgroundColor: '#f7c86a' },
-  message: { color: '#fff4dc', fontSize: 16, fontWeight: '700' },
+  message: { color: '#fff4dc', fontSize: 16, fontWeight: '700', lineHeight: 24, textAlign: 'center', maxWidth: 440 },
 });

@@ -16,7 +16,7 @@ const optionColors = ["#FFE1BA", "#C6EAF7", "#D9F2CE", "#E6D9FA"];
 const balloonPopAnimation = require("../../assets/lottie/balloon-pop.json");
 const bubblePopAnimation = require("../../assets/lottie/bubble-pop.json");
 
-export function MiniGamePlay({ gameId }: { gameId: MiniGameId }) {
+export function MiniGamePlay({ gameId, fullContent }: { gameId: MiniGameId; fullContent: boolean }) {
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const state = useAppStore();
@@ -30,7 +30,7 @@ export function MiniGamePlay({ gameId }: { gameId: MiniGameId }) {
     answer,
     advance,
     finishAnimation,
-  } = usePracticeGame(gameId);
+  } = usePracticeGame(gameId, fullContent);
 
   function renderVisual() {
     if (round.visual.count) {
