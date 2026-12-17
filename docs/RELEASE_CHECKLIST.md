@@ -1,6 +1,6 @@
 # Release checklist
 
-Latest candidate: [1.0.13 (32), validation and pending rollout checks](releases/1.0.13.md). The signed AAB is uploaded and saved in the internal testing draft; the track remains paused and rollout is pending.
+Latest release submission: [1.0.13 (32), validation and pending rollout checks](releases/1.0.13.md). Production full rollout is submitted; Play shows changes in review with quick checks pending. Live availability is not yet confirmed. The internal testing track remains paused.
 
 - [x] Create Pakistan-only Play one-time products for lifetime Premium; attach standard and launch-price products to RevenueCat `premium_access`; serve the launch product from `default` and keep the standard product in `premium_standard`.
 - [ ] Add the Google Play Developer API service-account connection to RevenueCat. The public Android SDK key is configured locally; it must be available to the release build environment.
