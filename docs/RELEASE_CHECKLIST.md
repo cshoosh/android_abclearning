@@ -1,5 +1,7 @@
 # Release checklist
 
+Latest local candidate: [1.0.13 (32), validation and pending rollout checks](releases/1.0.13.md). A signed AAB is prepared locally; it has not been uploaded or rolled out.
+
 - [x] Create Pakistan-only Play one-time products for lifetime Premium; attach standard and launch-price products to RevenueCat `premium_access`; serve the launch product from `default` and keep the standard product in `premium_standard`.
 - [ ] Add the Google Play Developer API service-account connection to RevenueCat. The public Android SDK key is configured locally; it must be available to the release build environment.
 - [x] Publish version 1 (1.0.0) to the Play internal testing track and include the `home` tester list.
